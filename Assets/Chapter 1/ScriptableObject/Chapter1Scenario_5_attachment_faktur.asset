@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc5b3dd5c3608f4eafb61872ec82382, type: 3}
+  m_Name: Chapter1Scenario_5_attachment_faktur
+  m_EditorClassIdentifier: Assembly-CSharp::Chapter1.Chapter1Scenario
+  id: attachment_faktur
+  incidentReport: 'Sistem PT Maju Jaya telah dimasuki peretas.
+
+
+    Komputer staf keuangan tiba-tiba sangat lambat. Antivirus menemukan program <b>invoice_viewer.exe</b> berjalan dari folder Temp dan mengirim data ke server luar, tak lama setelah sebuah faktur dibuka.
+
+
+    Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
+  correctMethod: 0
+  failHint: Program asing berjalan dari folder Temp setelah sebuah faktur dibuka. Periksa kembali lampiran email, terutama ekstensi berkas yang menyamar sebagai dokumen.
+  emails:
+  - senderName: PT Sumber Makmur
+    senderAddress: billing@sumber-makmur.co
+    subject: Faktur Pembayaran Jatuh Tempo
+    body: 'Yth. Bagian Keuangan,
+
+
+      Faktur terlampir sudah jatuh tempo. Mohon dibuka dan dibayar hari ini untuk menghindari denda.'
+    attachmentName: Faktur_INV-2026-118.pdf.exe
+    attachmentSize: 2,4 MB
+    malicious: 1
+    reason: Ekstensi ganda .pdf.exe adalah program, dan pengirim bukan rekanan yang dikenal.
+  - senderName: Rudi (IT)
+    senderAddress: rudi@ptmaju.co.id
+    subject: Panduan VPN Baru
+    body: Mulai minggu depan kita memakai VPN baru. Panduan pemasangan terlampir.
+    attachmentName: Panduan_VPN.pdf
+    attachmentSize: 640 KB
+    malicious: 0
+    reason: Pengirim internal dan lampiran PDF biasa.
+  - senderName: Panitia Lomba Foto
+    senderAddress: panitia@ptmaju.co.id
+    subject: Pengumuman Lomba Foto Kantor
+    body: Ayo ikut lomba foto kantor! Pendaftaran dibuka sampai akhir bulan.
+    attachmentName: 
+    attachmentSize: 
+    malicious: 0
+    reason: Pengirim internal tanpa lampiran dan tanpa permintaan mencurigakan.
+  - senderName: Layanan Pajak Online
+    senderAddress: notifikasi@pajak-online-id.org
+    subject: Tagihan Pajak Kurang Bayar
+    body: Perusahaan Anda kurang bayar pajak. Buka rincian terlampir dan klik "Enable Content" untuk melihat jumlahnya.
+    attachmentName: SPT_Kurang_Bayar.xlsm
+    attachmentSize: 380 KB
+    malicious: 1
+    reason: Berkas .xlsm berisi makro, domain bukan milik instansi resmi, dan meminta "Enable Content".
+  links:
+  - displayText: https://vpn.ptmaju.co.id/panduan
+    targetUrl: https://vpn.ptmaju.co.id/panduan
+    safe: 1
+    reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
+    shortLinkDestination: 
+    shortLinkPageTitle: 
+    shortLinkCreated: 
+    shortLinkClicks: 0
+  - displayText: Cek status pajak perusahaan
+    targetUrl: http://pajak-online-id.org.cek-status.biz/login
+    safe: 0
+    reason: Saat di-hover, domain sebenarnya cek-status.biz; nama layanan pajak hanya ditempel di depannya.
+    shortLinkDestination: 
+    shortLinkPageTitle: 
+    shortLinkCreated: 
+    shortLinkClicks: 0
+  - displayText: Daftar lomba foto kantor
+    targetUrl: https://bit.ly/3FotoKt
+    safe: 1
+    reason: Tautan pendek bit.ly; pratinjau bit.ly/3FotoKt+ menunjukkan tujuan intranet.ptmaju.co.id, subdomain resmi dengan HTTPS.
+    shortLinkDestination: https://intranet.ptmaju.co.id/lomba-foto
+    shortLinkPageTitle: Intranet PT Maju Jaya - Lomba Foto
+    shortLinkCreated: 1 minggu yang lalu
+    shortLinkClicks: 128
+  software:
+  - name: Foxit PDF Reader
+    installedVersion: 11.0
+    latestVersion: 2024.2
+    description: Pembaca PDF. Tersedia pembaruan.
+    status: 1
+  - name: Windows Defender
+    installedVersion: 4.18.24
+    latestVersion: 4.18.24
+    description: Antivirus. Definisi virus sudah terbaru.
+    status: 0
+  - name: Microsoft Office 2019
+    installedVersion: 16.0.10
+    latestVersion: 16.0.17
+    description: Makro VBA aktif otomatis untuk dokumen dari internet.
+    status: 2
+  - name: AnyDesk
+    installedVersion: 8.0.9
+    latestVersion: 8.0.9
+    description: Aplikasi remote desktop. Versi sudah terbaru.
+    status: 0

@@ -399,10 +399,35 @@ namespace Chapter3
         }
 
         // ------------------------------------------------------------------ hasil
-        public long CalculateLoss()
+        /// <summary>Kerugian karena gangguan operasional: lama gangguan x kerugian per jam.</summary>
+        public long DowntimeLoss => (long)Mathf.Round(Mathf.Floor(AttackMinutes) / 60f * database.lossPerHour);
+
+        /// <summary>Kerugian karena data sistem yang gagal dipulihkan hilang.</summary>
+        public long DataLoss => Systems.Where(s => s.outcome == Outcome.Failed).Sum(s => (long)s.data.lossIfFailed);
+
+        /// <summary>Kerugian perusahaan = kerugian data hilang + kerugian gangguan operasional.</summary>
+        public long CalculateLoss() => DataLoss + DowntimeLoss;
+
+        /// <summary>Rincian cara kerugian perusahaan dihitung, untuk ditampilkan kepada pemain.</summary>
+        public string LossBreakdown()
         {
-            long loss = Systems.Where(s => s.outcome == Outcome.Failed).Sum(s => (long)s.data.lossIfFailed);
-            return loss + (long)(AttackMinutes / 60f * database.lossPerHour);
+            var s = new StringBuilder();
+            int minutes = Mathf.FloorToInt(AttackMinutes);
+            s.Append("<b>Rincian kerugian perusahaan</b>\n");
+
+            s.Append("1. Data hilang (sistem yang gagal dipulihkan):\n");
+            var failed = Systems.Where(x => x.outcome == Outcome.Failed).ToList();
+            if (failed.Count == 0) s.Append("   - Tidak ada: Rp0\n");
+            foreach (var x in failed)
+                s.Append($"   - {x.data.displayName}: {Chapter3Controller.Rupiah(x.data.lossIfFailed)}\n");
+            s.Append($"   Subtotal: {Chapter3Controller.Rupiah(DataLoss)}\n");
+
+            s.Append("2. Gangguan operasional:\n");
+            s.Append($"   - Pukul {Clock(AttackAbs)} sampai {Clock(AttackAbs + minutes)} = {minutes / 60} jam {minutes % 60:00} menit\n");
+            s.Append($"   - {minutes} menit / 60 x {Chapter3Controller.Rupiah(database.lossPerHour)} per jam = {Chapter3Controller.Rupiah(DowntimeLoss)}\n");
+
+            s.Append($"<b>Total kerugian: {Chapter3Controller.Rupiah(DataLoss)} + {Chapter3Controller.Rupiah(DowntimeLoss)} = {Chapter3Controller.Rupiah(CalculateLoss())}</b>");
+            return s.ToString();
         }
 
         public int CalculateScore(out string summary)
@@ -438,6 +463,8 @@ namespace Chapter3
             int penalty = Recovered ? 0 : FailurePenalty;
             if (penalty > 0) s.Append($"\nPengurangan (pemulihan gagal): -{penalty}\n");
             if (Contractors > 0) s.Append($"\nBiaya kontraktor: {Chapter3Controller.Rupiah(ContractorCost)}. Sisa uang: {Chapter3Controller.Rupiah(Money)}\n");
+            s.Append($"\nKerugian perusahaan: {Chapter3Controller.Rupiah(CalculateLoss())} " +
+                     $"(data hilang {Chapter3Controller.Rupiah(DataLoss)} + gangguan operasional {Chapter3Controller.Rupiah(DowntimeLoss)})\n");
 
             int total = Mathf.Clamp(response + isolation + priority + RestorePoints - penalty, 0, 100);
             s.Append($"\n<b>Total Chapter 3: {total} / 100</b>");

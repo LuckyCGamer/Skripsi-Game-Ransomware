@@ -318,10 +318,8 @@ namespace Chapter3
                 popup.Show("Pemulihan Berhasil", "Semua sistem yang terinfeksi berhasil dipulihkan dari cadangan.", "Lihat Skor", ShowSummary);
                 return;
             }
-            var failed = game.Systems.Where(s => s.outcome == Outcome.Failed).Select(s => "- " + s.data.displayName);
             popup.Show("Pemulihan Gagal",
-                "Sistem berikut gagal dipulihkan:\n" + string.Join("\n", failed) +
-                $"\n\n<b>Kerugian perusahaan: {Rupiah(game.CalculateLoss())}</b>\n\nPoin dikurangi {Chapter3Game.FailurePenalty}.",
+                $"Sebagian sistem gagal dipulihkan, sehingga poin dikurangi {Chapter3Game.FailurePenalty}.\n\n" + game.LossBreakdown(),
                 "Lihat Skor", ShowSummary);
         }
 

@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc5b3dd5c3608f4eafb61872ec82382, type: 3}
+  m_Name: Chapter1Scenario_4_phishing_vpn
+  m_EditorClassIdentifier: Assembly-CSharp::Chapter1.Chapter1Scenario
+  id: phishing_vpn
+  incidentReport: 'Sistem PT Maju Jaya telah dimasuki peretas.
+
+
+    Akun VPN milik staf gudang (Yoga) dipakai login secara <b>sah</b> pada pukul 01.40 dari alamat IP luar negeri, padahal Yoga sedang tidur. Tidak ada program asing di komputernya.
+
+
+    Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
+  correctMethod: 1
+  failHint: Peretas login memakai akun VPN yang sah, artinya kata sandi Yoga bocor. Telusuri email yang meminta login dan periksa alamat tujuan tautannya dengan teliti.
+  emails:
+  - senderName: Tim HR
+    senderAddress: hr-portal@ptmaju-hr.net
+    subject: Konfirmasi Bonus Akhir Tahun
+    body: 'Selamat! Bonus akhir tahun Anda sudah siap.
+
+
+      Login ke "Portal Bonus Karyawan" memakai akun VPN Anda paling lambat hari ini agar bonus tidak hangus.'
+    attachmentName: 
+    attachmentSize: 
+    malicious: 1
+    reason: Domain ptmaju-hr.net bukan domain resmi, bernada mendesak, dan meminta login memakai akun VPN.
+  - senderName: Dewi (Keuangan)
+    senderAddress: dewi@ptmaju.co.id
+    subject: Rekap Pengeluaran Bulan Ini
+    body: Berikut rekap pengeluaran divisi bulan ini untuk diperiksa sebelum Jumat.
+    attachmentName: Rekap_Pengeluaran.xlsx
+    attachmentSize: 210 KB
+    malicious: 0
+    reason: Pengirim internal dan lampiran spreadsheet biasa tanpa makro.
+  - senderName: Kurir Ekspres
+    senderAddress: no-reply@kurir-ekspres-id.com
+    subject: Paket Gagal Dikirim
+    body: Paket Anda gagal dikirim. Buka detail paket terlampir untuk menjadwalkan ulang pengiriman.
+    attachmentName: Detail_Paket.pdf.scr
+    attachmentSize: 1,1 MB
+    malicious: 1
+    reason: Ekstensi ganda .pdf.scr adalah program yang menyamar sebagai dokumen.
+  - senderName: IT Helpdesk
+    senderAddress: helpdesk@ptmaju.co.id
+    subject: Jadwal Pembaruan Windows
+    body: Pembaruan Windows akan berjalan otomatis Sabtu pukul 22.00. Simpan pekerjaan sebelum pulang.
+    attachmentName: 
+    attachmentSize: 
+    malicious: 0
+    reason: Pengirim internal, tanpa lampiran, dan tidak meminta data apa pun.
+  links:
+  - displayText: Login Portal Bonus Karyawan
+    targetUrl: http://ptmaju-hr.net.login-secure.top/bonus
+    safe: 0
+    reason: Saat di-hover, domain sebenarnya login-secure.top; nama perusahaan hanya ditempel di depannya.
+    shortLinkDestination: 
+    shortLinkPageTitle: 
+    shortLinkCreated: 
+    shortLinkClicks: 0
+  - displayText: https://mail.ptmaju.co.id
+    targetUrl: https://mail.ptmaju.co.id
+    safe: 1
+    reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
+    shortLinkDestination: 
+    shortLinkPageTitle: 
+    shortLinkCreated: 
+    shortLinkClicks: 0
+  - displayText: Lacak paket Anda
+    targetUrl: https://bit.ly/3KurEks
+    safe: 0
+    reason: Tautan pendek bit.ly; pratinjau bit.ly/3KurEks+ menunjukkan tujuan kurir-ekspres-id.com, bukan domain resmi kurir dan tanpa HTTPS.
+    shortLinkDestination: http://kurir-ekspres-id.com/track?resi=55120
+    shortLinkPageTitle: Kurir Ekspres - Jadwal Ulang Pengiriman
+    shortLinkCreated: 4 hari yang lalu
+    shortLinkClicks: 2310
+  software:
+  - name: Google Chrome
+    installedVersion: 126.0
+    latestVersion: 126.0
+    description: Browser. Versi sudah terbaru.
+    status: 0
+  - name: Mozilla Thunderbird
+    installedVersion: 115.3
+    latestVersion: 115.12
+    description: Aplikasi email. Tersedia pembaruan keamanan.
+    status: 1
+  - name: WinRAR
+    installedVersion: 6.02
+    latestVersion: 7.01
+    description: 'CVE-2023-38831: membuka arsip yang dirancang khusus dapat menjalankan kode berbahaya.'
+    status: 2
+  - name: Zoom
+    installedVersion: 6.0.2
+    latestVersion: 6.0.2
+    description: Aplikasi rapat daring. Versi sudah terbaru.
+    status: 0

@@ -22,6 +22,7 @@ MonoBehaviour:
     Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
   correctMethod: 1
   failHint: Peretas login memakai akun karyawan yang sah, artinya kata sandi karyawan bocor. Telusuri kembali email yang meminta verifikasi akun dan ke mana tautannya benar-benar mengarah.
+  methodReason: Peretas login memakai akun Rina yang sah tanpa ada program asing, berarti kata sandinya dicuri. Email "Verifikasi Akun Email Anda Segera" mengarahkan ke tautan palsu login-verify.ru untuk memancing kata sandi.
   emails:
   - senderName: Tim IT Support
     senderAddress: it-support@ptmaju-helpdesk.com

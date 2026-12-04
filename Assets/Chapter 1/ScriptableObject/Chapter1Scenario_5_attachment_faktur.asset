@@ -22,6 +22,7 @@ MonoBehaviour:
     Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
   correctMethod: 0
   failHint: Program asing berjalan dari folder Temp setelah sebuah faktur dibuka. Periksa kembali lampiran email, terutama ekstensi berkas yang menyamar sebagai dokumen.
+  methodReason: invoice_viewer.exe berjalan dari folder Temp tepat setelah sebuah faktur dibuka. Lampiran Faktur_INV-2026-118.pdf.exe adalah program yang menyamar sebagai PDF.
   emails:
   - senderName: PT Sumber Makmur
     senderAddress: billing@sumber-makmur.co

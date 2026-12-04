@@ -12,6 +12,8 @@ namespace Chapter1
         public EntryMethod correctMethod;
         [Tooltip("Petunjuk saat metode masuk belum ditemukan")]
         [TextArea(3, 6)] public string failHint;
+        [Tooltip("Penjelasan mengapa metode masuk tersebut benar, ditampilkan di ringkasan skor")]
+        [TextArea(3, 6)] public string methodReason;
         public EmailData[] emails;
         public LinkData[] links;
         public SoftwareData[] software;

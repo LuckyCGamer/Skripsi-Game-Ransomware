@@ -22,6 +22,7 @@ MonoBehaviour:
     Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
   correctMethod: 1
   failHint: Peretas login memakai akun VPN yang sah, artinya kata sandi Yoga bocor. Telusuri email yang meminta login dan periksa alamat tujuan tautannya dengan teliti.
+  methodReason: Akun VPN Yoga dipakai login secara sah tanpa program asing, berarti kata sandinya dicuri. Email "Konfirmasi Bonus Akhir Tahun" meminta login VPN melalui tautan palsu login-secure.top.
   emails:
   - senderName: Tim HR
     senderAddress: hr-portal@ptmaju-hr.net

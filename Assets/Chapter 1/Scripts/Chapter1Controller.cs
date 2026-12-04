@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Chapter1;
 using TMPro;
@@ -484,21 +485,20 @@ public class Chapter1Controller : MonoBehaviour
         var summary = new StringBuilder();
         int score = 0;
 
-        // Aksi 1: email
+        // Aksi 1: email. Setiap email dijelaskan, baik yang benar maupun yang salah.
         bool emailOk = true;
         var emailNotes = new StringBuilder();
         for (int i = 0; i < scenario.emails.Length; i++)
         {
             var mail = scenario.emails[i];
-            if (emailTrashed[i] != mail.malicious)
-            {
-                emailOk = false;
-                emailNotes.Append($"\n   - \"{mail.subject}\" seharusnya {(mail.malicious ? "dibuang" : "disimpan")}: {mail.reason}");
-            }
+            bool ok = emailTrashed[i] == mail.malicious;
+            emailOk &= ok;
+            string action = mail.malicious ? "dibuang" : "disimpan";
+            emailNotes.Append($"\n   {Mark(ok)} \"{mail.subject}\" {(ok ? action : "seharusnya " + action)}: {mail.reason}");
         }
         int emailScore = emailOk ? EmailPoints : 0;
         score += emailScore;
-        summary.Append($"1. Periksa lampiran email: {emailScore}/{EmailPoints}{emailNotes}\n");
+        summary.Append($"<b>1. Periksa lampiran email: {emailScore}/{EmailPoints}</b>{emailNotes}\n");
 
         // Aksi 2: tautan
         bool linkOk = true;
@@ -506,31 +506,31 @@ public class Chapter1Controller : MonoBehaviour
         for (int i = 0; i < scenario.links.Length; i++)
         {
             var l = scenario.links[i];
-            if (!linkAnswered[i] || linkAnsweredSafe[i] != l.safe)
-            {
-                linkOk = false;
-                linkNotes.Append($"\n   - \"{l.displayText}\" ({(l.IsShortLink ? l.targetUrl + " -> " : "")}{l.FinalUrl}) seharusnya {(l.safe ? "Safe" : "Not Safe")}: {l.reason}");
-            }
+            bool ok = linkAnswered[i] && linkAnsweredSafe[i] == l.safe;
+            linkOk &= ok;
+            string answer = l.safe ? "Safe" : "Not Safe";
+            linkNotes.Append($"\n   {Mark(ok)} \"{l.displayText}\" {(ok ? answer : "seharusnya " + answer)}: {l.reason}");
         }
         int linkScore = linkOk ? LinkPoints : 0;
         score += linkScore;
-        summary.Append($"2. Analisis tautan: {linkScore}/{LinkPoints}{linkNotes}\n");
+        summary.Append($"<b>2. Analisis tautan: {linkScore}/{LinkPoints}</b>{linkNotes}\n");
 
         // Aksi 3: periksa perangkat lunak (scan + update yang kuning/merah)
-        bool checkOk = scanned;
+        var needUpdate = scenario.software.Select((s, i) => (s, i)).Where(x => x.s.status != SoftwareStatus.Green).ToList();
+        var missed = needUpdate.Where(x => !softwareUpdated[x.i]).ToList();
+        bool checkOk = scanned && missed.Count == 0;
         var checkNotes = new StringBuilder();
-        for (int i = 0; i < scenario.software.Length; i++)
-        {
-            var s = scenario.software[i];
-            if (s.status != SoftwareStatus.Green && !softwareUpdated[i])
-            {
-                checkOk = false;
-                checkNotes.Append($"\n   - {s.name} {s.installedVersion} belum diperbarui ke {s.latestVersion}.");
-            }
-        }
+        if (checkOk)
+            checkNotes.Append($"\n   {Mark(true)} Perangkat lunak berpenanda kuning dan merah sudah diperbarui: " +
+                              string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {x.s.latestVersion}")) +
+                              ". Versi lama menyimpan celah yang sudah diketahui peretas, sedangkan yang hijau sudah versi terbaru.");
+        else if (!scanned)
+            checkNotes.Append($"\n   {Mark(false)} Perangkat lunak belum dipindai, sehingga versi lama tidak terlihat.");
+        foreach (var x in missed)
+            checkNotes.Append($"\n   {Mark(false)} {x.s.name} {x.s.installedVersion} belum diperbarui ke {x.s.latestVersion}.");
         int checkScore = checkOk ? SoftwareCheckPoints : 0;
         score += checkScore;
-        summary.Append($"3. Periksa perangkat lunak: {checkScore}/{SoftwareCheckPoints}{checkNotes}\n");
+        summary.Append($"<b>3. Periksa perangkat lunak: {checkScore}/{SoftwareCheckPoints}</b>{checkNotes}\n");
 
         // Aksi 4: identifikasi vulnerability (tandai tepat semua yang merah)
         bool vulnOk = true;
@@ -539,24 +539,24 @@ public class Chapter1Controller : MonoBehaviour
         {
             var s = scenario.software[i];
             bool isVuln = s.status == SoftwareStatus.Red;
-            if (softwareFlagged[i] != isVuln)
-            {
-                vulnOk = false;
-                vulnNotes.Append(isVuln
-                    ? $"\n   - {s.name} memiliki celah: {s.description}"
-                    : $"\n   - {s.name} tidak memiliki celah keamanan kritis.");
-            }
+            bool ok = softwareFlagged[i] == isVuln;
+            vulnOk &= ok;
+            if (isVuln)
+                vulnNotes.Append($"\n   {Mark(ok)} {s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}: {s.description}");
+            else if (!ok)
+                vulnNotes.Append($"\n   {Mark(false)} {s.name} seharusnya tidak ditandai karena tidak memiliki celah keamanan kritis.");
         }
         int vulnScore = vulnOk ? VulnerabilityPoints : 0;
         score += vulnScore;
-        summary.Append($"4. Identifikasi celah keamanan: {vulnScore}/{VulnerabilityPoints}{vulnNotes}\n");
+        summary.Append($"<b>4. Identifikasi celah keamanan: {vulnScore}/{VulnerabilityPoints}</b>{vulnNotes}\n");
 
         if (penalty > 0)
             summary.Append($"\nPengurangan ({wrongConclusions}x kesimpulan salah): -{penalty}\n");
 
         int total = Mathf.Clamp(score - penalty, 0, 100);
         string body =
-            $"<b>Metode masuk peretas:</b> {database.MethodLabel(scenario.correctMethod)}\n\n" +
+            $"<b>Metode masuk peretas:</b> {database.MethodLabel(scenario.correctMethod)}\n" +
+            $"   {Mark(true)} Alasannya: {(string.IsNullOrEmpty(scenario.methodReason) ? scenario.failHint : scenario.methodReason)}\n\n" +
             summary +
             $"\n<b>Total Chapter 1: {total} / 100</b>";
 
@@ -565,6 +565,9 @@ public class Chapter1Controller : MonoBehaviour
 
         popup.Show("Chapter 1 Selesai", body, "Lanjut ke Chapter 2", GoToNextChapter);
     }
+
+    /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
+    static string Mark(bool ok) => ok ? "<color=#1d7a32>Benar</color> -" : "<color=#b42318>Salah</color> -";
 
     void GoToNextChapter()
     {

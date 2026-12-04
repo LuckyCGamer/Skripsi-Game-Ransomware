@@ -430,35 +430,44 @@ namespace Chapter3
             return s.ToString();
         }
 
+        /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
+        static string Mark(bool ok) => ok ? "<color=#1d7a32>Benar</color> -" : "<color=#b42318>Salah</color> -";
+
         public int CalculateScore(out string summary)
         {
             var s = new StringBuilder();
             int response = ResponseActivated ? ResponsePoints : 0;
-            s.Append($"1. Aktifkan rencana IR: {response}/{ResponsePoints}\n");
-            if (response == 0)
+            s.Append($"<b>1. Aktifkan rencana IR: {response}/{ResponsePoints}</b>\n");
+            if (response > 0)
+                s.Append($"   {Mark(true)} Rencana IR diaktifkan sebagai tindakan pertama, sehingga tim langsung tahu sistem mana yang terinfeksi dan langkah apa yang harus diambil.\n");
+            else
                 s.Append(readiness.hasIncidentResponse
-                    ? "   - Rencana IR seharusnya diaktifkan sebagai tindakan pertama.\n"
-                    : "   - Rencana IR belum disiapkan pada Chapter 2.\n");
+                    ? $"   {Mark(false)} Rencana IR seharusnya diaktifkan sebagai tindakan pertama. Membayar tebusan, menyalakan ulang, atau menunggu tidak menghentikan serangan.\n"
+                    : $"   {Mark(false)} Rencana IR belum disiapkan pada Chapter 2, sehingga tidak dapat diaktifkan.\n");
 
+            var infected = Systems.Where(x => x.isInfected).Select(x => x.data.displayName).ToList();
             int isolation = spreadAfterDetection ? 0 : IsolationPoints;
-            s.Append($"2. Isolasi sistem terinfeksi: {isolation}/{IsolationPoints}\n");
-            if (spreadAfterDetection)
-                s.Append("   - Ransomware sempat menyebar setelah terdeteksi. Isolasi sistem terinfeksi lebih cepat.\n");
+            s.Append($"<b>2. Isolasi sistem terinfeksi: {isolation}/{IsolationPoints}</b>\n");
+            s.Append(isolation > 0
+                ? $"   {Mark(true)} {string.Join(", ", infected)} diisolasi sebelum ransomware sempat menyebar, sehingga sistem lain dan cadangan tetap aman.\n"
+                : $"   {Mark(false)} Ransomware sempat menyebar setelah terdeteksi. Isolasi sistem terinfeksi lebih cepat untuk menghentikan penyebaran.\n");
 
             int priority = FirstRestored != null && FirstRestored.data.priority == expectedFirst.data.priority ? PriorityPoints : 0;
-            s.Append($"3. Sistem yang dipulihkan lebih dulu: {priority}/{PriorityPoints}\n");
+            s.Append($"<b>3. Sistem yang dipulihkan lebih dulu: {priority}/{PriorityPoints}</b>\n");
             if (FirstRestored != null)
-                s.Append($"   - Pilihanmu: {FirstRestored.data.displayName}." +
-                         (priority > 0 ? "\n" : $" Seharusnya {expectedFirst.data.displayName}: {expectedFirst.data.reason}\n"));
+                s.Append(priority > 0
+                    ? $"   {Mark(true)} {FirstRestored.data.displayName} dipulihkan lebih dulu karena {FirstRestored.data.reason}\n"
+                    : $"   {Mark(false)} Pilihanmu {FirstRestored.data.displayName}. Seharusnya {expectedFirst.data.displayName}, karena {expectedFirst.data.reason}\n");
 
-            s.Append($"4. Pulihkan data dari cadangan: {RestorePoints}/{RestorePoints}\n");
+            s.Append($"<b>4. Pulihkan data dari cadangan: {RestorePoints}/{RestorePoints}</b>\n");
             foreach (var x in Systems.Where(x => x.isInfected))
-                s.Append($"   - {x.data.displayName}: " + (x.outcome == Outcome.Restored
-                    ? $"berhasil dari {TimeLabel(x.restoredFrom.minute)}, data hilang {DataGapText(x.restoredFrom)}.\n"
-                    : $"gagal, {x.failureReason}.\n"));
+                s.Append(x.outcome == Outcome.Restored
+                    ? $"   {Mark(true)} {x.data.displayName} dipulihkan dari cadangan {TimeLabel(x.restoredFrom.minute)}" +
+                      (x.restoredFrom.verified == true ? " yang sudah diverifikasi utuh" : "") + $", data hilang {DataGapText(x.restoredFrom)}.\n"
+                    : $"   {Mark(false)} {x.data.displayName} gagal dipulihkan: {x.failureReason}.\n");
             int failedRestores = Systems.Sum(x => x.failedRestores);
             if (failedRestores > 0)
-                s.Append($"   - {failedRestores}x memulihkan dari cadangan rusak. Verifikasi cadangan dulu sebelum memulihkan.\n");
+                s.Append($"   {Mark(false)} {failedRestores}x memulihkan dari cadangan rusak. Verifikasi cadangan dulu sebelum memulihkan.\n");
 
             int penalty = Recovered ? 0 : FailurePenalty;
             if (penalty > 0) s.Append($"\nPengurangan (pemulihan gagal): -{penalty}\n");

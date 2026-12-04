@@ -22,6 +22,7 @@ MonoBehaviour:
     Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
   correctMethod: 0
   failHint: Program asing berjalan dari folder Downloads setelah sebuah berkas dibuka. Periksa kembali lampiran email, terutama ekstensi berkas dan permintaan untuk menekan "Enable Content".
+  methodReason: Program asing svchost32.exe muncul dari folder Downloads tepat setelah berkas lamaran dibuka. Lampiran CV_Andi_Pratama.docm berisi makro berbahaya yang berjalan saat "Enable Content" ditekan.
   emails:
   - senderName: Andi Pratama
     senderAddress: andi.pratama.cv@gmail.com

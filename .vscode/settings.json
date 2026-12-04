@@ -67,5 +67,7 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Skripsi Game Ransomware.slnx"
+    "dotnet.defaultSolution": "Skripsi Game Ransomware.slnx",
+    "dotnet.projects.enableFileBasedPrograms": false,
+    "dotnet.preferCSharpExtension": true
 }

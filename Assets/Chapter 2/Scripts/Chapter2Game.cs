@@ -153,42 +153,67 @@ namespace Chapter2
             return missing;
         }
 
+        /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
+        static string Mark(bool ok) => ok ? "<color=#1d7a32>Benar</color> -" : "<color=#b42318>Salah</color> -";
+
         public int CalculateScore(out string summary)
         {
             var s = new StringBuilder();
             var backedUp = Choices.Where(c => c.IsBackedUp).ToList();
             int score = 0;
 
-            // Pilih berkas/sistem penting: penuh jika tepat, 0 jika tidak.
+            // Pilih berkas/sistem penting: penuh jika tepat, 0 jika tidak. Setiap berkas dijelaskan.
             var wrong = Choices.Where(c => c.IsBackedUp != c.file.isImportant).ToList();
             int selection = backedUp.Count > 0 && wrong.Count == 0 ? SelectionPoints : 0;
             score += selection;
-            s.Append($"1. Pilih berkas/sistem penting: {selection}/{SelectionPoints}\n");
-            foreach (var c in wrong)
-                s.Append($"   - {c.file.displayName} seharusnya {(c.file.isImportant ? "dicadangkan" : "tidak dicadangkan")}: {c.file.reason}\n");
+            s.Append($"<b>1. Pilih berkas/sistem penting: {selection}/{SelectionPoints}</b>\n");
+            foreach (var c in Choices)
+            {
+                bool ok = c.IsBackedUp == c.file.isImportant;
+                string action = c.file.isImportant ? "dicadangkan" : "tidak dicadangkan";
+                s.Append($"   {Mark(ok)} {c.file.displayName} {(ok ? action : "seharusnya " + action)}: {c.file.reason}\n");
+            }
 
             // Frekuensi dan lokasi memakai pilihan terendah di antara berkas yang dicadangkan.
             int frequency = backedUp.Count > 0 ? backedUp.Min(c => c.frequency.points) : 0;
             int frequencyMax = Max(c => c.file.frequencyOptions.Select(o => o.points));
             score += frequency;
-            s.Append($"2. Frekuensi pencadangan: {frequency}/{frequencyMax}\n");
-            foreach (var c in backedUp) s.Append($"   - {c.file.displayName}: {c.frequency.label}. {c.frequency.description}\n");
+            s.Append($"<b>2. Frekuensi pencadangan: {frequency}/{frequencyMax}</b>\n");
+            foreach (var c in backedUp)
+            {
+                var best = c.file.frequencyOptions.OrderByDescending(o => o.points).First();
+                bool ok = c.frequency.points >= best.points;
+                s.Append($"   {Mark(ok)} {c.file.displayName}: {c.frequency.label}. {c.frequency.description}" +
+                         (ok ? "\n" : $" Pilihan terbaik: {best.label}.\n"));
+            }
+            if (backedUp.Count == 0) s.Append($"   {Mark(false)} Tidak ada berkas yang dicadangkan.\n");
 
             int done = backedUp.Count > 0 ? SelectionDonePoints : 0;
             score += done;
-            s.Append($"3. Pemilihan berkas selesai: {done}/{SelectionDonePoints}\n");
+            s.Append($"<b>3. Pemilihan berkas selesai: {done}/{SelectionDonePoints}</b>\n");
+            s.Append(done > 0
+                ? $"   {Mark(true)} Semua berkas sudah ditentukan frekuensi dan lokasinya sebelum persiapan diselesaikan.\n"
+                : $"   {Mark(false)} Tidak ada berkas yang dicadangkan, sehingga tidak ada data yang bisa dipulihkan.\n");
 
             int location = backedUp.Count > 0 ? backedUp.Min(c => c.storage.points) : 0;
             int locationMax = Max(c => c.file.storageOptions.Select(o => o.points));
             score += location;
-            s.Append($"4. Lokasi server cadangan: {location}/{locationMax}\n");
-            foreach (var c in backedUp) s.Append($"   - {c.file.displayName}: {c.storage.label}. {c.storage.description}\n");
+            s.Append($"<b>4. Lokasi server cadangan: {location}/{locationMax}</b>\n");
+            foreach (var c in backedUp)
+            {
+                var best = c.file.storageOptions.OrderByDescending(o => o.points).First();
+                bool ok = c.storage.points >= best.points;
+                s.Append($"   {Mark(ok)} {c.file.displayName}: {c.storage.label}. {c.storage.description}" +
+                         (ok ? (c.storage.IsOffsite ? " Lokasinya terpisah dari jaringan produksi, jadi tidak ikut terenkripsi bersama sistem utama.\n" : "\n")
+                             : " Pilih lokasi yang terpisah dari jaringan produksi.\n"));
+            }
 
             int plan = HasDisasterRecovery && HasIncidentResponse ? PlanPoints : 0;
             score += plan;
-            s.Append($"5. Rencana DR dan IR: {plan}/{PlanPoints}\n");
-            if (plan == 0)
-                s.Append($"   - Belum disiapkan: {string.Join(" dan ", MissingPlans())}.\n");
+            s.Append($"<b>5. Rencana DR dan IR: {plan}/{PlanPoints}</b>\n");
+            s.Append(plan > 0
+                ? $"   {Mark(true)} Rencana DR menyiapkan cara memulihkan sistem dan data, dan rencana IR menyiapkan langkah saat serangan terjadi, sehingga bisa langsung diaktifkan pada Chapter 3.\n"
+                : $"   {Mark(false)} Belum disiapkan: {string.Join(" dan ", MissingPlans())}. Tanpa rencana, penanganan serangan berjalan tanpa panduan.\n");
 
             var extras = new List<string>();
             if (HasTraining) extras.Add("pelatihan IR");

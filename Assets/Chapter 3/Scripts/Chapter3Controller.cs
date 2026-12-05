@@ -177,6 +177,38 @@ namespace Chapter3
                 panels[i].SetActive(i == index);
                 tabs[i].targetGraphic.color = i == index ? tabActiveColor : tabInactiveColor;
             }
+            currentTab = index;
+            if (game != null) RefreshBadges();
+        }
+
+        // ------------------------------------------------------------------ notifikasi tab
+        // Tanda angka pada tab lain agar pemain tahu ada yang perlu dilihat di sana:
+        //   File              : sistem terinfeksi yang belum ditangani (hanya jika rencana IR aktif, karena
+        //                       tanpa rencana infeksi belum teridentifikasi),
+        //   Backup Protection : server cadangan yang terenkripsi sejak tab ini terakhir dibuka,
+        //   Activity          : aktivitas yang selesai sejak tab ini terakhir dibuka.
+        const int FileTab = 0, BackupTab = 1, ActivityTab = 2;
+        TabBadge[] badges;
+        int currentTab, seenEncrypted, seenFinished, finishedTotal;
+
+        void RefreshBadges()
+        {
+            if (badges == null)
+            {
+                badges = new TabBadge[tabs.Length];
+                for (int i = 0; i < tabs.Length; i++) badges[i] = TabBadge.Attach(tabs[i]);
+            }
+            int encrypted = game.Servers.Count(s => s.encrypted);
+            int finished = finishedTotal; // riwayat dibatasi 20, jadi dihitung terpisah
+            if (currentTab == BackupTab) seenEncrypted = encrypted;
+            if (currentTab == ActivityTab) seenFinished = finished;
+
+            int infected = game.ResponseActivated ? game.Systems.Count(s => s.isInfected && s.outcome == Outcome.None) : 0;
+            int[] counts = new int[tabs.Length];
+            if (FileTab < counts.Length) counts[FileTab] = infected;
+            if (BackupTab < counts.Length) counts[BackupTab] = encrypted - seenEncrypted;
+            if (ActivityTab < counts.Length) counts[ActivityTab] = finished - seenFinished;
+            for (int i = 0; i < badges.Length; i++) badges[i].Set(i == currentTab ? 0 : counts[i]);
         }
 
         void Refresh()
@@ -211,6 +243,7 @@ namespace Chapter3
             int hit = game.Systems.Count(s => s.isInfected) + game.Servers.Count(s => s.encrypted);
             if (shownInfected >= 0 && hit > shownInfected) Sfx.Play(Sfx.Alarm);
             shownInfected = hit;
+            RefreshBadges();
         }
 
         int shownInfected = -1;
@@ -251,7 +284,10 @@ namespace Chapter3
                 }
                 // Aktivitas selesai: bel jika berhasil, bunyi salah jika gagal (batal sudah berbunyi saat ditekan).
                 if (i >= running && heardFinished.Add(activity) && !activity.cancelled)
+                {
+                    finishedTotal++;
                     Sfx.Play(activity.success ? Sfx.ActivityDone : Sfx.Wrong);
+                }
             }
             // activity_empty adalah teks di atas panel (bukan bagian daftar), jadi saat ada riwayat
             // keterangan "tidak ada aktivitas" ditulis di judul riwayat agar tidak bertumpuk.

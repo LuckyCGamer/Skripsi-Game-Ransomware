@@ -156,8 +156,10 @@ namespace Chapter2
         /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
         static string Mark(bool ok) => ok ? "<color=#1d7a32>Benar</color> -" : "<color=#b42318>Salah</color> -";
 
-        public int CalculateScore(out string summary)
+        /// <param name="report">Diisi kategori dan kartu keputusan untuk layar hasil (opsional).</param>
+        public int CalculateScore(out string summary, ResultScreen.Report report = null)
         {
+            var r = report ?? new ResultScreen.Report();
             var s = new StringBuilder();
             var backedUp = Choices.Where(c => c.IsBackedUp).ToList();
             int score = 0;
@@ -172,6 +174,7 @@ namespace Chapter2
                 bool ok = c.IsBackedUp == c.file.isImportant;
                 string action = c.file.isImportant ? "dicadangkan" : "tidak dicadangkan";
                 s.Append($"   {Mark(ok)} {c.file.displayName} {(ok ? action : "seharusnya " + action)}: {c.file.reason}\n");
+                r.Add(ok, "Pilih berkas penting", $"{c.file.displayName} {(ok ? action : "seharusnya " + action)}", c.file.reason);
             }
 
             // Frekuensi dan lokasi memakai pilihan terendah di antara berkas yang dicadangkan.
@@ -185,8 +188,14 @@ namespace Chapter2
                 bool ok = c.frequency.points >= best.points;
                 s.Append($"   {Mark(ok)} {c.file.displayName}: {c.frequency.label}. {c.frequency.description}" +
                          (ok ? "\n" : $" Pilihan terbaik: {best.label}.\n"));
+                r.Add(ok, "Frekuensi pencadangan", $"{c.file.displayName}: {c.frequency.label}" + (ok ? "" : $" (terbaik: {best.label})"),
+                      c.frequency.description);
             }
-            if (backedUp.Count == 0) s.Append($"   {Mark(false)} Tidak ada berkas yang dicadangkan.\n");
+            if (backedUp.Count == 0)
+            {
+                s.Append($"   {Mark(false)} Tidak ada berkas yang dicadangkan.\n");
+                r.Add(false, "Frekuensi pencadangan", "Tidak ada berkas yang dicadangkan", "Tanpa cadangan, data yang dienkripsi tidak bisa dipulihkan.");
+            }
 
             int done = backedUp.Count > 0 ? SelectionDonePoints : 0;
             score += done;
@@ -194,6 +203,9 @@ namespace Chapter2
             s.Append(done > 0
                 ? $"   {Mark(true)} Semua berkas sudah ditentukan frekuensi dan lokasinya sebelum persiapan diselesaikan.\n"
                 : $"   {Mark(false)} Tidak ada berkas yang dicadangkan, sehingga tidak ada data yang bisa dipulihkan.\n");
+
+            if (done == 0)
+                r.Add(false, "Pemilihan berkas", "Pemilihan berkas belum lengkap", "Tidak ada berkas yang dicadangkan, sehingga tidak ada data yang bisa dipulihkan.");
 
             int location = backedUp.Count > 0 ? backedUp.Min(c => c.storage.points) : 0;
             int locationMax = Max(c => c.file.storageOptions.Select(o => o.points));
@@ -206,25 +218,49 @@ namespace Chapter2
                 s.Append($"   {Mark(ok)} {c.file.displayName}: {c.storage.label}. {c.storage.description}" +
                          (ok ? (c.storage.IsOffsite ? " Lokasinya terpisah dari jaringan produksi, jadi tidak ikut terenkripsi bersama sistem utama.\n" : "\n")
                              : " Pilih lokasi yang terpisah dari jaringan produksi.\n"));
+                r.Add(ok, "Lokasi server cadangan", $"{c.file.displayName}: {c.storage.label}" + (ok ? "" : $" (terbaik: {best.label})"),
+                      c.storage.description + (ok ? (c.storage.IsOffsite ? " Terpisah dari jaringan produksi, jadi tidak ikut terenkripsi." : "")
+                                                  : " Pilih lokasi yang terpisah dari jaringan produksi."));
             }
 
             int plan = HasDisasterRecovery && HasIncidentResponse ? PlanPoints : 0;
             score += plan;
             s.Append($"<b>5. Rencana DR dan IR: {plan}/{PlanPoints}</b>\n");
             s.Append(plan > 0
-                ? $"   {Mark(true)} Rencana DR menyiapkan cara memulihkan sistem dan data, dan rencana IR menyiapkan langkah saat serangan terjadi, sehingga bisa langsung diaktifkan pada Chapter 3.\n"
+                ? $"   {Mark(true)} Rencana DR menyiapkan cara memulihkan sistem dan data yang dienkripsi ransomware, dan rencana IR menyiapkan langkah saat ransomware menyerang, sehingga bisa langsung diaktifkan pada Chapter 3.\n"
                 : $"   {Mark(false)} Belum disiapkan: {string.Join(" dan ", MissingPlans())}. Tanpa rencana, penanganan serangan berjalan tanpa panduan.\n");
 
+            if (plan > 0)
+                r.Add(true, "Rencana DR dan IR", "Rencana DR dan IR sudah disiapkan",
+                      "DR menyiapkan cara memulihkan data, IR menyiapkan langkah saat serangan. Keduanya bisa langsung dipakai di Chapter 3.");
+            else
+                r.Add(false, "Rencana DR dan IR", $"Belum disiapkan: {string.Join(" dan ", MissingPlans())}",
+                      "Tanpa rencana, penanganan serangan berjalan tanpa panduan. Rencana dapat dibeli di Shop.");
+
             var extras = new List<string>();
-            if (HasTraining) extras.Add("pelatihan IR");
+            if (HasTraining) extras.Add("simulasi ransomware");
             if (DetectMinutes >= 0) extras.Add($"monitoring (deteksi ~{DetectMinutes} menit)");
-            if (RestoreMultiplier < 1f) extras.Add("infrastruktur DR");
+            if (RestoreMultiplier < 1f) extras.Add("server pemulihan");
             if (extras.Count > 0) s.Append($"\nKesiapan tambahan untuk Chapter 3: {string.Join(", ", extras)}.\n");
 
             int penalty = noBudgetCount * NoBudgetPenalty;
-            if (penalty > 0) s.Append($"\nPengurangan ({noBudgetCount}x anggaran tidak cukup): -{penalty}\n");
+            if (penalty > 0)
+            {
+                s.Append($"\nPengurangan ({noBudgetCount}x anggaran tidak cukup): -{penalty}\n");
+                r.Add(false, "Anggaran", $"Anggaran tidak cukup {noBudgetCount}x (-{penalty} poin)",
+                      "Membeli melebihi anggaran mengurangi poin. Periksa sisa uang sebelum membeli.");
+            }
 
             int total = Mathf.Clamp(score - penalty, 0, 100);
+            r.total = total;
+            r.penalty = penalty;
+            r.penaltyLabel = $"Anggaran tidak cukup {noBudgetCount}x";
+            r.AddCategory("Pilih berkas penting", selection, SelectionPoints);
+            r.AddCategory("Frekuensi pencadangan", frequency, frequencyMax);
+            r.AddCategory("Pemilihan berkas selesai", done, SelectionDonePoints);
+            r.AddCategory("Lokasi server cadangan", location, locationMax);
+            r.AddCategory("Rencana DR dan IR", plan, PlanPoints);
+            if (extras.Count > 0) r.note = "Kesiapan tambahan: " + string.Join(", ", extras);
             s.Append($"\n<b>Total Chapter 2: {total} / 100</b>");
             summary = s.ToString();
             return total;

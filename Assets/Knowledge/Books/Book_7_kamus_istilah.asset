@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_7_kamus_istilah
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Kamus Istilah
+  subtitle: Glosarium keamanan
+  coverColor: {r: 0.68, g: 0.42, b: 0.14, a: 1}
+  pages:
+  - '<b>Air-gap</b>: backup yang diputus total dari jaringan.
+
+    <b>Backup / cadangan</b>: salinan data untuk dipulihkan jika data asli rusak atau terkunci.
+
+    <b>CVE</b>: kode resmi untuk celah keamanan yang sudah diketahui publik.
+
+    <b>Dekripsi</b>: membuka kembali data terenkripsi dengan kunci.
+
+    <b>Double extortion</b>: mengenkripsi data sekaligus mengancam menyebar data curian.
+
+    <b>DR (Disaster Recovery)</b>: rencana memulihkan sistem dan data.'
+  - '<b>EDR</b>: software yang memantau perilaku komputer dan bisa menghentikan proses mencurigakan.
+
+    <b>Enkripsi</b>: mengacak data sehingga hanya bisa dibaca dengan kunci.
+
+    <b>Immutable backup</b>: backup yang tidak bisa diubah atau dihapus selama jangka waktu tertentu.
+
+    <b>IR (Incident Response)</b>: rencana menangani serangan yang sedang terjadi.
+
+    <b>Isolasi</b>: memutus perangkat terinfeksi dari jaringan.
+
+    <b>Malware</b>: program jahat, termasuk ransomware.'
+  - '<b>MFA</b>: login dengan dua bukti, misalnya kata sandi dan kode di ponsel.
+
+    <b>Offsite</b>: disimpan di lokasi yang berbeda dari kantor atau jaringan utama.
+
+    <b>Patch</b>: pembaruan yang menutup celah keamanan.
+
+    <b>Phishing</b>: penipuan lewat pesan yang menyamar sebagai pihak tepercaya.
+
+    <b>RaaS</b>: Ransomware-as-a-Service, ransomware yang disewakan kepada penjahat lain.
+
+    <b>RDP</b>: akses desktop jarak jauh, sering jadi pintu masuk jika kata sandinya lemah.'
+  - '<b>RPO</b>: batas data yang boleh hilang, diukur dari waktu backup terakhir.
+
+    <b>RTO</b>: batas waktu sistem boleh berhenti sampai pulih kembali.
+
+    <b>SOC</b>: tim yang memantau keamanan organisasi terus-menerus.
+
+    <b>Tautan pendek</b>: alamat singkat (misalnya bit.ly) yang menyembunyikan tujuan asli.
+
+    <b>Tebusan (ransom)</b>: bayaran yang diminta penyerang.
+
+    <b>3-2-1</b>: 3 salinan, 2 jenis media, 1 di lokasi lain.'

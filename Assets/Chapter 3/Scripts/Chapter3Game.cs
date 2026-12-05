@@ -14,7 +14,7 @@ namespace Chapter3
     /// <summary>Satu cadangan pada riwayat sebuah sistem.</summary>
     public class BackupEntry
     {
-        public int minute;        // menit sejak hari pertama riwayat pukul 00:00
+        public int minute;        // menit sejak hari pertama riwayat jam 00:00
         public bool failed;       // pekerjaan backup gagal, tidak ada salinan
         public bool corrupt;      // salinan rusak, baru ketahuan saat diverifikasi
         public bool? verified;    // null = belum diverifikasi
@@ -48,7 +48,21 @@ namespace Chapter3
         public string label;
         public float duration, elapsed;
         public Action onComplete;
+        public ActivityGuide guide;
+        /// <summary>Daftar langkah dibuka pemain pada tab Activity.</summary>
+        public bool expanded;
+        public bool finished;
+        /// <summary>Hasil aktivitas (pesan log saat selesai), ditampilkan pada riwayat.</summary>
+        public string result;
+        public bool success = true;
+        /// <summary>Dijalankan saat pemain membatalkan; null = aktivitas ini tidak dapat dibatalkan.</summary>
+        public Action onCancel;
+        public bool cancelled;
+        public bool CanCancel => onCancel != null && !finished;
         public float Progress => Mathf.Clamp01(elapsed / duration);
+        public int StepCount => guide?.steps?.Length ?? 0;
+        /// <summary>Langkah yang sedang dikerjakan, mengikuti progres.</summary>
+        public int CurrentStep => StepCount == 0 ? -1 : Mathf.Min(StepCount - 1, Mathf.FloorToInt(Progress * StepCount));
     }
 
     /// <summary>Kesiapan dari Chapter 2 yang memengaruhi Chapter 3.</summary>
@@ -84,6 +98,10 @@ namespace Chapter3
         public readonly List<SystemState> Systems = new List<SystemState>();
         public readonly List<ServerState> Servers = new List<ServerState>();
         public readonly List<Activity> Activities = new List<Activity>();
+        /// <summary>Aktivitas yang sudah selesai, terbaru di depan.</summary>
+        public readonly List<Activity> History = new List<Activity>();
+        public const int HistoryLimit = 20;
+        Activity completing;
         public event Action<string> Logged;
 
         /// <summary>Menit setelah serangan terdeteksi (waktu bermain).</summary>
@@ -91,7 +109,7 @@ namespace Chapter3
         public int DetectMinute { get; }
         /// <summary>Menit sejak serangan dimulai.</summary>
         public float AttackMinutes => DetectMinute + Minutes;
-        /// <summary>Waktu serangan, dalam menit sejak hari pertama riwayat pukul 00:00.</summary>
+        /// <summary>Waktu serangan, dalam menit sejak hari pertama riwayat jam 00:00.</summary>
         public int AttackAbs { get; }
         public int Contractors { get; private set; }
         public bool ResponseActivated { get; private set; }
@@ -178,7 +196,12 @@ namespace Chapter3
                 a.elapsed += seconds;
                 if (a.elapsed < a.duration) continue;
                 Activities.Remove(a);
+                completing = a;
                 a.onComplete();
+                completing = null;
+                a.finished = true;
+                History.Insert(0, a);
+                if (History.Count > HistoryLimit) History.RemoveAt(History.Count - 1);
             }
             CheckEvents(true);
         }
@@ -220,21 +243,37 @@ namespace Chapter3
             }
         }
 
-        bool StartActivity(string label, float duration, Action onComplete)
+        bool StartActivity(string label, float duration, ActivityGuide guide, Action onComplete, Action onCancel = null)
         {
             if (StaffFree <= 0)
             {
                 Log("Semua IT Staff sedang sibuk. Tunggu aktivitas selesai atau gunakan Hire Contractor.");
                 return false;
             }
-            Activities.Add(new Activity { label = label, duration = Mathf.Max(0.5f, duration * Speed), onComplete = onComplete });
+            Activities.Add(new Activity { label = label, duration = Mathf.Max(0.5f, duration * Speed), guide = guide, onComplete = onComplete, onCancel = onCancel });
             Log(label + " dimulai.");
             return true;
+        }
+
+        /// <summary>Batalkan aktivitas yang sedang berjalan (hanya isolasi dan menghubungkan kembali).
+        /// Kondisi sistem tidak berubah dan IT Staff kembali bebas.</summary>
+        public void Cancel(Activity a)
+        {
+            if (!a.CanCancel || !Activities.Remove(a)) return;
+            a.onCancel();
+            a.cancelled = true;
+            a.success = false;
+            a.finished = true;
+            a.result = "Dibatalkan oleh pemain. Kondisi sistem tidak berubah.";
+            History.Insert(0, a);
+            if (History.Count > HistoryLimit) History.RemoveAt(History.Count - 1);
+            Log(a.label + " dibatalkan.");
         }
 
         void Log(string message, float attackMinute = -1)
         {
             float at = attackMinute >= 0 ? attackMinute : AttackMinutes;
+            if (completing != null && completing.result == null) completing.result = message;
             Logged?.Invoke($"[{Clock(AttackAbs + Mathf.FloorToInt(at))}] {message}");
         }
 
@@ -259,34 +298,34 @@ namespace Chapter3
         public void Isolate(SystemState s)
         {
             if (s.isolated || s.busy) return;
-            s.busy = StartActivity("Isolasi " + s.data.displayName, database.isolateSeconds, () =>
+            s.busy = StartActivity("Isolasi " + s.data.displayName, database.isolateSeconds, ActivityGuide.IsolateSystem, () =>
             {
                 s.busy = false;
                 s.isolated = true;
                 Log(s.data.displayName + " sudah terisolasi." + (Contained ? " Penyebaran serangan terkendali." : ""));
-            });
+            }, () => s.busy = false);
         }
 
         public void Reconnect(SystemState s)
         {
             if (!s.isolated || s.busy) return;
-            s.busy = StartActivity("Menghubungkan " + s.data.displayName, database.reconnectSeconds, () =>
+            s.busy = StartActivity("Menghubungkan " + s.data.displayName, database.reconnectSeconds, ActivityGuide.Reconnect, () =>
             {
                 s.busy = false;
                 s.isolated = false;
                 Log(s.data.displayName + " terhubung kembali." + (Contained ? "" : " Serangan dapat menyebar lagi!"));
-            });
+            }, () => s.busy = false);
         }
 
         public void Isolate(ServerState s)
         {
             if (s.isolated || s.busy || s.encrypted || s.IsOffline) return;
-            s.busy = StartActivity("Isolasi " + s.data.displayName, database.isolateSeconds, () =>
+            s.busy = StartActivity("Isolasi " + s.data.displayName, database.isolateSeconds, ActivityGuide.IsolateServer, () =>
             {
                 s.busy = false;
                 s.isolated = true;
                 Log(s.data.displayName + (s.encrypted ? " terisolasi, tetapi isinya sudah terenkripsi." : " terlindungi dari serangan."));
-            });
+            }, () => s.busy = false);
         }
 
         // ------------------------------------------------------------------ aksi 3 dan 4: cadangan dan pemulihan
@@ -317,7 +356,7 @@ namespace Chapter3
         public void Investigate(SystemState s)
         {
             if (s.busy) return;
-            s.busy = StartActivity("Investigasi cadangan " + s.data.displayName, database.investigateSeconds, () =>
+            s.busy = StartActivity("Investigasi cadangan " + s.data.displayName, database.investigateSeconds, ActivityGuide.Investigate, () =>
             {
                 s.busy = false;
                 s.investigated = true;
@@ -332,7 +371,7 @@ namespace Chapter3
         public void Verify(SystemState s, BackupEntry b)
         {
             if (s.busy || StateOf(b) != BackupState.Unknown) return;
-            s.busy = StartActivity($"Verifikasi cadangan {TimeLabel(b.minute)} {s.data.displayName}", database.verifySeconds, () =>
+            s.busy = StartActivity($"Verifikasi cadangan {TimeLabel(b.minute)} {s.data.displayName}", database.verifySeconds, ActivityGuide.Verify, () =>
             {
                 s.busy = false;
                 b.verified = !b.corrupt;
@@ -360,7 +399,8 @@ namespace Chapter3
             var candidates = Systems.Where(x => x.NeedsRestore && x.backups.Any(IsUsable)).ToList();
             if (candidates.Count == 0) candidates = Systems.Where(x => x.NeedsRestore).ToList();
 
-            s.busy = StartActivity($"Pemulihan {s.data.displayName} dari {TimeLabel(b.minute)}", RestoreSeconds(b), () => CompleteRestore(s, b));
+            s.busy = StartActivity($"Pemulihan {s.data.displayName} dari {TimeLabel(b.minute)}", RestoreSeconds(b),
+                UsableLocation(b) == BackupLocation.Offline ? ActivityGuide.RestoreOffline : ActivityGuide.Restore, () => CompleteRestore(s, b));
             if (!s.busy || FirstRestored != null) return;
             FirstRestored = s;
             expectedFirst = candidates.OrderBy(x => x.data.priority).First();
@@ -372,6 +412,7 @@ namespace Chapter3
             if (b.corrupt || !IsUsable(b))
             {
                 s.failedRestores++;
+                if (completing != null) completing.success = false;
                 if (b.corrupt) b.verified = false;
                 Log($"Pemulihan {s.data.displayName} dari {TimeLabel(b.minute)} gagal: cadangan {(b.corrupt ? "rusak" : "tidak dapat dipakai")}. Pilih cadangan lain.");
                 return;
@@ -408,33 +449,56 @@ namespace Chapter3
         /// <summary>Kerugian perusahaan = kerugian data hilang + kerugian gangguan operasional.</summary>
         public long CalculateLoss() => DataLoss + DowntimeLoss;
 
-        /// <summary>Rincian cara kerugian perusahaan dihitung, untuk ditampilkan kepada pemain.</summary>
+        /// <summary>Penjelasan singkat kenapa perusahaan rugi sebesar ini, ditampilkan sebelum skor.</summary>
+        static string Duration(int m) => m < 60 ? $"{m} menit" : m % 60 == 0 ? $"{m / 60} jam" : $"{m / 60} jam {m % 60} menit";
+
         public string LossBreakdown()
         {
             var s = new StringBuilder();
             int minutes = Mathf.FloorToInt(AttackMinutes);
-            s.Append("<b>Rincian kerugian perusahaan</b>\n");
+            string R(long v) => Chapter3Controller.Rupiah(v);
 
-            s.Append("1. Data hilang (sistem yang gagal dipulihkan):\n");
+            s.Append($"<b>Total kerugian: <color=#C0392B>{R(CalculateLoss())}</color></b>\n\n");
+
+            // 1. Gangguan operasional
+            s.Append($"<b>1. Operasional berhenti {Duration(minutes)}: {R(DowntimeLoss)}</b>\n");
+            s.Append($"<margin-left=4%>Dari serangan jam {Clock(AttackAbs)} sampai pemulihan selesai jam {Clock(AttackAbs + minutes)}, " +
+                     $"perusahaan tidak bisa bekerja. Setiap jam rugi {R(database.lossPerHour)}.</margin>\n");
+
+            // 2. Data hilang permanen
             var failed = Systems.Where(x => x.outcome == Outcome.Failed).ToList();
-            if (failed.Count == 0) s.Append("   - Tidak ada: Rp0\n");
-            foreach (var x in failed)
-                s.Append($"   - {x.data.displayName}: {Chapter3Controller.Rupiah(x.data.lossIfFailed)}\n");
-            s.Append($"   Subtotal: {Chapter3Controller.Rupiah(DataLoss)}\n");
+            s.Append($"<b>2. Data hilang permanen: {R(DataLoss)}</b>\n");
+            if (failed.Count == 0) s.Append("<margin-left=4%>Tidak ada. Semua sistem berhasil dipulihkan.</margin>\n");
+            for (int i = 0; i < failed.Count; i++)
+            {
+                var x = failed[i];
+                string why = string.IsNullOrEmpty(x.failureReason) ? "belum dipulihkan" : x.failureReason;
+                // Indentasi dibuka sekali dan ditutup di baris terakhir agar baris terbungkus tetap menjorok.
+                s.Append($"{(i == 0 ? "<margin-left=4%>" : "")}- {x.data.displayName} ({R(x.data.lossIfFailed)}): {why}.{(i == failed.Count - 1 ? "</margin>" : "")}\n");
+            }
 
-            s.Append("2. Gangguan operasional:\n");
-            s.Append($"   - Pukul {Clock(AttackAbs)} sampai {Clock(AttackAbs + minutes)} = {minutes / 60} jam {minutes % 60:00} menit\n");
-            s.Append($"   - {minutes} menit / 60 x {Chapter3Controller.Rupiah(database.lossPerHour)} per jam = {Chapter3Controller.Rupiah(DowntimeLoss)}\n");
+            // 3. Data sejak cadangan terakhir ikut hilang walaupun pemulihan berhasil
+            var restored = Systems.Where(x => x.isInfected && x.outcome == Outcome.Restored && x.restoredFrom != null).ToList();
+            if (restored.Count > 0)
+            {
+                s.Append("<b>3. Data terbaru tetap hilang</b>\n");
+                s.Append("<margin-left=4%>Cadangan hanya berisi data sampai saat cadangan dibuat. Data setelahnya hilang dan harus diinput ulang:\n");
+                foreach (var x in restored)
+                    s.Append($"- {x.data.displayName}: {Duration(AttackAbs - x.restoredFrom.minute)} terakhir (cadangan {TimeLabel(x.restoredFrom.minute)})\n");
+                s.Append("</margin>");
+            }
 
-            s.Append($"<b>Total kerugian: {Chapter3Controller.Rupiah(DataLoss)} + {Chapter3Controller.Rupiah(DowntimeLoss)} = {Chapter3Controller.Rupiah(CalculateLoss())}</b>");
+            s.Append("\n<i>Tips: isolasi lebih cepat, cadangkan lebih sering, dan verifikasi cadangan agar kerugian lebih kecil.</i>");
             return s.ToString();
         }
 
         /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
         static string Mark(bool ok) => ok ? "<color=#1d7a32>Benar</color> -" : "<color=#b42318>Salah</color> -";
 
-        public int CalculateScore(out string summary)
+        /// <param name="report">Diisi kategori dan kartu keputusan untuk layar hasil (opsional).</param>
+        public int CalculateScore(out string summary, ResultScreen.Report report = null)
         {
+            var r = report ?? new ResultScreen.Report();
             var s = new StringBuilder();
             int response = ResponseActivated ? ResponsePoints : 0;
             s.Append($"<b>1. Aktifkan rencana IR: {response}/{ResponsePoints}</b>\n");
@@ -445,12 +509,35 @@ namespace Chapter3
                     ? $"   {Mark(false)} Rencana IR seharusnya diaktifkan sebagai tindakan pertama. Membayar tebusan, menyalakan ulang, atau menunggu tidak menghentikan serangan.\n"
                     : $"   {Mark(false)} Rencana IR belum disiapkan pada Chapter 2, sehingga tidak dapat diaktifkan.\n");
 
+            if (response > 0)
+                r.Add(true, "Rencana IR", "Rencana IR diaktifkan sebagai tindakan pertama",
+                      "Tim langsung tahu sistem mana yang terinfeksi dan langkah apa yang harus diambil.");
+            else if (readiness.hasIncidentResponse)
+                r.Add(false, "Rencana IR", "Rencana IR tidak diaktifkan lebih dulu",
+                      "Membayar tebusan, menyalakan ulang, atau menunggu tidak menghentikan serangan.");
+            else
+                r.Add(false, "Rencana IR", "Rencana IR belum disiapkan di Chapter 2", "Tanpa rencana IR, tidak ada panduan saat serangan terjadi.");
+
             var infected = Systems.Where(x => x.isInfected).Select(x => x.data.displayName).ToList();
-            int isolation = spreadAfterDetection ? 0 : IsolationPoints;
+            // Poin hanya jika pemain benar-benar mengisolasi (atau memulihkan) semua sistem terinfeksi
+            // dan ransomware tidak sempat menyebar setelah terdeteksi.
+            var notIsolated = Systems.Where(x => x.isInfected && !x.isolated && x.outcome != Outcome.Restored)
+                                     .Select(x => x.data.displayName).ToList();
+            int isolation = !spreadAfterDetection && notIsolated.Count == 0 ? IsolationPoints : 0;
+            string isolationWrong = spreadAfterDetection
+                ? "Ransomware sempat menyebar setelah terdeteksi. Isolasi sistem terinfeksi lebih cepat untuk menghentikan penyebaran."
+                : $"{string.Join(", ", notIsolated)} tidak diisolasi, sehingga ransomware masih dapat menyebar ke sistem lain.";
             s.Append($"<b>2. Isolasi sistem terinfeksi: {isolation}/{IsolationPoints}</b>\n");
             s.Append(isolation > 0
                 ? $"   {Mark(true)} {string.Join(", ", infected)} diisolasi sebelum ransomware sempat menyebar, sehingga sistem lain dan cadangan tetap aman.\n"
-                : $"   {Mark(false)} Ransomware sempat menyebar setelah terdeteksi. Isolasi sistem terinfeksi lebih cepat untuk menghentikan penyebaran.\n");
+                : $"   {Mark(false)} {isolationWrong}\n");
+
+            if (isolation > 0)
+                r.Add(true, "Isolasi", "Sistem terinfeksi diisolasi tepat waktu",
+                      $"{string.Join(", ", infected)} diisolasi sebelum ransomware menyebar, sehingga sistem lain dan cadangan aman.");
+            else
+                r.Add(false, "Isolasi", spreadAfterDetection ? "Ransomware sempat menyebar setelah terdeteksi" : "Sistem terinfeksi tidak diisolasi",
+                      isolationWrong);
 
             int priority = FirstRestored != null && FirstRestored.data.priority == expectedFirst.data.priority ? PriorityPoints : 0;
             s.Append($"<b>3. Sistem yang dipulihkan lebih dulu: {priority}/{PriorityPoints}</b>\n");
@@ -459,23 +546,52 @@ namespace Chapter3
                     ? $"   {Mark(true)} {FirstRestored.data.displayName} dipulihkan lebih dulu karena {FirstRestored.data.reason}\n"
                     : $"   {Mark(false)} Pilihanmu {FirstRestored.data.displayName}. Seharusnya {expectedFirst.data.displayName}, karena {expectedFirst.data.reason}\n");
 
-            s.Append($"<b>4. Pulihkan data dari cadangan: {RestorePoints}/{RestorePoints}</b>\n");
+            if (FirstRestored == null)
+                r.Add(false, "Prioritas pemulihan", "Belum ada sistem yang dipulihkan", $"Seharusnya {expectedFirst?.data.displayName ?? "sistem terpenting"} dipulihkan lebih dulu.");
+            else if (priority > 0)
+                r.Add(true, "Prioritas pemulihan", $"{FirstRestored.data.displayName} dipulihkan lebih dulu", "Karena " + FirstRestored.data.reason);
+            else
+                r.Add(false, "Prioritas pemulihan", $"{FirstRestored.data.displayName} dipulihkan lebih dulu",
+                      $"Seharusnya {expectedFirst.data.displayName}, karena {expectedFirst.data.reason}");
+
+            // Pemulihan gagal = 30 poin pemulihan tidak didapat (sama dengan +30 lalu -30 pada rancangan).
+            int restore = Recovered ? RestorePoints : 0;
+            s.Append($"<b>4. Pulihkan data dari cadangan: {restore}/{RestorePoints}</b>\n");
             foreach (var x in Systems.Where(x => x.isInfected))
                 s.Append(x.outcome == Outcome.Restored
                     ? $"   {Mark(true)} {x.data.displayName} dipulihkan dari cadangan {TimeLabel(x.restoredFrom.minute)}" +
                       (x.restoredFrom.verified == true ? " yang sudah diverifikasi utuh" : "") + $", data hilang {DataGapText(x.restoredFrom)}.\n"
                     : $"   {Mark(false)} {x.data.displayName} gagal dipulihkan: {x.failureReason}.\n");
+            foreach (var x in Systems.Where(x => x.isInfected))
+                if (x.outcome == Outcome.Restored)
+                    r.Add(true, "Pulihkan data", $"{x.data.displayName} dipulihkan",
+                          $"Dari cadangan {TimeLabel(x.restoredFrom.minute)}" + (x.restoredFrom.verified == true ? " yang sudah diverifikasi utuh" : "") +
+                          $". Data hilang {DataGapText(x.restoredFrom)}.");
+                else
+                    r.Add(false, "Pulihkan data", $"{x.data.displayName} gagal dipulihkan", string.IsNullOrEmpty(x.failureReason) ? "Sistem belum dipulihkan."
+                              : char.ToUpper(x.failureReason[0]) + x.failureReason.Substring(1) + ".");
             int failedRestores = Systems.Sum(x => x.failedRestores);
             if (failedRestores > 0)
+            {
                 s.Append($"   {Mark(false)} {failedRestores}x memulihkan dari cadangan rusak. Verifikasi cadangan dulu sebelum memulihkan.\n");
+                r.Add(false, "Pulihkan data", $"{failedRestores}x memulihkan dari cadangan rusak", "Verifikasi cadangan dulu sebelum memulihkan.");
+            }
 
-            int penalty = Recovered ? 0 : FailurePenalty;
-            if (penalty > 0) s.Append($"\nPengurangan (pemulihan gagal): -{penalty}\n");
+            int penalty = 0;
             if (Contractors > 0) s.Append($"\nBiaya kontraktor: {Chapter3Controller.Rupiah(ContractorCost)}. Sisa uang: {Chapter3Controller.Rupiah(Money)}\n");
             s.Append($"\nKerugian perusahaan: {Chapter3Controller.Rupiah(CalculateLoss())} " +
                      $"(data hilang {Chapter3Controller.Rupiah(DataLoss)} + gangguan operasional {Chapter3Controller.Rupiah(DowntimeLoss)})\n");
 
-            int total = Mathf.Clamp(response + isolation + priority + RestorePoints - penalty, 0, 100);
+            int total = Mathf.Clamp(response + isolation + priority + restore - penalty, 0, 100);
+            r.total = total;
+            r.penalty = penalty;
+            r.penaltyLabel = "Pemulihan gagal";
+            r.AddCategory("Aktifkan rencana IR", response, ResponsePoints);
+            r.AddCategory("Isolasi sistem terinfeksi", isolation, IsolationPoints);
+            r.AddCategory("Prioritas pemulihan", priority, PriorityPoints);
+            r.AddCategory("Pulihkan data dari cadangan", restore, RestorePoints);
+            r.note = $"Kerugian perusahaan: {Chapter3Controller.Rupiah(CalculateLoss())}" +
+                     (Contractors > 0 ? $"\nBiaya kontraktor: {Chapter3Controller.Rupiah(ContractorCost)}" : "");
             s.Append($"\n<b>Total Chapter 3: {total} / 100</b>");
             summary = s.ToString();
             return total;

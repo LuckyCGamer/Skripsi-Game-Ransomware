@@ -26,6 +26,7 @@ MonoBehaviour:
   emails:
   - senderName: Andi Pratama
     senderAddress: andi.pratama.cv@gmail.com
+    avatar: {fileID: 21300000, guid: 298509cb6d1994c40ad7953a555041a6, type: 3}
     subject: Lamaran Kerja - Staf Administrasi
     body: 'Selamat siang Bapak/Ibu HRD,
 
@@ -38,74 +39,134 @@ MonoBehaviour:
       Andi'
     attachmentName: CV_Andi_Pratama.docm
     attachmentSize: 1,4 MB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 1
     reason: Berkas .docm berisi makro, dan pengirim meminta "Enable Content" agar makro berbahaya berjalan.
   - senderName: Sari (Marketing)
     senderAddress: sari@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: db9087e18ea628f4d807235266c99ea3, type: 3}
     subject: Materi Presentasi Klien
     body: Hai, ini materi presentasi untuk klien besok. Tolong dicek ya.
     attachmentName: Presentasi_Klien.pptx
     attachmentSize: 5,2 MB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 0
     reason: Pengirim internal dan lampiran presentasi biasa.
   - senderName: Bank Mandiri
     senderAddress: info@bankmandiri-secure.com
+    avatar: {fileID: 21300000, guid: 2d1f065395d40634094240834097068a, type: 3}
     subject: Pembaruan Data Nasabah
     body: Nasabah yang terhormat, data Anda harus diperbarui hari ini. Ekstrak dan jalankan formulir terlampir.
     attachmentName: Formulir_Update.zip
     attachmentSize: 820 KB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 1
     reason: Domain palsu yang meniru bank dan meminta menjalankan isi arsip .zip.
   - senderName: Direktur Utama
     senderAddress: direktur@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
     subject: Pengumuman Libur Nasional
     body: Diberitahukan bahwa kantor libur pada tanggal merah minggu depan. Selamat berlibur.
     attachmentName: 
     attachmentSize: 
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 0
     reason: Pengirim internal tanpa lampiran dan tanpa permintaan mencurigakan.
-  links:
-  - displayText: http://promo-voucher-gratis.xyz/claim
-    targetUrl: http://promo-voucher-gratis.xyz/claim
-    safe: 0
-    reason: 'Alamatnya terlihat langsung: domain .xyz tidak dikenal dengan iming-iming hadiah dan tanpa HTTPS.'
-    shortLinkDestination: 
-    shortLinkPageTitle: 
-    shortLinkCreated: 
-    shortLinkClicks: 0
-  - displayText: Formulir rekrutmen resmi
-    targetUrl: https://bit.ly/4KrJmFm
-    safe: 1
-    reason: Tautan pendek bit.ly; pratinjau bit.ly/4KrJmFm+ menunjukkan tujuan karir.ptmaju.co.id, subdomain resmi dengan HTTPS.
-    shortLinkDestination: https://karir.ptmaju.co.id/formulir
-    shortLinkPageTitle: Karir PT Maju Jaya - Formulir Lamaran
-    shortLinkCreated: 2 bulan yang lalu
-    shortLinkClicks: 342
-  - displayText: Login internet banking
-    targetUrl: http://bankmandiri-secure.com.verify-login.info
-    safe: 0
-    reason: Saat di-hover, domain sebenarnya verify-login.info; nama bank hanya dipasang di depannya.
-    shortLinkDestination: 
-    shortLinkPageTitle: 
-    shortLinkCreated: 
-    shortLinkClicks: 0
+  - senderName: Promo Voucher
+    senderAddress: hadiah@promo-voucher-gratis.xyz
+    avatar: {fileID: 21300000, guid: 0fa7c7c774fe59947869bfe5063567e0, type: 3}
+    subject: Voucher Belanja Rp500.000 Gratis!
+    body: Selamat! Anda mendapat voucher belanja Rp500.000. Klaim sekarang di {link} sebelum kuota habis!
+    attachmentName: 
+    attachmentSize: 
+    link:
+      displayText: http://promo-voucher-gratis.xyz/claim
+      targetUrl: http://promo-voucher-gratis.xyz/claim
+      safe: 0
+      reason: 'Alamatnya terlihat langsung: domain .xyz tidak dikenal dengan iming-iming hadiah dan tanpa HTTPS.'
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
+    malicious: 1
+    reason: Domain pengirim .xyz tidak dikenal dan iming-iming hadiah dipakai agar korban membuka tautan.
+  - senderName: Tim Rekrutmen
+    senderAddress: rekrutmen@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: Formulir Rekrutmen Staf Baru
+    body: 'Halo HRD,
+
+
+      Untuk lowongan staf administrasi, {link} sudah siap. Silakan bagikan kepada kandidat.
+
+
+      Terima kasih.'
+    attachmentName: 
+    attachmentSize: 
+    link:
+      displayText: formulir rekrutmen resmi
+      targetUrl: https://bit.ly/4KrJmFm
+      safe: 1
+      reason: Tautan pendek bit.ly; pratinjau bit.ly/4KrJmFm+ menunjukkan tujuan karir.ptmaju.co.id, subdomain resmi dengan HTTPS.
+      shortLinkDestination: https://karir.ptmaju.co.id/formulir
+      shortLinkPageTitle: Karir PT Maju Jaya - Formulir Lamaran
+      shortLinkCreated: 2 bulan yang lalu
+      shortLinkClicks: 342
+    malicious: 0
+    reason: Pengirim memakai domain resmi ptmaju.co.id dan tautan pendeknya mengarah ke karir.ptmaju.co.id.
   software:
   - name: Adobe Acrobat Reader
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
     installedVersion: 2023.001
     latestVersion: 2024.002
     description: Pembaca PDF. Tersedia pembaruan.
     status: 1
   - name: Windows Defender
+    icon: {fileID: 21300000, guid: 0c385d3236c646f47882f63ab7c63cd6, type: 3}
     installedVersion: 4.18.24
     latestVersion: 4.18.24
     description: Antivirus. Definisi virus sudah terbaru.
     status: 0
   - name: Microsoft Office 2016
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
     installedVersion: 16.0.4266
     latestVersion: 16.0.17
     description: Makro VBA aktif otomatis untuk semua dokumen dan versi tidak lagi didukung.
     status: 2
   - name: Zoom
+    icon: {fileID: 21300000, guid: 84d7394d0a99fca46b87f2ec7b09a886, type: 3}
     installedVersion: 6.0.2
     latestVersion: 6.0.2
     description: Aplikasi rapat daring. Versi sudah terbaru.

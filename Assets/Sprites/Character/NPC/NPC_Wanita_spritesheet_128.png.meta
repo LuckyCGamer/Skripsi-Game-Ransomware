@@ -1,0 +1,418 @@
+fileFormatVersion: 2
+guid: f8e48e9ab485bd5408b580fc030cab12
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5753614614754400102
+    second: NPC_Wanita_spritesheet_128_0
+  - first:
+      213: 7334222794505539173
+    second: NPC_Wanita_spritesheet_128_1
+  - first:
+      213: 9063890283744416433
+    second: NPC_Wanita_spritesheet_128_2
+  - first:
+      213: -7759303386738442216
+    second: NPC_Wanita_spritesheet_128_3
+  - first:
+      213: -8154814207428237829
+    second: NPC_Wanita_spritesheet_128_4
+  - first:
+      213: -7223916562662220270
+    second: NPC_Wanita_spritesheet_128_5
+  - first:
+      213: 6906087446669483926
+    second: NPC_Wanita_spritesheet_128_6
+  - first:
+      213: 7044607602390178024
+    second: NPC_Wanita_spritesheet_128_7
+  - first:
+      213: 3373886846829854675
+    second: NPC_Wanita_spritesheet_128_8
+  - first:
+      213: -746142829618155729
+    second: NPC_Wanita_spritesheet_128_9
+  - first:
+      213: -2222640079266549446
+    second: NPC_Wanita_spritesheet_128_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a986119edfd0720b0800000000000000
+      internalID: -5753614614754400102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_1
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e4312f5c468c560800000000000000
+      internalID: 7334222794505539173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b253b5c03869cd70800000000000000
+      internalID: 9063890283744416433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_3
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81048f82eaa615490800000000000000
+      internalID: -7759303386738442216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_4
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf56ee43fa744de80800000000000000
+      internalID: -8154814207428237829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_5
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e1573092e7fbb90800000000000000
+      internalID: -7223916562662220270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_6
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69fd48651f957df50800000000000000
+      internalID: 6906087446669483926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_7
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 1
+        width: 46
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e89b7a5a4973c160800000000000000
+      internalID: 7044607602390178024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_8
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dff7a9263472de20800000000000000
+      internalID: 3373886846829854675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_9
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2fa7e8bc0b25a5f0800000000000000
+      internalID: -746142829618155729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Wanita_spritesheet_128_10
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 1
+        width: 46
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3175cbbf989721e0800000000000000
+      internalID: -2222640079266549446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NPC_Wanita_spritesheet_128_0: -5753614614754400102
+      NPC_Wanita_spritesheet_128_1: 7334222794505539173
+      NPC_Wanita_spritesheet_128_10: -2222640079266549446
+      NPC_Wanita_spritesheet_128_2: 9063890283744416433
+      NPC_Wanita_spritesheet_128_3: -7759303386738442216
+      NPC_Wanita_spritesheet_128_4: -8154814207428237829
+      NPC_Wanita_spritesheet_128_5: -7223916562662220270
+      NPC_Wanita_spritesheet_128_6: 6906087446669483926
+      NPC_Wanita_spritesheet_128_7: 7044607602390178024
+      NPC_Wanita_spritesheet_128_8: 3373886846829854675
+      NPC_Wanita_spritesheet_128_9: -746142829618155729
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

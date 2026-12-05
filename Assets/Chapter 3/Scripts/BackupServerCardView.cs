@@ -11,11 +11,18 @@ namespace Chapter3
         public TMP_Text statusText;
         public TMP_Text descriptionText;
         public Button isolateButton;
+        [Tooltip("Ikon server (opsional)")]
+        public Image serverIcon;
 
         public void Show(Chapter3BackupServer data)
         {
             nameText.text = data.displayName;
             descriptionText.text = data.description;
+            if (serverIcon)
+            {
+                serverIcon.sprite = data.icon;
+                serverIcon.enabled = data.icon != null;
+            }
         }
 
         public void Refresh(ServerState s)

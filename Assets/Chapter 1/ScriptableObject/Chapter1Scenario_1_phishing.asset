@@ -16,7 +16,7 @@ MonoBehaviour:
   incidentReport: 'Sistem PT Maju Jaya telah dimasuki peretas.
 
 
-    Log server mencatat login yang <b>sah</b> menggunakan akun staf keuangan (Rina) pada pukul 02.13 dari alamat IP luar negeri. Tidak ditemukan program asing di komputer Rina.
+    Log server mencatat login yang <b>sah</b> menggunakan akun staf keuangan (Rina) pada jam 02:13 dari alamat IP luar negeri. Tidak ditemukan program asing di komputer Rina.
 
 
     Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
@@ -26,11 +26,12 @@ MonoBehaviour:
   emails:
   - senderName: Tim IT Support
     senderAddress: it-support@ptmaju-helpdesk.com
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
     subject: Verifikasi Akun Email Anda Segera
     body: 'Yth. Karyawan,
 
 
-      Akun email Anda akan DINONAKTIFKAN dalam 24 jam karena aktivitas tidak biasa. Segera lakukan verifikasi melalui tautan "Verifikasi akun email kantor" dan masukkan kata sandi Anda.
+      Akun email Anda akan DINONAKTIFKAN dalam 24 jam karena aktivitas tidak biasa. Segera {link} Anda dan masukkan kata sandi Anda.
 
 
       Salam,
@@ -38,10 +39,20 @@ MonoBehaviour:
       Tim IT'
     attachmentName: 
     attachmentSize: 
+    link:
+      displayText: verifikasi akun email kantor
+      targetUrl: http://ptmaju-co-id.login-verify.ru/owa
+      safe: 0
+      reason: Saat di-hover, domain tujuannya login-verify.ru yang meniru nama perusahaan, bukan ptmaju.co.id.
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 1
     reason: Domain pengirim bukan ptmaju.co.id, bernada mendesak, dan meminta kata sandi.
   - senderName: Budi Santoso (HRD)
     senderAddress: budi.santoso@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 31556678fa264ec4fa47787b73677674, type: 3}
     subject: Jadwal Rapat Bulanan
     body: 'Halo semua,
 
@@ -54,66 +65,102 @@ MonoBehaviour:
       Budi'
     attachmentName: Jadwal_Rapat_Juni.pdf
     attachmentSize: 128 KB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 0
     reason: Pengirim dari domain resmi dan lampiran PDF biasa.
   - senderName: DHL Express
     senderAddress: notification@dhl-paket-delivery.net
+    avatar: {fileID: 21300000, guid: 802c09b3c0d6a7347b30780f7ad33e3f, type: 3}
     subject: Paket Anda Tertahan di Gudang
-    body: Paket Anda tidak dapat dikirim karena alamat tidak lengkap. Buka resi terlampir untuk memperbarui alamat pengiriman.
-    attachmentName: Resi_Pengiriman.pdf.exe
-    attachmentSize: 2,1 MB
+    body: Paket DHL Anda tidak dapat dikirim karena alamat tidak lengkap. Silakan {link} agar paket dikirim ulang hari ini.
+    attachmentName: 
+    attachmentSize: 
+    link:
+      displayText: perbarui alamat pengiriman
+      targetUrl: https://bit.ly/3Dhl8Px
+      safe: 0
+      reason: Tautan pendek bit.ly; pratinjau bit.ly/3Dhl8Px+ menunjukkan tujuan dhl-paket-delivery.net, bukan domain resmi DHL dan tanpa HTTPS.
+      shortLinkDestination: http://dhl-paket-delivery.net/track?id=88231
+      shortLinkPageTitle: DHL Tracking - Update Alamat
+      shortLinkCreated: 3 hari yang lalu
+      shortLinkClicks: 1287
     malicious: 1
-    reason: Lampiran berekstensi ganda .pdf.exe, yaitu program yang menyamar sebagai dokumen.
+    reason: Tautan pendek bit.ly; pratinjau bit.ly/3Dhl8Px+ menunjukkan tujuan dhl-paket-delivery.net, bukan domain resmi DHL dan tanpa HTTPS.
   - senderName: Finance Dept
     senderAddress: finance@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
     subject: Laporan Keuangan Q2
     body: Berikut laporan keuangan kuartal kedua untuk ditinjau sebelum rapat direksi.
     attachmentName: Laporan_Q2.xlsx
     attachmentSize: 340 KB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 0
     reason: Pengirim internal dan lampiran spreadsheet tanpa makro.
-  links:
-  - displayText: Verifikasi akun email kantor
-    targetUrl: http://ptmaju-co-id.login-verify.ru/owa
-    safe: 0
-    reason: Saat di-hover, domain tujuannya login-verify.ru yang meniru nama perusahaan, bukan ptmaju.co.id.
-    shortLinkDestination: 
-    shortLinkPageTitle: 
-    shortLinkCreated: 
-    shortLinkClicks: 0
-  - displayText: https://hr.ptmaju.co.id/slip-gaji
-    targetUrl: https://hr.ptmaju.co.id/slip-gaji
-    safe: 1
-    reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
-    shortLinkDestination: 
-    shortLinkPageTitle: 
-    shortLinkCreated: 
-    shortLinkClicks: 0
-  - displayText: Lacak paket DHL Anda
-    targetUrl: https://bit.ly/3Dhl8Px
-    safe: 0
-    reason: Tautan pendek bit.ly; pratinjau bit.ly/3Dhl8Px+ menunjukkan tujuan dhl-paket-delivery.net, bukan domain resmi DHL dan tanpa HTTPS.
-    shortLinkDestination: http://dhl-paket-delivery.net/track?id=88231
-    shortLinkPageTitle: DHL Tracking - Update Alamat
-    shortLinkCreated: 3 hari yang lalu
-    shortLinkClicks: 1287
+  - senderName: Portal HR
+    senderAddress: hr@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: Slip Gaji Bulan Ini Sudah Terbit
+    body: 'Halo,
+
+
+      Slip gaji bulan ini sudah bisa dilihat di portal HR: {link}
+
+      Gunakan akun kantor seperti biasa.
+
+
+      Salam,
+
+      Tim HR'
+    attachmentName: 
+    attachmentSize: 
+    link:
+      displayText: https://hr.ptmaju.co.id/slip-gaji
+      targetUrl: https://hr.ptmaju.co.id/slip-gaji
+      safe: 1
+      reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
+    malicious: 0
+    reason: Pengirim memakai domain resmi ptmaju.co.id dan tautannya mengarah ke hr.ptmaju.co.id dengan HTTPS.
   software:
   - name: Microsoft Office
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
     installedVersion: 16.0.17
     latestVersion: 16.0.17
     description: Aplikasi perkantoran. Versi sudah terbaru.
     status: 0
   - name: Google Chrome
+    icon: {fileID: 21300000, guid: 43123e0a35cb7bd4786a9e5ff45834fc, type: 3}
     installedVersion: 124.0
     latestVersion: 126.0
     description: Browser. Tersedia pembaruan keamanan rutin.
     status: 1
   - name: Apache HTTP Server
+    icon: {fileID: 21300000, guid: 739039218723dca44a70994edaa6a16f, type: 3}
     installedVersion: 2.4.49
     latestVersion: 2.4.62
     description: 'CVE-2021-41773: path traversal yang memungkinkan eksekusi kode dari jarak jauh.'
     status: 2
   - name: 7-Zip
+    icon: {fileID: 21300000, guid: 1c68d5af3d7b5b6449e8b41ff0c91fae, type: 3}
     installedVersion: 24.07
     latestVersion: 24.07
     description: Aplikasi kompresi berkas. Versi sudah terbaru.

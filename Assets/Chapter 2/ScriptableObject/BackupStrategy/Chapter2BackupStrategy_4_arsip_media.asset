@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Arsip Media Promosi
   description: Foto dan video promosi lama.
   sizeGB: 300
+  icon: {fileID: 21300000, guid: d3f615e7886a36c41a37ff2a7394ce70, type: 3}
   isImportant: 0
   reason: arsip promosi lama berukuran besar dan tidak dibutuhkan untuk operasional.
   frequencyOptions:

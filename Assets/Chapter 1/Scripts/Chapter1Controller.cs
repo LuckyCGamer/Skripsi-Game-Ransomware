@@ -9,8 +9,10 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Logika Chapter 1 "Investigasi metode masuk peretas" (Gambar 3.7):
-///   1. Periksa file virus / malware pada lampiran email      (+15)
-///   2. Analisis tautan yang mencurigakan                      (+40)
+///   1. Periksa file virus / malware pada lampiran email      (+15)  -> email tanpa tautan: TRASH atau simpan
+///   2. Analisis tautan yang mencurigakan di email             (+40)  -> email bertautan: TRASH atau simpan
+/// Setiap email membawa lampiran ATAU tautan (tidak keduanya). Tautan diperiksa dengan melihatnya,
+/// mengarahkan kursor (alamat asli tampil di pojok kiri bawah), atau klik kanan untuk pratinjau bit.ly+.
 ///   3. Periksa perangkat lunak yang digunakan (scan + update) (+25)
 ///   4. Identifikasi vulnerability dan celah keamanan          (+20)
 /// FINISH -> pemain menyimpulkan metode masuk peretas.
@@ -25,14 +27,12 @@ public class Chapter1Controller : MonoBehaviour
     public const int VulnerabilityPoints = 20;
     public const int WrongConclusionPenalty = 10;
 
-    enum Tab { Email, Link, Software }
+    enum Tab { Email, Software }
 
     [Header("Tab & tombol gameplay")]
     [SerializeField] Button tabEmail;
-    [SerializeField] Button tabLink;
     [SerializeField] Button tabSoftware;
     [SerializeField] GameObject panelEmail;
-    [SerializeField] GameObject panelLink;
     [SerializeField] GameObject panelSoftware;
     [SerializeField] Button hintButton;
     [SerializeField] Button finishButton;
@@ -50,16 +50,13 @@ public class Chapter1Controller : MonoBehaviour
     [SerializeField] Color inboxSelectedColor = new Color(0.8f, 0.9f, 1f);
     [SerializeField] Color inboxTrashedColor = new Color(0.6f, 0.6f, 0.6f);
 
-    [Header("Link")]
-    [SerializeField] TMP_InputField addressBar;
-    [SerializeField] TMP_Text shownLink;
-    [SerializeField] TMP_Text linkCounter;
+    [Header("Tautan di email")]
+    [Tooltip("Bilah status di pojok kiri bawah yang menampilkan alamat asli tautan saat di-hover")]
     [SerializeField] GameObject hoverTooltip;
     [SerializeField] TMP_Text hoverTooltipText;
-    [SerializeField] Button notSafeButton;
-    [SerializeField] Button safeButton;
-    [Tooltip("Instance prefab ui_link_preview: pratinjau saat pemain membuka bit.ly/kode+")]
+    [Tooltip("Instance prefab ui_link_preview: pratinjau bit.ly+ saat tautan bit.ly diklik kanan")]
     [SerializeField] LinkPreviewView linkPreview;
+    InlineLinkText inlineLink;
 
     [Header("Software")]
     [Tooltip("Prefab ui_sofware, dibuat satu per perangkat lunak dan disusun ke bawah")]
@@ -80,6 +77,8 @@ public class Chapter1Controller : MonoBehaviour
 
     [Header("Popup & alur")]
     [SerializeField] UIPopup popup;
+    [Tooltip("Layar hasil bergaya skor game (opsional); jika kosong, hasil ditampilkan di popup")]
+    [SerializeField] ResultScreen resultScreen;
     [SerializeField] string nextSceneName = "Chapter 2";
     [Tooltip("-1 = acak (berbeda dari permainan sebelumnya)")]
     [SerializeField] int forceVariation = -1;
@@ -92,9 +91,6 @@ public class Chapter1Controller : MonoBehaviour
     bool[] emailOpened, emailTrashed;
     int selectedEmail = -1;
 
-    int linkIndex;
-    bool[] linkAnsweredSafe;
-    bool[] linkAnswered;
 
     readonly List<SoftwareEntryView> softwareEntries = new List<SoftwareEntryView>();
     bool scanned;
@@ -112,24 +108,19 @@ public class Chapter1Controller : MonoBehaviour
         scenario = database.scenarios[index];
 
         tabEmail.onClick.AddListener(() => ShowTab(Tab.Email));
-        tabLink.onClick.AddListener(() => ShowTab(Tab.Link));
         tabSoftware.onClick.AddListener(() => ShowTab(Tab.Software));
         hintButton.onClick.AddListener(ShowHint);
         finishButton.onClick.AddListener(OnFinish);
 
         emailDetail.trashButton.onClick.AddListener(ToggleTrashSelected);
-        notSafeButton.onClick.AddListener(() => AnswerLink(false));
-        safeButton.onClick.AddListener(() => AnswerLink(true));
         scanButton.onClick.AddListener(Scan);
 
-        // Kolom alamat bisa diketik: bit.ly/kode+ lalu Enter untuk melihat pratinjau tautan pendek.
-        addressBar.readOnly = false;
-        addressBar.lineType = TMP_InputField.LineType.SingleLine;
-        addressBar.onSubmit.AddListener(OnAddressSubmit);
-        if (!shownLink.TryGetComponent(out HoverRelay hover)) hover = shownLink.gameObject.AddComponent<HoverRelay>();
-        shownLink.raycastTarget = true;
-        hover.Enter = OnLinkHoverEnter;
-        hover.Exit = OnLinkHoverExit;
+        // Tautan ada di dalam isi email (tag <link>): hover = alamat asli, klik kanan = pratinjau bit.ly+.
+        if (!emailDetail.message.TryGetComponent(out inlineLink))
+            inlineLink = emailDetail.message.gameObject.AddComponent<InlineLinkText>();
+        inlineLink.LinkEnter = _ => OnLinkHoverEnter();
+        inlineLink.LinkExit = OnLinkHoverExit;
+        inlineLink.LinkClick = (_, button) => OnLinkClick(button);
 
         BuildInbox();
         BuildSoftwareList();
@@ -151,7 +142,16 @@ public class Chapter1Controller : MonoBehaviour
             item.name = "email_inbox_" + (i + 1);
             int idx = i;
             item.button.onClick.AddListener(() => SelectEmail(idx));
+            SetSprite(item.avatar, scenario.emails[i].avatar);
             inboxItems.Add(item);
+        }
+
+        // Email bisa lebih dari lima: perkecil tinggi item supaya semuanya muat di daftar.
+        if (inboxContainer.TryGetComponent(out GridLayoutGroup grid) && scenario.emails.Length > 0)
+        {
+            float h = ((RectTransform)inboxContainer).rect.height - grid.padding.vertical;
+            float fit = (h - grid.spacing.y * (scenario.emails.Length - 1)) / scenario.emails.Length;
+            grid.cellSize = new Vector2(grid.cellSize.x, Mathf.Min(grid.cellSize.y, Mathf.Floor(fit)));
         }
     }
 
@@ -170,8 +170,17 @@ public class Chapter1Controller : MonoBehaviour
             e.updateButton.onClick.AddListener(() => UpdateSoftware(idx));
             // Klik entri = tandai/batalkan tanda sebagai celah keamanan (aksi 4).
             e.flagButton.onClick.AddListener(() => ToggleFlag(idx));
+            SetSprite(e.icon, scenario.software[i].icon);
             softwareEntries.Add(e);
         }
+    }
+
+    // Tampilkan gambar jika ada; sembunyikan Image-nya jika data belum punya gambar.
+    static void SetSprite(Image img, Sprite sprite)
+    {
+        if (!img) return;
+        img.sprite = sprite;
+        img.enabled = sprite;
     }
 
     /// <summary>Mulai (ulang) investigasi dari awal Chapter 1 dengan variasi yang sama.</summary>
@@ -182,9 +191,6 @@ public class Chapter1Controller : MonoBehaviour
         emailTrashed = new bool[n];
         selectedEmail = -1;
 
-        linkIndex = 0;
-        linkAnswered = new bool[scenario.links.Length];
-        linkAnsweredSafe = new bool[scenario.links.Length];
 
         scanned = false;
         softwareUpdated = new bool[scenario.software.Length];
@@ -192,7 +198,6 @@ public class Chapter1Controller : MonoBehaviour
 
         RefreshInbox();
         RefreshEmailDetail();
-        RefreshLink();
         RefreshSoftware();
         ShowTab(Tab.Email);
     }
@@ -202,11 +207,10 @@ public class Chapter1Controller : MonoBehaviour
     {
         currentTab = tab;
         panelEmail.SetActive(tab == Tab.Email);
-        panelLink.SetActive(tab == Tab.Link);
         panelSoftware.SetActive(tab == Tab.Software);
         SetTabColor(tabEmail, tab == Tab.Email);
-        SetTabColor(tabLink, tab == Tab.Link);
         SetTabColor(tabSoftware, tab == Tab.Software);
+        if (linkPreview) linkPreview.Hide();
         OnLinkHoverExit();
     }
 
@@ -218,6 +222,7 @@ public class Chapter1Controller : MonoBehaviour
     // ------------------------------------------------------------------ aksi 1: email
     void SelectEmail(int i)
     {
+        if (selectedEmail != i && linkPreview) linkPreview.Hide();
         selectedEmail = i;
         emailOpened[i] = true;
         RefreshInbox();
@@ -258,49 +263,42 @@ public class Chapter1Controller : MonoBehaviour
         v.title.text = mail.subject;
         v.senderName.text = mail.senderName;
         v.senderAddress.text = "<" + mail.senderAddress + ">";
-        v.message.text = mail.body;
+        SetSprite(v.avatar, mail.avatar);
+        v.message.text = FormatBody(mail);
         v.SetAttachment(mail.attachmentName, mail.attachmentSize);
         if (v.trashLabel) v.trashLabel.text = emailTrashed[selectedEmail] ? "RESTORE" : "TRASH";
+        RefreshLink();
     }
 
-    // ------------------------------------------------------------------ aksi 2: tautan
-    void AnswerLink(bool safe)
+    // ------------------------------------------------------------------ aksi 2: tautan di email
+    LinkData SelectedLink =>
+        selectedEmail >= 0 && scenario.emails[selectedEmail].HasLink ? scenario.emails[selectedEmail].link : null;
+
+    /// <summary>Penanda posisi tautan di isi email. Tanpa penanda, tautan ditaruh di akhir email.</summary>
+    const string LinkToken = "{link}";
+
+    static string FormatBody(EmailData mail)
     {
-        if (linkIndex >= scenario.links.Length) return;
-        linkAnswered[linkIndex] = true;
-        linkAnsweredSafe[linkIndex] = safe;
-        linkIndex++;
-        RefreshLink();
+        if (!mail.HasLink) return mail.body;
+        string a = "<link=\"mail\"><color=#1d4fc4><u>" + mail.link.displayText + "</u></color></link>";
+        return mail.body.Contains(LinkToken) ? mail.body.Replace(LinkToken, a) : mail.body + "\n\n" + a;
     }
 
     void RefreshLink()
     {
         OnLinkHoverExit();
-        addressBar.text = "";
-        if (linkPreview) linkPreview.Hide();
-        int total = scenario.links.Length;
-        bool done = linkIndex >= total;
-        notSafeButton.interactable = !done;
-        safeButton.interactable = !done;
-        if (linkCounter)
-            linkCounter.text = done ? "Semua tautan sudah dianalisis" : $"Tautan {linkIndex + 1} dari {total}";
-        shownLink.text = done
-            ? "Semua tautan sudah dianalisis."
-            : "<color=#1a5fd6><u>" + scenario.links[linkIndex].displayText + "</u></color>";
+        if (inlineLink) inlineLink.ResetHover();
     }
 
-    // Cara 2: hover menampilkan alamat tujuan di tooltip dan kolom alamat.
-    // Alamat tetap di kolom alamat setelah kursor pergi supaya pemain bisa menambahkan "+".
+    // Cara 2: hover menampilkan alamat tujuan asli di bilah status pojok kiri bawah.
     void OnLinkHoverEnter()
     {
-        if (linkIndex >= scenario.links.Length) return;
-        string url = scenario.links[linkIndex].targetUrl;
-        if (!addressBar.isFocused) addressBar.text = url;
-        if (hoverTooltip)
-        {
-            hoverTooltip.SetActive(true);
-            hoverTooltipText.text = url;
-        }
+        var link = SelectedLink;
+        if (link == null || !hoverTooltip) return;
+        hoverTooltip.SetActive(true);
+        hoverTooltipText.text = link.IsShortLink
+            ? link.targetUrl + "<color=#9aa0aa>   (klik kanan: pratinjau bit.ly+)</color>"
+            : link.targetUrl;
     }
 
     void OnLinkHoverExit()
@@ -308,54 +306,36 @@ public class Chapter1Controller : MonoBehaviour
         if (hoverTooltip) hoverTooltip.SetActive(false);
     }
 
-    // Cara 3: membuka bit.ly/kode+ di kolom alamat menampilkan tujuan asli tautan pendek.
-    void OnAddressSubmit(string input)
+    // Cara 3: klik kanan pada tautan bit.ly membuka pratinjau bit.ly+ (tujuan asli tautan pendek).
+    void OnLinkClick(UnityEngine.EventSystems.PointerEventData.InputButton button)
     {
-        string typed = NormalizeUrl(input);
-        if (string.IsNullOrEmpty(typed)) return;
+        var link = SelectedLink;
+        if (link == null) return;
 
-        if (typed.StartsWith("bit.ly/"))
+        if (button == UnityEngine.EventSystems.PointerEventData.InputButton.Right)
         {
-            if (typed.EndsWith("+"))
+            if (link.IsShortLink)
             {
-                string code = typed.TrimEnd('+');
-                string shortUrl = input.Trim();
-                foreach (var l in scenario.links)
-                {
-                    if (l.IsShortLink && NormalizeUrl(l.targetUrl) == code)
-                    {
-                        linkPreview.ShowLink(shortUrl, l);
-                        return;
-                    }
-                }
-                linkPreview.ShowNotFound(shortUrl);
-                return;
+                OnLinkHoverExit();
+                string code = link.targetUrl.Replace("https://", "").Replace("http://", "");
+                linkPreview.ShowLink(code + "+", link);
             }
-            popup.Show("Tunggu Dulu!",
-                "Membuka tautan pendek secara langsung bisa membawamu ke situs berbahaya tanpa kamu sadari.\n\n" +
-                "Tambahkan tanda <b>+</b> di akhir tautan bit.ly (contoh: <b>bit.ly/abc123+</b>) lalu tekan Enter " +
-                "untuk melihat pratinjau alamat tujuannya dengan aman.",
-                "Mengerti", null);
+            else
+            {
+                popup.Show("Pratinjau bit.ly+",
+                    "Pratinjau bit.ly+ hanya untuk tautan pendek bit.ly.\n\n" +
+                    "Untuk tautan ini, arahkan kursor ke tautan dan baca alamat aslinya di pojok kiri bawah.",
+                    "Mengerti", null);
+            }
             return;
         }
 
         popup.Show("Tunggu Dulu!",
             "Jangan membuka tautan yang belum kamu yakini keamanannya.\n\n" +
-            "Baca alamatnya dengan teliti: perhatikan nama domain utama, HTTPS, dan ejaan yang meniru situs resmi. " +
-            "Kolom alamat hanya dipakai untuk melihat pratinjau tautan pendek bit.ly dengan menambahkan <b>+</b>.",
+            "Arahkan kursor ke tautan untuk melihat alamat aslinya di pojok kiri bawah. " +
+            "Untuk tautan pendek <b>bit.ly</b>, klik kanan untuk melihat pratinjau tujuannya (bit.ly+).\n\n" +
+            "Jika tautannya berbahaya, buang emailnya dengan tombol TRASH.",
             "Mengerti", null);
-    }
-
-    /// <summary>Hilangkan skema dan www., kecilkan huruf pada nama domain (kode tautan tetap peka huruf).</summary>
-    static string NormalizeUrl(string url)
-    {
-        if (string.IsNullOrEmpty(url)) return "";
-        string s = url.Trim();
-        int scheme = s.IndexOf("://", System.StringComparison.Ordinal);
-        if (scheme >= 0) s = s.Substring(scheme + 3);
-        if (s.StartsWith("www.", System.StringComparison.OrdinalIgnoreCase)) s = s.Substring(4);
-        int slash = s.IndexOf('/');
-        return slash < 0 ? s.ToLowerInvariant() : s.Substring(0, slash).ToLowerInvariant() + s.Substring(slash);
     }
 
     // ------------------------------------------------------------------ aksi 3 & 4: perangkat lunak
@@ -416,18 +396,15 @@ public class Chapter1Controller : MonoBehaviour
         switch (currentTab)
         {
             case Tab.Email:
-                body = "Periksa alamat pengirim: apakah domainnya resmi (ptmaju.co.id)?\n" +
+                body = "<b>Lampiran:</b> periksa alamat pengirim, apakah domainnya resmi (ptmaju.co.id)? " +
                        "Waspadai lampiran berekstensi ganda (.pdf.exe), program (.exe, .js), arsip yang diminta dijalankan, " +
                        "atau dokumen bermakro (.docm) yang meminta \"Enable Content\".\n\n" +
-                       "Gunakan tombol TRASH untuk membuang email berbahaya.";
-                break;
-            case Tab.Link:
-                body = "Ada tiga cara memeriksa tautan:\n" +
+                       "<b>Tautan di email</b> bisa diperiksa dengan tiga cara:\n" +
                        "1. <b>Lihat langsung</b> jika tautan sudah menampilkan alamat lengkapnya.\n" +
-                       "2. <b>Arahkan kursor</b> ke tautan untuk melihat alamat tujuan sebenarnya di kolom alamat.\n" +
-                       "3. Jika alamatnya <b>bit.ly</b>, tambahkan <b>+</b> di akhir (contoh: bit.ly/abc123+) di kolom alamat " +
-                       "lalu tekan Enter untuk melihat tujuan aslinya.\n\n" +
-                       "Perhatikan nama domain utama (bagian sebelum .com/.co.id), HTTPS, dan domain aneh seperti .ru, .xyz, .top.";
+                       "2. <b>Arahkan kursor</b> ke tautan untuk melihat alamat aslinya di pojok kiri bawah.\n" +
+                       "3. Jika tautannya <b>bit.ly</b>, <b>klik kanan</b> untuk melihat pratinjau tujuan aslinya (bit.ly+).\n" +
+                       "Perhatikan nama domain utama, HTTPS, dan domain aneh seperti .ru, .xyz, .top.\n\n" +
+                       "Buang email yang lampiran atau tautannya berbahaya dengan tombol <b>TRASH</b>.";
                 break;
             default:
                 body = "Tekan Scan untuk memeriksa versi perangkat lunak.\n" +
@@ -446,7 +423,6 @@ public class Chapter1Controller : MonoBehaviour
         var missing = new List<string>();
         for (int i = 0; i < emailOpened.Length; i++)
             if (!emailOpened[i]) { missing.Add("- Buka dan periksa semua email."); break; }
-        if (linkIndex < scenario.links.Length) missing.Add("- Analisis semua tautan di tab Link.");
         if (!scanned) missing.Add("- Pindai (Scan) perangkat lunak di tab Software.");
 
         if (missing.Count > 0)
@@ -484,6 +460,14 @@ public class Chapter1Controller : MonoBehaviour
 
         var summary = new StringBuilder();
         int score = 0;
+        var items = new List<ResultScreen.Item>();
+        void Add(bool ok, string category, string title, string detail) =>
+            items.Add(new ResultScreen.Item { correct = ok, category = category, title = title, detail = detail });
+
+        string reason = string.IsNullOrEmpty(scenario.methodReason) ? scenario.failHint : scenario.methodReason;
+        Add(true, "Kesimpulan", "Metode masuk: " + database.MethodLabel(scenario.correctMethod), reason);
+        if (wrongConclusions > 0)
+            Add(false, "Kesimpulan", $"Kesimpulan salah {wrongConclusions}x (-{penalty} poin)", "Petunjuk: " + scenario.failHint);
 
         // Aksi 1: email. Setiap email dijelaskan, baik yang benar maupun yang salah.
         bool emailOk = true;
@@ -491,35 +475,51 @@ public class Chapter1Controller : MonoBehaviour
         for (int i = 0; i < scenario.emails.Length; i++)
         {
             var mail = scenario.emails[i];
+            if (mail.HasLink) continue; // dinilai di aksi 2
             bool ok = emailTrashed[i] == mail.malicious;
             emailOk &= ok;
             string action = mail.malicious ? "dibuang" : "disimpan";
             emailNotes.Append($"\n   {Mark(ok)} \"{mail.subject}\" {(ok ? action : "seharusnya " + action)}: {mail.reason}");
+            Add(ok, "Periksa email", $"\"{mail.subject}\" {(ok ? action : "seharusnya " + action)}", mail.reason);
         }
         int emailScore = emailOk ? EmailPoints : 0;
         score += emailScore;
-        summary.Append($"<b>1. Periksa lampiran email: {emailScore}/{EmailPoints}</b>{emailNotes}\n");
+        summary.Append($"<b>1. Periksa email dan lampiran: {emailScore}/{EmailPoints}</b>{emailNotes}\n");
 
         // Aksi 2: tautan
         bool linkOk = true;
         var linkNotes = new StringBuilder();
-        for (int i = 0; i < scenario.links.Length; i++)
+        for (int i = 0; i < scenario.emails.Length; i++)
         {
-            var l = scenario.links[i];
-            bool ok = linkAnswered[i] && linkAnsweredSafe[i] == l.safe;
+            var mail = scenario.emails[i];
+            if (!mail.HasLink) continue;
+            bool ok = emailTrashed[i] == mail.malicious;
             linkOk &= ok;
-            string answer = l.safe ? "Safe" : "Not Safe";
-            linkNotes.Append($"\n   {Mark(ok)} \"{l.displayText}\" {(ok ? answer : "seharusnya " + answer)}: {l.reason}");
+            string action = mail.malicious ? "dibuang" : "disimpan";
+            linkNotes.Append($"\n   {Mark(ok)} \"{mail.subject}\" (tautan \"{mail.link.displayText}\") " +
+                             $"{(ok ? action : "seharusnya " + action)}: {mail.link.reason}");
+            Add(ok, "Analisis tautan", $"\"{mail.subject}\" {(ok ? action : "seharusnya " + action)}",
+                $"Tautan \"{mail.link.displayText}\": {mail.link.reason}");
         }
         int linkScore = linkOk ? LinkPoints : 0;
         score += linkScore;
-        summary.Append($"<b>2. Analisis tautan: {linkScore}/{LinkPoints}</b>{linkNotes}\n");
+        summary.Append($"<b>2. Analisis tautan di email: {linkScore}/{LinkPoints}</b>{linkNotes}\n");
 
         // Aksi 3: periksa perangkat lunak (scan + update yang kuning/merah)
         var needUpdate = scenario.software.Select((s, i) => (s, i)).Where(x => x.s.status != SoftwareStatus.Green).ToList();
         var missed = needUpdate.Where(x => !softwareUpdated[x.i]).ToList();
         bool checkOk = scanned && missed.Count == 0;
         var checkNotes = new StringBuilder();
+        if (checkOk)
+            Add(true, "Periksa perangkat lunak", "Perangkat lunak lama sudah diperbarui",
+                string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {x.s.latestVersion}")) +
+                ". Versi lama menyimpan celah yang sudah diketahui peretas.");
+        else if (!scanned)
+            Add(false, "Periksa perangkat lunak", "Perangkat lunak belum dipindai",
+                "Tanpa pemindaian (Scan), versi lama yang berbahaya tidak terlihat.");
+        foreach (var x in missed)
+            Add(false, "Periksa perangkat lunak", $"{x.s.name} {x.s.installedVersion} belum diperbarui",
+                $"Seharusnya diperbarui ke {x.s.latestVersion}. Versi lama menyimpan celah yang sudah diketahui peretas.");
         if (checkOk)
             checkNotes.Append($"\n   {Mark(true)} Perangkat lunak berpenanda kuning dan merah sudah diperbarui: " +
                               string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {x.s.latestVersion}")) +
@@ -542,9 +542,15 @@ public class Chapter1Controller : MonoBehaviour
             bool ok = softwareFlagged[i] == isVuln;
             vulnOk &= ok;
             if (isVuln)
+            {
                 vulnNotes.Append($"\n   {Mark(ok)} {s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}: {s.description}");
+                Add(ok, "Identifikasi celah", $"{s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}", s.description);
+            }
             else if (!ok)
+            {
                 vulnNotes.Append($"\n   {Mark(false)} {s.name} seharusnya tidak ditandai karena tidak memiliki celah keamanan kritis.");
+                Add(false, "Identifikasi celah", $"{s.name} seharusnya tidak ditandai", "Perangkat lunak ini tidak memiliki celah keamanan kritis.");
+            }
         }
         int vulnScore = vulnOk ? VulnerabilityPoints : 0;
         score += vulnScore;
@@ -563,7 +569,16 @@ public class Chapter1Controller : MonoBehaviour
         GameSession.Chapter1Score = total;
         GameSession.Chapter1Summary = body;
 
-        popup.Show("Chapter 1 Selesai", body, "Lanjut ke Chapter 2", GoToNextChapter);
+        var report = new ResultScreen.Report { total = total, penalty = penalty, penaltyLabel = $"Kesimpulan salah {wrongConclusions}x" };
+        report.AddCategory("Periksa email dan lampiran", emailScore, EmailPoints);
+        report.AddCategory("Analisis tautan di email", linkScore, LinkPoints);
+        report.AddCategory("Periksa perangkat lunak", checkScore, SoftwareCheckPoints);
+        report.AddCategory("Identifikasi celah keamanan", vulnScore, VulnerabilityPoints);
+        report.items.AddRange(items);
+        GameSession.Chapter1Report = report;
+
+        if (resultScreen) resultScreen.Show("Chapter 1 Selesai", report, "Lanjut ke Chapter 2", GoToNextChapter);
+        else popup.Show("Chapter 1 Selesai", body, "Lanjut ke Chapter 2", GoToNextChapter);
     }
 
     /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
@@ -573,7 +588,7 @@ public class Chapter1Controller : MonoBehaviour
     {
         if (!string.IsNullOrEmpty(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneFade.LoadScene(nextSceneName);
             return;
         }
         Debug.LogWarning($"Scene \"{nextSceneName}\" belum ada di Build Profiles. Skor Chapter 1 = {GameSession.Chapter1Score}.");

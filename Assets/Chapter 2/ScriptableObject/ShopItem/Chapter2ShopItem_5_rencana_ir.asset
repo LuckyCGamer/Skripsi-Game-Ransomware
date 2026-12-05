@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_5_rencana_ir
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Rencana IR
-  description: Rencana Incident Response untuk menangani serangan saat terjadi.
+  displayName: Rencana IR Ransomware
+  description: 'Panduan saat ransomware menyerang: siapa melakukan apa, cara mengisolasi komputer terinfeksi, menyimpan bukti, dan melapor.'
   price: 1000000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 19e563e25e90da74a817d51cd6e9383d, type: 3}
   iconText: IR
   effect: 2
   storageGB: 0
+  detectMinutes: 18
+  restoreMultiplier: 0.7

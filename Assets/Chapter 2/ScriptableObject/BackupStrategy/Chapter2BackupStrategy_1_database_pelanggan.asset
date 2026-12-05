@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Database Pelanggan
   description: Data pelanggan dan riwayat transaksi perusahaan.
   sizeGB: 200
+  icon: {fileID: 21300000, guid: fed7bf29cfd3e814c867c536ed8f7131, type: 3}
   isImportant: 1
   reason: data pelanggan dan transaksi sulit dibuat ulang jika hilang.
   frequencyOptions:

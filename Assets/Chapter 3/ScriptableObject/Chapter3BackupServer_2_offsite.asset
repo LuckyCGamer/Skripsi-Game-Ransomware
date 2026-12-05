@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chapter3.Chapter3BackupServer
   displayName: Server Cadangan Terpisah
   description: Server dan kredensial sendiri. Terjangkau ransomware lebih lambat, sekitar 100 menit setelah serangan.
+  icon: {fileID: 21300000, guid: 9c34b9b2aa2e8814e8a38b1832516db8, type: 3}
   location: 1
   encryptMinute: 100
   restoreExtraSeconds: 0

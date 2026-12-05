@@ -7,6 +7,76 @@
       "source": "gamedev-skills/awesome-gamedev-agent-skills",
       "sourceType": "github"
     },
+    "spritecook-animate-assets": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "ddc0e5a545e7ff71c7ea17c3c3e26006a2376124968dde3c94af7e696b4b3b79",
+      "skillPath": "skills/spritecook-animate-assets/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-build-ui-kits": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "b547f14562df6df7599e5c9df14371ac411afc609b5b7b18b555daa3b87e322c",
+      "skillPath": "skills/spritecook-build-ui-kits/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-generate-sprites": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "a9ebb25e96e074acf62ad0d42a9de8cea19c890202e9101185f8ad9747ff4909",
+      "skillPath": "skills/spritecook-generate-sprites/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-generate-tilesets": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "363f2a719c4a8844ca475f0a5b2a355e9d3936812ad34cdca3c1e6ce37b61a8f",
+      "skillPath": "skills/spritecook-generate-tilesets/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-polish-sprites": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "9a64f40ffa0b202420a4113d3dd5d2a1470c1f3dc411c83695f4b21d45cf4da1",
+      "skillPath": "skills/spritecook-polish-sprites/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-upload-assets": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "73f714f4a7a7c7a5baac15d5fe6272449b7d8bb45675f20a1e6d308b9b55b882",
+      "skillPath": "skills/spritecook-upload-assets/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-use-assets-in-godot": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "8ba18a8b1f1da78aec25999d18e2e08c4073a8a5dace91d20a93d0312cf8ad2e",
+      "skillPath": "skills/spritecook-use-assets-in-godot/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-use-dual-grid-tilesets": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "89f0af5e33f452d6a4a0e7f93246e0666638e55cb48893e465fdc5e13ef2cf65",
+      "skillPath": "skills/spritecook-use-dual-grid-tilesets/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-use-presets": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "ab35c3547494a6abd6d965c4f5a8cf5610ff14ba20eddbca4c6217dfa0004c47",
+      "skillPath": "skills/spritecook-use-presets/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
+    "spritecook-workflow-essentials": {
+      "commit": "73e630132eb24507b2a8e1973c2521f9dd36d8c5",
+      "computedHash": "23b68eeedbf8e163b3f4223ddcd964c3bb2e1368179fb96e84beba5bfcf98755",
+      "skillPath": "skills/spritecook-workflow-essentials/SKILL.md",
+      "source": "SpriteCook/skills",
+      "sourceType": "github"
+    },
     "unity-build-pipeline": {
       "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
       "computedHash": "79d8350c6b6b81f7371c10db88ef95bc49de1f944530920d22f751290d8b00a8",

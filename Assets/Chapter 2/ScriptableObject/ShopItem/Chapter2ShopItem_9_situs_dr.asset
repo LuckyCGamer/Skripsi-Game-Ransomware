@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_9_situs_dr
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Infrastruktur DR
-  description: 'Infrastruktur siaga untuk pemulihan: proses restore 30% lebih cepat pada Chapter 3.'
+  displayName: Server Pemulihan
+  description: Server siaga yang bersih untuk menjalankan sistem yang terenkripsi ransomware. Proses restore 30% lebih cepat di Chapter 3.
   price: 1500000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 64f938c1244c2014eb64d39ac973481d, type: 3}
   iconText: SITE
   effect: 5
   storageGB: 0

@@ -1,0 +1,23 @@
+Ukuran ruangan: 1376 x 952 px
+Posisi = koordinat kiri-atas objek di dalam ruangan
+
+Karpet             x= 120 y= 590  (400x200)
+Keset              x=1150 y= 790  (130x74)
+Jendela            x=1080 y= 114  (167x223)
+Gorden             x=1047 y=  98  (232x250)
+AC                 x=1088 y=  34  (150x50)
+Jam Dinding        x= 431 y=  44  (72x72)
+Papan Pengumuman   x= 392 y= 128  (150x134)
+Poster             x= 938 y= 120  (104x144)
+Papan Logo         x= 592 y=  46  (276x96)
+Bookshelf          x= 100 y= 108  (251x378)
+Server             x=  32 y= 422  (62x432)
+Pintu              x=1278 y= 290  (70x570)
+Meja Resepsionis   x= 560 y= 308  (340x178)
+PC                 x= 580 y= 170  (300x150)
+Tempat Sampah      x= 906 y= 438  (46x56)
+Dispenser          x= 980 y= 322  (60x170)
+Tanaman            x=1160 y= 292  (110x200)
+Kursi              x= 712 y= 322  (132x186)
+Sofa               x= 170 y= 520  (290x128)
+Meja Tamu          x= 232 y= 676  (170x82)

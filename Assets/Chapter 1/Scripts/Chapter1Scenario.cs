@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Chapter1
 {
-    /// <summary>Satu variasi persoalan Chapter 1: email, tautan, dan perangkat lunak yang diselidiki.</summary>
+    /// <summary>Satu variasi persoalan Chapter 1: email (beserta lampiran dan tautannya) dan perangkat lunak yang diselidiki.</summary>
     [CreateAssetMenu(fileName = "Chapter1Scenario", menuName = "Chapter 1/Scenario")]
     public class Chapter1Scenario : ScriptableObject
     {
@@ -14,8 +14,8 @@ namespace Chapter1
         [TextArea(3, 6)] public string failHint;
         [Tooltip("Penjelasan mengapa metode masuk tersebut benar, ditampilkan di ringkasan skor")]
         [TextArea(3, 6)] public string methodReason;
+        [Tooltip("Setiap email bisa membawa lampiran, tautan, atau keduanya")]
         public EmailData[] emails;
-        public LinkData[] links;
         public SoftwareData[] software;
     }
 }

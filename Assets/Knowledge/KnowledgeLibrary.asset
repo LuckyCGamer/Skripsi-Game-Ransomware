@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0aa5103ded0e5d240883cb1562a0e71b, type: 3}
+  m_Name: KnowledgeLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeLibrary
+  books:
+  - {fileID: 11400000, guid: 76cd4e7cf4b9a4348862209540455dc9, type: 2}
+  - {fileID: 11400000, guid: 243794966bf62074d89fa27117abb894, type: 2}
+  - {fileID: 11400000, guid: 23f447ba72c91e84883a4672cff1e1a9, type: 2}
+  - {fileID: 11400000, guid: c9cadaa3c51457f40bb188e8a1b840cf, type: 2}
+  - {fileID: 11400000, guid: 4297887ba5961e84d95d3da526398f99, type: 2}
+  - {fileID: 11400000, guid: 5f3b2f14e161c68418b9abd5ac76eba0, type: 2}
+  - {fileID: 11400000, guid: 4c6cb556c0fc22b45997ae5f81d4bdf6, type: 2}

@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "spritecook": {
+      "type": "http",
+      "url": "https://api.spritecook.ai/mcp/",
+      "headers": {
+        "Authorization": "Bearer sc_live_a39414291783f3a7c9e644b837de91a8406e7dff4b78d76d"
+      }
+    }
+  }
+}

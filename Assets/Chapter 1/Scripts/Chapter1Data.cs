@@ -24,15 +24,21 @@ namespace Chapter1
     {
         public string senderName;
         public string senderAddress;
+        [Tooltip("Foto/ikon pengirim di daftar email dan isi email")]
+        public Sprite avatar;
         public string subject;
         [TextArea(3, 8)] public string body;
         [Tooltip("Kosongkan jika email tanpa lampiran")]
         public string attachmentName;
         public string attachmentSize;
+        [Tooltip("Tautan di dalam email. Kosongkan displayText jika email tanpa tautan")]
+        public LinkData link = new LinkData();
         [Tooltip("Centang jika email ini harus dibuang (TRASH)")]
         public bool malicious;
         [Tooltip("Penjelasan untuk ringkasan keputusan")]
         [TextArea(2, 4)] public string reason;
+
+        public bool HasLink => link != null && !string.IsNullOrEmpty(link.displayText);
     }
 
     /// <summary>
@@ -71,6 +77,8 @@ namespace Chapter1
     public class SoftwareData
     {
         public string name;
+        [Tooltip("Ikon jenis software (warna latarnya mengikuti status pemindaian)")]
+        public Sprite icon;
         public string installedVersion;
         public string latestVersion;
         [TextArea(2, 4)] public string description;

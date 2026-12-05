@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_1_storage_250gb
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Storage +250 GB
-  description: Menambah kapasitas storage cadangan sebesar 250 GB. Anggaran berkurang setelah pembelian.
+  displayName: Backup +250 GB
+  description: Ruang tambahan untuk salinan cadangan. Jika ransomware mengenkripsi data, salinan inilah yang dipakai untuk pulih tanpa membayar tebusan.
   price: 1500000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b27b2702b4ddc6d418ccaf79795561ee, type: 3}
   iconText: +250
   effect: 0
   storageGB: 250
+  detectMinutes: 18
+  restoreMultiplier: 0.7

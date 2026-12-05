@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_5_panduan_dr
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Panduan DR Ransomware
+  subtitle: Memulihkan sistem
+  coverColor: {r: 0.55, g: 0.18, b: 0.38, a: 1}
+  pages:
+  - '<b>Apa itu Disaster Recovery (DR)?</b>
+
+
+    Rencana DR menjawab: <b>bagaimana sistem dan data kembali berjalan setelah serangan?</b> Fokusnya memulihkan layanan dari backup yang bersih.
+
+
+    DR dimulai setelah tim <b>Incident Response (IR)</b> berhasil menahan serangan. Jika sistem dipulihkan saat ransomware masih aktif, data yang baru dipulihkan bisa ikut terenkripsi lagi.'
+  - '<b>Isi rencana DR ransomware</b>
+
+
+    - <b>Daftar sistem dan prioritasnya</b>: sistem mana yang dipulihkan lebih dulu, misalnya keuangan dan database pelanggan sebelum arsip.
+
+    - <b>Target waktu</b>: RTO dan RPO untuk setiap sistem.
+
+    - <b>Lokasi backup bersih</b> dan cara mengaksesnya.
+
+    - <b>Langkah restore</b> yang tertulis dan sudah diuji.
+
+    - <b>Penanggung jawab</b> setiap langkah.'
+  - '<b>RTO dan RPO</b>
+
+
+    <b>RTO (Recovery Time Objective)</b>: berapa lama sistem boleh berhenti. Sistem kasir mungkin hanya boleh mati 2 jam, sedangkan arsip foto boleh beberapa hari.
+
+
+    <b>RPO (Recovery Point Objective)</b>: berapa banyak data boleh hilang. Jika RPO database pelanggan 4 jam, backup harus dibuat minimal setiap 4 jam.
+
+
+    Sistem dengan RTO paling pendek dipulihkan lebih dulu.'
+  - '<b>Langkah DR setelah serangan ditahan</b>
+
+
+    1. Pastikan malware sudah dibersihkan, agar sistem yang dipulihkan tidak terinfeksi lagi.
+
+    2. Pilih backup terakhir yang <b>dibuat sebelum infeksi</b> dan tidak ikut terenkripsi.
+
+    3. Pulihkan sistem sesuai urutan prioritas.
+
+    4. Periksa data hasil restore, lalu buka kembali layanan.
+
+    5. Pantau ketat beberapa hari setelahnya.'
+  - '<b>Situs DR</b>
+
+
+    Tempat menjalankan sistem saat server utama tidak bisa dipakai:
+
+
+    - <b>Hot site</b>: siap dipakai kapan saja. Paling cepat, paling mahal.
+
+    - <b>Warm site</b>: perangkat tersedia, tetapi data perlu dipulihkan dulu.
+
+    - <b>Cold site</b>: hanya ruang dan listrik. Paling lambat.
+
+
+    <b>Server Pemulihan</b> di Shop berperan sebagai situs DR yang siaga, sehingga restore lebih cepat.'
+  - '<b>Hubungannya dengan item di Shop</b>
+
+
+    - <b>Storage backup</b>: tempat salinan bersih yang akan dipulihkan. Tanpa backup, DR tidak bisa berjalan.
+
+    - <b>Server Pemulihan</b>: mempercepat restore.
+
+    - Pilihan di tab <b>Backup Strategy</b> menentukan data apa yang bisa dipulihkan dan seberapa baru.
+
+
+    Uji rencana DR dengan benar-benar mencoba restore, minimal setahun sekali.'

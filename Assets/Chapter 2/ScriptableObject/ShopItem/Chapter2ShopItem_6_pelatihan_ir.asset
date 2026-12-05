@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_6_pelatihan_ir
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Pelatihan IR
-  description: 'Melatih tim menangani insiden: +1 IT Staff dan semua aktivitas 20% lebih cepat pada Chapter 3.'
+  displayName: Simulasi Ransomware
+  description: 'Latihan menghadapi serangan ransomware untuk tim IT. Di Chapter 3: +1 IT Staff dan semua aktivitas 20% lebih cepat.'
   price: 1500000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: feec4f96ead68aa43935c3496229bfde, type: 3}
   iconText: TIM
   effect: 3
   storageGB: 0

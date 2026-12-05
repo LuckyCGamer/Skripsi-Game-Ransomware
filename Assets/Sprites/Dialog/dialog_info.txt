@@ -1,0 +1,10 @@
+Dialog_Bar: 1296 x 262 px (panel mulai y=30; papan nama menonjol ke atas)
+
+Area teks dialog (dengan potret): x=236..1250, y=66..230
+Area teks dialog (tanpa potret): x=40..1250, y=66..230
+Area nama di papan nama        : x=250..490, y=10..42
+Isi potret (162x162)           : kiri-atas di x=35, y=65
+Indikator "lanjut"             : kiri-atas di x=1226, y=210 (memantul 0-4 px)
+
+Panel_9slice: 96x96, border 32 px di keempat sisi (sudah diset sebagai slice 9-patch di file .aseprite)
+Saran warna teks: putih (240,244,250) untuk dialog, navy (22,24,60) untuk nama di papan teal.

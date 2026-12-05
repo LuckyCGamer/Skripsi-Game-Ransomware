@@ -58,6 +58,9 @@ namespace Chapter3
         [Header("Informasi, popup & alur")]
         [SerializeField] TMP_Text logText;
         [SerializeField] UIPopup popup;
+        [Tooltip("Layar hasil bergaya skor game (opsional); jika kosong, hasil ditampilkan di popup")]
+        [SerializeField] ResultScreen resultScreen;
+        ResultScreen.Report report;
         [SerializeField] string nextSceneName = "UI_final_result";
         [Tooltip("-1 = acak (berbeda dari permainan sebelumnya)")]
         [SerializeField] int forceVariation = -1;
@@ -68,6 +71,9 @@ namespace Chapter3
         readonly List<BackupServerCardView> serverCards = new List<BackupServerCardView>();
         readonly List<BackupRowView> backupRows = new List<BackupRowView>();
         readonly List<ActivityRowView> activityRows = new List<ActivityRowView>();
+        GameObject activityHistoryHeader;
+        TMP_Text activityHistoryLabel;
+        int historyLabelState = -1;
         readonly List<Image> staffBoxes = new List<Image>();
         Chapter3Game game;
         SystemState selectedSystem;
@@ -105,7 +111,9 @@ namespace Chapter3
                 tabs[i].onClick.AddListener(() => ShowTab(index));
             }
             hireButton.onClick.AddListener(Hire);
-            investigateButton.onClick.AddListener(() => { if (selectedSystem != null) game.Investigate(selectedSystem); Refresh(); });
+            // Tombol Investigate Backup opsional (sudah dihapus dari scene; pemain memverifikasi cadangan satu per satu).
+            if (investigateButton)
+                investigateButton.onClick.AddListener(() => { if (selectedSystem != null) game.Investigate(selectedSystem); Refresh(); });
             closeWindowButton.onClick.AddListener(() => backupWindow.SetActive(false));
 
             BuildLists();
@@ -117,7 +125,7 @@ namespace Chapter3
             var encrypted = game.Systems.Where(s => s.isInfected).Select(s => s.data.displayName);
             popup.Show("Chapter 3 - Serangan Ransomware",
                 scenario.attackDescription +
-                $"\n\nSerangan dimulai pukul {Chapter3Game.Clock(game.AttackAbs)} dan baru terdeteksi <b>{game.DetectMinute} menit</b> kemudian. " +
+                $"\n\nSerangan dimulai jam {Chapter3Game.Clock(game.AttackAbs)} dan baru terdeteksi <b>{game.DetectMinute} menit</b> kemudian. " +
                 $"Sudah terenkripsi: <b>{string.Join(", ", encrypted)}</b>.\n\n" + database.introduction,
                 "Tangani Serangan", AskResponse);
         }
@@ -175,14 +183,7 @@ namespace Chapter3
             for (int i = 0; i < serverCards.Count; i++) serverCards[i].Refresh(game.Servers[i]);
             RefreshBackupRows();
 
-            while (activityRows.Count < game.Activities.Count) activityRows.Add(Instantiate(activityRowPrefab, activityContainer));
-            for (int i = 0; i < activityRows.Count; i++)
-            {
-                bool used = i < game.Activities.Count;
-                activityRows[i].gameObject.SetActive(used);
-                if (used) activityRows[i].Refresh(game.Activities[i]);
-            }
-            activityEmptyText.SetActive(game.Activities.Count == 0);
+            RefreshActivities();
 
             while (staffBoxes.Count < game.StaffTotal) staffBoxes.Add(Instantiate(staffBoxPrefab, staffContainer));
             for (int i = 0; i < staffBoxes.Count; i++)
@@ -193,6 +194,48 @@ namespace Chapter3
             timeText.text = Chapter3Game.Clock(game.AttackAbs + Mathf.FloorToInt(game.AttackMinutes));
             containmentImage.color = game.Contained ? containedColor : uncontainedColor;
             containmentText.text = game.Contained ? "Contained" : "Not Contained";
+        }
+
+        // Tab Activity: aktivitas berjalan di atas, lalu riwayat aktivitas selesai (terbaru di atas).
+        void RefreshActivities()
+        {
+            int running = game.Activities.Count, total = running + game.History.Count;
+            if (!activityHistoryHeader)
+            {
+                activityHistoryHeader = Instantiate(activityEmptyText, activityContainer);
+                activityHistoryHeader.name = "activity_history_header";
+                activityHistoryLabel = activityHistoryHeader.GetComponentInChildren<TMP_Text>();
+            }
+            while (activityRows.Count < total)
+            {
+                var row = Instantiate(activityRowPrefab, activityContainer);
+                row.cancelRequested = a => { game.Cancel(a); Refresh(); };
+                activityRows.Add(row);
+            }
+            for (int i = 0; i < activityRows.Count; i++)
+            {
+                bool used = i < total;
+                activityRows[i].gameObject.SetActive(used);
+                if (used) activityRows[i].Refresh(i < running ? game.Activities[i] : game.History[i - running]);
+            }
+            // activity_empty adalah teks di atas panel (bukan bagian daftar), jadi saat ada riwayat
+            // keterangan "tidak ada aktivitas" ditulis di judul riwayat agar tidak bertumpuk.
+            bool hasHistory = game.History.Count > 0;
+            activityEmptyText.SetActive(running == 0 && !hasHistory);
+            activityHistoryHeader.SetActive(hasHistory);
+            int labelState = running == 0 ? 0 : 1;
+            if (hasHistory && activityHistoryLabel && labelState != historyLabelState)
+            {
+                historyLabelState = labelState;
+                activityHistoryLabel.text = (running == 0 ? "Tidak ada aktivitas yang sedang berjalan.\n\n" : "")
+                                            + "<b>Aktivitas selesai</b> (terbaru di atas)";
+            }
+
+            int index = 0;
+            void Place(Transform t) { if (t.GetSiblingIndex() != index) t.SetSiblingIndex(index); index++; }
+            for (int i = 0; i < running; i++) Place(activityRows[i].transform);
+            Place(activityHistoryHeader.transform);
+            for (int i = running; i < total; i++) Place(activityRows[i].transform);
         }
 
         // Jendela Investigate Backup: riwayat cadangan satu sistem, terbaru di atas.
@@ -224,7 +267,7 @@ namespace Chapter3
                 if (used) backupRows[i].Refresh(entries[i], s, game);
             }
             noBackupText?.SetActive(entries.Count == 0);
-            investigateButton.interactable = !s.busy && entries.Count > 0;
+            if (investigateButton) investigateButton.interactable = !s.busy && entries.Count > 0;
         }
 
         // Pesan dari Chapter3Game sudah diberi jam; pesan lain diberi jam saat ini.
@@ -311,26 +354,26 @@ namespace Chapter3
         {
             running = false;
             backupWindow.SetActive(false);
-            GameSession.Chapter3Score = game.CalculateScore(out GameSession.Chapter3Summary);
+            report = new ResultScreen.Report();
+            GameSession.Chapter3Score = game.CalculateScore(out GameSession.Chapter3Summary, report);
+            GameSession.Chapter3Report = report;
 
-            if (game.Recovered)
-            {
-                popup.Show("Pemulihan Berhasil", "Semua sistem yang terinfeksi berhasil dipulihkan dari cadangan.", "Lihat Skor", ShowSummary);
-                return;
-            }
-            popup.Show("Pemulihan Gagal",
-                $"Sebagian sistem gagal dipulihkan, sehingga poin dikurangi {Chapter3Game.FailurePenalty}.\n\n" + game.LossBreakdown(),
-                "Lihat Skor", ShowSummary);
+            // Sebelum skor, jelaskan kenapa perusahaan rugi sebesar ini (juga saat pemulihan berhasil).
+            popup.Show(game.Recovered ? "Pemulihan Berhasil - Laporan Kerugian" : "Pemulihan Gagal - Laporan Kerugian",
+                game.LossBreakdown(), "Lihat Skor", ShowSummary);
         }
 
-        void ShowSummary() =>
-            popup.Show("Chapter 3 Selesai", GameSession.Chapter3Summary, "Lanjut ke Hasil Akhir", GoToFinalResult);
+        void ShowSummary()
+        {
+            if (resultScreen && report != null) resultScreen.Show("Chapter 3 Selesai", report, "Lanjut ke Hasil Akhir", GoToFinalResult);
+            else popup.Show("Chapter 3 Selesai", GameSession.Chapter3Summary, "Lanjut ke Hasil Akhir", GoToFinalResult);
+        }
 
         void GoToFinalResult()
         {
             if (Application.CanStreamedLevelBeLoaded(nextSceneName))
             {
-                SceneManager.LoadScene(nextSceneName);
+                SceneFade.LoadScene(nextSceneName);
                 return;
             }
             popup.Show("Hasil Akhir", $"Layar hasil akhir belum tersedia.\nSkor Chapter 3 tersimpan: {GameSession.Chapter3Score}/100.",

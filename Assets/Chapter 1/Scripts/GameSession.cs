@@ -40,6 +40,9 @@ public static class GameSession
     public static int Chapter3Variation = -1;
     public static string Chapter3Summary = "";
 
+    /// <summary>Rincian skor tiap chapter untuk layar Hasil Akhir (null jika belum dimainkan).</summary>
+    public static ResultScreen.Report Chapter1Report, Chapter2Report, Chapter3Report;
+
     /// <summary>Skor total ketiga chapter (maks. 300). Chapter yang belum dimainkan dihitung 0.</summary>
     public static int TotalScore =>
         Mathf.Max(0, Chapter1Score) + Mathf.Max(0, Chapter2Score) + Mathf.Max(0, Chapter3Score);
@@ -49,6 +52,7 @@ public static class GameSession
     {
         Chapter1Score = Chapter2Score = Chapter3Score = -1;
         Chapter1Summary = Chapter2Summary = Chapter3Summary = "";
+        Chapter1Report = Chapter2Report = Chapter3Report = null;
         Chapter1Variation = Chapter3Variation = -1;
         Chapter2HasDisasterRecovery = Chapter2HasIncidentResponse = Chapter2HasTraining = false;
         Chapter2DetectMinutes = -1;

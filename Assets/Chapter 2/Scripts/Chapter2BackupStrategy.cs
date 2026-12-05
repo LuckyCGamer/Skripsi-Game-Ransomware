@@ -53,6 +53,8 @@ namespace Chapter2
         public string displayName;
         [TextArea(2, 4)] public string description;
         [Min(0)] public int sizeGB;
+        [Tooltip("Ikon berkas di pojok kartu (boleh kosong)")]
+        public Sprite icon;
 
         [Header("Penilaian")]
         [Tooltip("Centang jika berkas/sistem ini penting dan seharusnya dicadangkan")]

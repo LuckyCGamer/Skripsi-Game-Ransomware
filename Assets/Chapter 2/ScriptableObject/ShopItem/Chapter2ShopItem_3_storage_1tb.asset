@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_3_storage_1tb
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Storage +1 TB
-  description: Menambah kapasitas storage cadangan sebesar 1 TB. Anggaran berkurang setelah pembelian.
+  displayName: Backup +1 TB
+  description: Kapasitas besar untuk backup sering dan riwayat versi panjang, sesuai aturan 3-2-1 untuk melawan ransomware.
   price: 4500000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cdcb0fc74e762594e9513b0b2084ddf9, type: 3}
   iconText: +1 TB
   effect: 0
   storageGB: 1000
+  detectMinutes: 18
+  restoreMultiplier: 0.7

@@ -39,8 +39,18 @@ namespace Chapter2
         [SerializeField] Color itemNormalColor = Color.white;
         [SerializeField] Color itemSelectedColor = new Color(0.7f, 0.85f, 1f);
 
+        [Header("Panduan (tombol Baca Panduan di detail item)")]
+        [SerializeField] BookReader bookReader;
+        [Tooltip("Buku yang dibuka dari item Rencana DR")]
+        [SerializeField] KnowledgeBook drGuideBook;
+        [Tooltip("Buku yang dibuka dari item Rencana IR")]
+        [SerializeField] KnowledgeBook irGuideBook;
+
         [Header("Popup & alur")]
         [SerializeField] UIPopup popup;
+        [Tooltip("Layar hasil bergaya skor game (opsional); jika kosong, hasil ditampilkan di popup")]
+        [SerializeField] ResultScreen resultScreen;
+        ResultScreen.Report report;
         [SerializeField] string nextSceneName = "UI_chapter3_scenario";
 
         readonly List<BackupCardView> cards = new List<BackupCardView>();
@@ -56,6 +66,7 @@ namespace Chapter2
             shopTab.onClick.AddListener(() => ShowTab(true));
             finishButton.onClick.AddListener(OnFinish);
             shopDetail.buyButton.onClick.AddListener(BuySelected);
+            if (shopDetail.guideButton) shopDetail.guideButton.onClick.AddListener(OpenGuide);
 
             HideSamples(cardContainer);
             foreach (var choice in game.Choices)
@@ -158,6 +169,14 @@ namespace Chapter2
             Refresh();
         }
 
+        // Item Rencana DR membuka buku panduan DR, item Rencana IR membuka buku panduan IR.
+        void OpenGuide()
+        {
+            if (!selectedItem || !bookReader) return;
+            var book = selectedItem.Data.effect == ShopItemEffect.DisasterRecovery ? drGuideBook : irGuideBook;
+            if (book) bookReader.OpenBook(book);
+        }
+
         void BuySelected()
         {
             if (!selectedItem) return;
@@ -186,11 +205,13 @@ namespace Chapter2
 
         void Complete()
         {
-            int score = game.CalculateScore(out string summary);
+            report = new ResultScreen.Report();
+            int score = game.CalculateScore(out string summary, report);
 
             // Dasar pemulihan data pada Chapter 3.
             GameSession.Chapter2Score = score;
             GameSession.Chapter2Summary = summary;
+            GameSession.Chapter2Report = report;
             GameSession.Chapter2HasDisasterRecovery = game.HasDisasterRecovery;
             GameSession.Chapter2HasIncidentResponse = game.HasIncidentResponse;
             GameSession.Chapter2HasTraining = game.HasTraining;
@@ -211,14 +232,17 @@ namespace Chapter2
             ShowSummary();
         }
 
-        void ShowSummary() =>
-            popup.Show("Chapter 2 Selesai", GameSession.Chapter2Summary, "Lanjut ke Chapter 3", GoToNextChapter);
+        void ShowSummary()
+        {
+            if (resultScreen && report != null) resultScreen.Show("Chapter 2 Selesai", report, "Lanjut ke Chapter 3", GoToNextChapter);
+            else popup.Show("Chapter 2 Selesai", GameSession.Chapter2Summary, "Lanjut ke Chapter 3", GoToNextChapter);
+        }
 
         void GoToNextChapter()
         {
             if (Application.CanStreamedLevelBeLoaded(nextSceneName))
             {
-                SceneManager.LoadScene(nextSceneName);
+                SceneFade.LoadScene(nextSceneName);
                 return;
             }
             // Kembali ke ringkasan supaya pemain tidak mengubah keputusan yang sudah dinilai.

@@ -13,6 +13,8 @@ namespace Chapter2
         public TMP_Text descriptionText;
         public Button buyButton;
         public TMP_Text buyLabel;
+        [Tooltip("Tombol Panduan, hanya tampil untuk item Rencana DR dan Rencana IR")]
+        public Button guideButton;
 
         public void Show(Chapter2ShopItem data, bool owned, bool canBuy)
         {
@@ -22,6 +24,9 @@ namespace Chapter2
             descriptionText.text = data.description;
             buyButton.interactable = canBuy;
             buyLabel.text = owned ? "Dimiliki" : canBuy ? "Buy" : "Uang Kurang";
+            if (guideButton)
+                guideButton.gameObject.SetActive(data.effect == ShopItemEffect.DisasterRecovery ||
+                                                 data.effect == ShopItemEffect.IncidentResponse);
         }
     }
 }

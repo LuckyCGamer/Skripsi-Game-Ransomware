@@ -9,6 +9,8 @@ public class SoftwareEntryView : MonoBehaviour
     public Button flagButton;
     public Image background;
     public Image marker;
+    [Tooltip("Ikon jenis software, di atas kotak marker")]
+    public Image icon;
     public TMP_Text nameText;
     public TMP_Text versionText;
     public TMP_Text descriptionText;

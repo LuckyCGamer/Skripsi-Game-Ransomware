@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_1_apa_itu_ransomware
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Apa Itu Ransomware?
+  subtitle: Dasar-dasar
+  coverColor: {r: 0.62, g: 0.2, b: 0.22, a: 1}
+  pages:
+  - '<b>Ransomware</b> adalah program jahat (malware) yang mengunci data korban dengan cara <b>mengenkripsi</b> berkas. Berkasnya masih ada, tetapi isinya tidak bisa dibuka tanpa kunci rahasia yang hanya dimiliki penyerang.
+
+
+    Setelah itu muncul <b>catatan tebusan</b> (ransom note). Korban diminta membayar, biasanya dengan mata uang kripto, agar diberi kunci untuk membuka kembali datanya.'
+  - '<b>Cara kerja serangan ransomware</b>
+
+
+    1. <b>Masuk</b>: lewat email phishing, lampiran berbahaya, atau celah software.
+
+    2. <b>Menyebar</b>: mencari komputer dan server lain di jaringan yang sama.
+
+    3. <b>Memutus jalan pulang</b>: mencari lalu menghapus atau mengenkripsi backup yang terhubung.
+
+    4. <b>Mengenkripsi</b>: mengunci berkas penting secara massal.
+
+    5. <b>Memeras</b>: menampilkan catatan tebusan dan batas waktu pembayaran.'
+  - '<b>Pemerasan ganda (double extortion)</b>
+
+
+    Banyak kelompok ransomware sekarang juga <b>mencuri data</b> sebelum mengenkripsinya. Jika korban menolak membayar, data curian itu diancam akan disebar atau dijual.
+
+
+    Karena itu backup saja tidak cukup. Organisasi juga perlu mencegah penyerang masuk dan mendeteksi serangan sedini mungkin.'
+  - '<b>Contoh nyata</b>
+
+
+    <b>WannaCry (2017)</b> menyebar ke ratusan ribu komputer di lebih dari 150 negara lewat celah Windows yang sebenarnya sudah punya patch. Korbannya adalah komputer yang belum diperbarui.
+
+
+    <b>Pusat Data Nasional Sementara (2024)</b> di Indonesia diserang ransomware Brain Cipher. Ratusan layanan instansi pemerintah terganggu, termasuk layanan imigrasi, dan sebagian besar data ternyata tidak punya cadangan.'
+  - '<b>Pelajaran dari game ini</b>
+
+
+    Ransomware jarang datang tiba-tiba. Selalu ada pintu masuk, waktu untuk menyebar, dan tanda yang bisa dideteksi. Organisasi yang siap punya tiga hal:
+
+
+    - <b>Pencegahan</b>: mengenali email, tautan, dan software berbahaya (Chapter 1).
+
+    - <b>Persiapan</b>: backup serta rencana DR dan IR (Chapter 2).
+
+    - <b>Respons</b>: bertindak cepat dan terlatih saat diserang (Chapter 3).'

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_4_panduan_ir
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Panduan IR Ransomware
+  subtitle: Saat serangan terjadi
+  coverColor: {r: 0.12, g: 0.48, b: 0.5, a: 1}
+  pages:
+  - '<b>Apa itu Incident Response (IR)?</b>
+
+
+    Rencana IR menjawab satu pertanyaan: <b>apa yang dilakukan saat serangan sedang terjadi?</b> Fokusnya menghentikan ransomware dan membatasi kerusakan.
+
+
+    IR berbeda dengan <b>Disaster Recovery (DR)</b>. IR menghentikan serangan, lalu DR memulihkan sistem dan data. Pada serangan ransomware, IR selalu berjalan lebih dulu.'
+  - '<b>Rencana IR mengikuti 4 tahap</b> (NIST SP 800-61)
+
+
+    1. <b>Persiapan</b>: tim, kontak darurat, alat, dan latihan.
+
+    2. <b>Deteksi & Analisis</b>: mengenali tanda ransomware, misalnya banyak berkas tiba-tiba berganti ekstensi atau muncul catatan tebusan.
+
+    3. <b>Penahanan, Pemberantasan, Pemulihan</b>: isolasi sistem, hapus malware, dan tutup pintu masuknya.
+
+    4. <b>Pasca-insiden</b>: evaluasi dan perbaiki kelemahan.'
+  - '<b>Langkah IR saat ransomware terdeteksi</b>
+
+
+    1. <b>Aktifkan rencana IR</b> dan kumpulkan tim.
+
+    2. <b>Isolasi</b> komputer dan server yang terinfeksi dari jaringan (cabut kabel atau Wi-Fi) agar tidak menyebar. Jangan langsung dimatikan, karena bukti di memori bisa hilang.
+
+    3. <b>Simpan bukti</b>: foto catatan tebusan, catat waktu, simpan log.
+
+    4. <b>Cari pintu masuk</b> lalu tutup, misalnya akun yang bocor atau software yang belum di-patch.
+
+    5. <b>Laporkan</b> ke manajemen dan pihak berwenang.'
+  - '<b>Melapor di Indonesia</b>
+
+
+    - Insiden siber dapat dilaporkan ke <b>BSSN</b> (Badan Siber dan Sandi Negara).
+
+    - Jika data pribadi pelanggan atau karyawan bocor, <b>UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022)</b> mewajibkan pemberitahuan tertulis kepada pemilik data dan lembaga terkait paling lambat <b>3 x 24 jam</b>.
+
+    - Tindak kejahatan siber dapat dilaporkan ke kepolisian.'
+  - '<b>Isi rencana IR yang baik</b>
+
+
+    - <b>Tim dan perannya</b>: siapa memimpin, siapa menangani teknis, siapa berkomunikasi.
+
+    - <b>Kontak darurat</b>: tim IT, manajemen, vendor keamanan, BSSN.
+
+    - <b>Tanda-tanda ransomware</b> yang harus diwaspadai.
+
+    - <b>Langkah isolasi</b> untuk setiap jenis sistem.
+
+    - <b>Templat komunikasi</b> untuk karyawan, pelanggan, dan media.'
+  - '<b>Hubungannya dengan item di Shop</b>
+
+
+    - <b>Alert Enkripsi Massal</b> dan <b>EDR + SOC 24 Jam</b>: mempercepat tahap deteksi, sebelum ransomware menyebar.
+
+    - <b>Simulasi Ransomware</b>: bagian dari tahap persiapan. Tim yang pernah berlatih bergerak lebih cepat.
+
+
+    Rencana tanpa latihan hanya kertas. Uji rencana IR minimal setahun sekali, misalnya lewat simulasi serangan.'

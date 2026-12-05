@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_7_monitoring_dasar
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Monitoring Dasar
-  description: 'Peringatan otomatis: serangan terdeteksi sekitar 18 menit setelah dimulai (tanpa monitoring sekitar 35 menit).'
+  displayName: Alert Enkripsi Massal
+  description: Antivirus yang memberi peringatan saat banyak berkas diubah sekaligus. Ransomware terdeteksi ~18 menit (tanpa monitoring ~35 menit).
   price: 1000000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3b5ce3a00505efb4da2aa82051ed4933, type: 3}
   iconText: ALERT
   effect: 4
   storageGB: 0

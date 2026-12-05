@@ -1,0 +1,25 @@
+Ukuran frame: 300x150 px. Sprite sheet horizontal, frame ke-0 paling kiri.
+
+Tag "mati": frame 0-1  (loop)
+Tag "menyala": frame 2-15  (putar sekali)
+Tag "hidup": frame 16-17  (loop)
+
+Frame  Tag       Durasi(ms)
+    0  mati      900
+    1  mati      900
+    2  menyala   160
+    3  menyala   120
+    4  menyala   70
+    5  menyala   220
+    6  menyala   450
+    7  menyala   160
+    8  menyala   160
+    9  menyala   160
+   10  menyala   260
+   11  menyala   150
+   12  menyala   150
+   13  menyala   150
+   14  menyala   220
+   15  menyala   250
+   16  hidup     550
+   17  hidup     550

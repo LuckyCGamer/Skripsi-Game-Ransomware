@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_4_rencana_dr
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Rencana DR
-  description: Rencana Disaster Recovery untuk memulihkan sistem dan data setelah serangan.
+  displayName: Rencana DR Ransomware
+  description: 'Panduan memulihkan sistem yang dienkripsi ransomware: urutan prioritas, target RTO/RPO, dan langkah restore dari backup bersih.'
   price: 1000000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 4226abc76f94cf84f879b53e839c3ee7, type: 3}
   iconText: DR
   effect: 1
   storageGB: 0
+  detectMinutes: 18
+  restoreMultiplier: 0.7

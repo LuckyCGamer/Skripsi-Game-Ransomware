@@ -1,0 +1,1224 @@
+fileFormatVersion: 2
+guid: 6b1c26db4fa62a04485eca73951aaa1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8406388753398668607
+    second: PC_menyala_0
+  - first:
+      213: 3971927589477429757
+    second: PC_menyala_1
+  - first:
+      213: -1807758969547024508
+    second: PC_menyala_2
+  - first:
+      213: -2483697835188769417
+    second: PC_menyala_3
+  - first:
+      213: 3944056747614812384
+    second: PC_menyala_4
+  - first:
+      213: 6796344407225604380
+    second: PC_menyala_5
+  - first:
+      213: -8005049643176605111
+    second: PC_menyala_6
+  - first:
+      213: -365898994387681624
+    second: PC_menyala_7
+  - first:
+      213: 2654509852257017796
+    second: PC_menyala_8
+  - first:
+      213: -1107135060695698595
+    second: PC_menyala_9
+  - first:
+      213: 2980426315526973909
+    second: PC_menyala_10
+  - first:
+      213: 7081111554253685504
+    second: PC_menyala_11
+  - first:
+      213: -5802222519489034419
+    second: PC_menyala_12
+  - first:
+      213: -5230062817355678865
+    second: PC_menyala_13
+  - first:
+      213: -6780021920949823520
+    second: PC_menyala_14
+  - first:
+      213: 906251436473420826
+    second: PC_menyala_15
+  - first:
+      213: -8408326838245438311
+    second: PC_menyala_16
+  - first:
+      213: 5508012261451727946
+    second: PC_menyala_17
+  - first:
+      213: 2067388782561627821
+    second: PC_menyala_18
+  - first:
+      213: -828750988153534404
+    second: PC_menyala_19
+  - first:
+      213: -2046802077659521827
+    second: PC_menyala_20
+  - first:
+      213: -3737369941571674116
+    second: PC_menyala_21
+  - first:
+      213: 3506254253214686204
+    second: PC_menyala_22
+  - first:
+      213: 7736614892065355613
+    second: PC_menyala_23
+  - first:
+      213: 2241177844645117817
+    second: PC_menyala_24
+  - first:
+      213: -8888717100272322384
+    second: PC_menyala_25
+  - first:
+      213: 7367756725262301249
+    second: PC_menyala_26
+  - first:
+      213: 9197784774947048034
+    second: PC_menyala_27
+  - first:
+      213: 5620140455489787527
+    second: PC_menyala_28
+  - first:
+      213: 3169889611984040357
+    second: PC_menyala_29
+  - first:
+      213: -1321004872537853923
+    second: PC_menyala_30
+  - first:
+      213: 3580039922093429673
+    second: PC_menyala_31
+  - first:
+      213: 8298689510696497720
+    second: PC_menyala_32
+  - first:
+      213: -7912174755084124692
+    second: PC_menyala_33
+  - first:
+      213: -1067704155310469002
+    second: PC_menyala_34
+  - first:
+      213: 6672387783165274169
+    second: PC_menyala_35
+  - first:
+      213: 3590495123238529292
+    second: PC_menyala_36
+  - first:
+      213: 7837107227521497462
+    second: PC_menyala_37
+  - first:
+      213: -2962094923294244688
+    second: PC_menyala_38
+  - first:
+      213: -8436053266866970616
+    second: PC_menyala_39
+  - first:
+      213: -2555226775111285194
+    second: PC_menyala_40
+  - first:
+      213: 4903114253805207136
+    second: PC_menyala_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PC_menyala_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d9a22480e79a470800000000000000
+      internalID: 8406388753398668607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df13064391f1f1730800000000000000
+      internalID: 3971927589477429757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_2
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4879f9c8bcc89e6e0800000000000000
+      internalID: -1807758969547024508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_3
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77daa246af1288dd0800000000000000
+      internalID: -2483697835188769417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_4
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8309727ba1cb630800000000000000
+      internalID: 3944056747614812384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_5
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1915e3da37715e50800000000000000
+      internalID: 6796344407225604380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_6
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a471913c958e090800000000000000
+      internalID: -8005049643176605111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_7
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae79df9dc01ceaf0800000000000000
+      internalID: -365898994387681624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_8
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfdd8c75a6b6d420800000000000000
+      internalID: 2654509852257017796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_9
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d533ad4378aa2a0f0800000000000000
+      internalID: -1107135060695698595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_10
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9263861f99c5920800000000000000
+      internalID: 2980426315526973909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_11
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0038436f079254260800000000000000
+      internalID: 7081111554253685504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_12
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d47851a2c5d5a7fa0800000000000000
+      internalID: -5802222519489034419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_13
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b3982e3951b67b0800000000000000
+      internalID: -5230062817355678865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_14
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e79c682cf588e1a0800000000000000
+      internalID: -6780021920949823520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_15
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c8f2441e6a39c00800000000000000
+      internalID: 906251436473420826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_16
+      rect:
+        serializedVersion: 2
+        x: 1683
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c4ff23a4f9f4b80800000000000000
+      internalID: -8408326838245438311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_17
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44835618f3607c40800000000000000
+      internalID: 5508012261451727946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_18
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae863de427d0bc10800000000000000
+      internalID: 2067388782561627821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_19
+      rect:
+        serializedVersion: 2
+        x: 1983
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38cadffd5faf74f0800000000000000
+      internalID: -828750988153534404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_20
+      rect:
+        serializedVersion: 2
+        x: 2021
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc9293da5c4893e0800000000000000
+      internalID: -2046802077659521827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_21
+      rect:
+        serializedVersion: 2
+        x: 2109
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cffd56ee6d1322cc0800000000000000
+      internalID: -3737369941571674116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_22
+      rect:
+        serializedVersion: 2
+        x: 2283
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb50179aa7b8a030800000000000000
+      internalID: 3506254253214686204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_23
+      rect:
+        serializedVersion: 2
+        x: 2321
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d577d85014afd5b60800000000000000
+      internalID: 7736614892065355613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_24
+      rect:
+        serializedVersion: 2
+        x: 2409
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f3c8c10634a1f10800000000000000
+      internalID: 2241177844645117817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_25
+      rect:
+        serializedVersion: 2
+        x: 2583
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b8f35944eee4a480800000000000000
+      internalID: -8888717100272322384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_26
+      rect:
+        serializedVersion: 2
+        x: 2621
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14831c0a4b78f3660800000000000000
+      internalID: 7367756725262301249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_27
+      rect:
+        serializedVersion: 2
+        x: 2709
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a0737558815af70800000000000000
+      internalID: 9197784774947048034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_28
+      rect:
+        serializedVersion: 2
+        x: 2883
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786554da7ffbefd40800000000000000
+      internalID: 5620140455489787527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_29
+      rect:
+        serializedVersion: 2
+        x: 2921
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1728baec5bdfb20800000000000000
+      internalID: 3169889611984040357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_30
+      rect:
+        serializedVersion: 2
+        x: 3009
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1032d14119daade0800000000000000
+      internalID: -1321004872537853923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_31
+      rect:
+        serializedVersion: 2
+        x: 3183
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3981e575bdea130800000000000000
+      internalID: 3580039922093429673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_32
+      rect:
+        serializedVersion: 2
+        x: 3221
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8323352442eda2370800000000000000
+      internalID: 8298689510696497720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_33
+      rect:
+        serializedVersion: 2
+        x: 3309
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedb5621bfe423290800000000000000
+      internalID: -7912174755084124692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_34
+      rect:
+        serializedVersion: 2
+        x: 3483
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670d2894ab0ce21f0800000000000000
+      internalID: -1067704155310469002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_35
+      rect:
+        serializedVersion: 2
+        x: 3521
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938e8334655199c50800000000000000
+      internalID: 6672387783165274169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_36
+      rect:
+        serializedVersion: 2
+        x: 3609
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09a7649a4004d130800000000000000
+      internalID: 3590495123238529292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_37
+      rect:
+        serializedVersion: 2
+        x: 3783
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679b01b208ff2cc60800000000000000
+      internalID: 7837107227521497462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_38
+      rect:
+        serializedVersion: 2
+        x: 3821
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b00f027c5684e6d0800000000000000
+      internalID: -2962094923294244688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_39
+      rect:
+        serializedVersion: 2
+        x: 3909
+        y: 0
+        width: 193
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800ee1aff3e1dea80800000000000000
+      internalID: -8436053266866970616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_40
+      rect:
+        serializedVersion: 2
+        x: 4083
+        y: 0
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636cce449c20a8cd0800000000000000
+      internalID: -2555226775111285194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC_menyala_41
+      rect:
+        serializedVersion: 2
+        x: 4121
+        y: 0
+        width: 73
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06eb63f9f6c5b0440800000000000000
+      internalID: 4903114253805207136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PC_menyala_0: 8406388753398668607
+      PC_menyala_1: 3971927589477429757
+      PC_menyala_10: 2980426315526973909
+      PC_menyala_11: 7081111554253685504
+      PC_menyala_12: -5802222519489034419
+      PC_menyala_13: -5230062817355678865
+      PC_menyala_14: -6780021920949823520
+      PC_menyala_15: 906251436473420826
+      PC_menyala_16: -8408326838245438311
+      PC_menyala_17: 5508012261451727946
+      PC_menyala_18: 2067388782561627821
+      PC_menyala_19: -828750988153534404
+      PC_menyala_2: -1807758969547024508
+      PC_menyala_20: -2046802077659521827
+      PC_menyala_21: -3737369941571674116
+      PC_menyala_22: 3506254253214686204
+      PC_menyala_23: 7736614892065355613
+      PC_menyala_24: 2241177844645117817
+      PC_menyala_25: -8888717100272322384
+      PC_menyala_26: 7367756725262301249
+      PC_menyala_27: 9197784774947048034
+      PC_menyala_28: 5620140455489787527
+      PC_menyala_29: 3169889611984040357
+      PC_menyala_3: -2483697835188769417
+      PC_menyala_30: -1321004872537853923
+      PC_menyala_31: 3580039922093429673
+      PC_menyala_32: 8298689510696497720
+      PC_menyala_33: -7912174755084124692
+      PC_menyala_34: -1067704155310469002
+      PC_menyala_35: 6672387783165274169
+      PC_menyala_36: 3590495123238529292
+      PC_menyala_37: 7837107227521497462
+      PC_menyala_38: -2962094923294244688
+      PC_menyala_39: -8436053266866970616
+      PC_menyala_4: 3944056747614812384
+      PC_menyala_40: -2555226775111285194
+      PC_menyala_41: 4903114253805207136
+      PC_menyala_5: 6796344407225604380
+      PC_menyala_6: -8005049643176605111
+      PC_menyala_7: -365898994387681624
+      PC_menyala_8: 2654509852257017796
+      PC_menyala_9: -1107135060695698595
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -20,7 +20,10 @@ MonoBehaviour:
     Di <b>Shop</b>, tambah storage, siapkan rencana Disaster Recovery (DR) dan Incident Response (IR), serta perlengkapan yang membantu saat serangan terjadi.
 
 
-    Tekan <b>Finish</b> jika persiapan sudah selesai. Keputusanmu menentukan pemulihan data saat serangan terjadi.'
+    Tekan <b>Finish</b> jika persiapan sudah selesai. Keputusanmu menentukan pemulihan data saat serangan terjadi.
+
+
+    Belum paham DR dan IR? Pilih Rencana DR atau Rencana IR di Shop, lalu tekan <b>Baca Panduan</b>. Buku lain tentang ransomware ada di rak buku lobby.'
   startingMoney: 10000000
   startingStorageGB: 500
   backupStrategies:

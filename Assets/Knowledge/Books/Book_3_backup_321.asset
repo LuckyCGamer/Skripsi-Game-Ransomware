@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_3_backup_321
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Backup Melawan Ransomware
+  subtitle: Aturan 3-2-1
+  coverColor: {r: 0.18, g: 0.5, b: 0.34, a: 1}
+  pages:
+  - 'Backup adalah <b>senjata utama</b> melawan ransomware. Jika masih ada salinan yang bersih, data bisa dipulihkan tanpa membayar tebusan.
+
+
+    Tetapi penyerang juga tahu itu. Banyak ransomware sengaja mencari dan mengenkripsi backup lebih dulu. Backup yang selalu terhubung ke jaringan bisa ikut terkunci.'
+  - '<b>Aturan 3-2-1</b>
+
+
+    <b>3</b> salinan data (1 data asli + 2 cadangan)
+
+    <b>2</b> jenis media penyimpanan yang berbeda
+
+    <b>1</b> salinan disimpan di lokasi lain (offsite)
+
+
+    Versi yang lebih baru, <b>3-2-1-1-0</b>, menambahkan <b>1</b> salinan offline atau tidak bisa diubah (immutable), dan <b>0</b> error saat backup diuji.'
+  - '<b>Seberapa sering backup?</b>
+
+
+    <b>RPO (Recovery Point Objective)</b> adalah batas data yang rela hilang, diukur dalam waktu. Backup setiap 24 jam berarti bisa kehilangan data satu hari penuh.
+
+
+    Data yang terus berubah, seperti transaksi keuangan atau database pelanggan, butuh backup lebih sering. Arsip yang jarang berubah cukup dicadangkan lebih jarang, supaya storage dan anggaran tidak habis.'
+  - '<b>Di mana backup disimpan?</b>
+
+
+    - <b>Disk di server yang sama</b>: cepat, tetapi ikut terenkripsi.
+
+    - <b>NAS di jaringan kantor</b>: praktis, tetapi masih bisa dijangkau ransomware.
+
+    - <b>Cloud atau lokasi lain</b>: terpisah dari jaringan produksi.
+
+    - <b>Offline / air-gap</b>: diputus dari jaringan, paling aman dari ransomware.
+
+
+    Lokasi terpisah lebih mahal, jadi utamakan untuk data yang paling penting.'
+  - '<b>Uji backup!</b>
+
+
+    Backup yang tidak pernah diuji belum tentu bisa dipulihkan. Jadwalkan uji restore secara berkala.
+
+
+    Pastikan juga ada backup yang dibuat <b>sebelum</b> ransomware masuk. Ransomware bisa bersembunyi berhari-hari sebelum mengenkripsi, sehingga backup terbaru belum tentu bersih. Karena itu simpan beberapa versi, bukan hanya yang terakhir.'

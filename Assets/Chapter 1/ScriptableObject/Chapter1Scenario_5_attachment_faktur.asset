@@ -26,6 +26,7 @@ MonoBehaviour:
   emails:
   - senderName: PT Sumber Makmur
     senderAddress: billing@sumber-makmur.co
+    avatar: {fileID: 21300000, guid: 8190d327a5b3c2245b01dfee0b89e007, type: 3}
     subject: Faktur Pembayaran Jatuh Tempo
     body: 'Yth. Bagian Keuangan,
 
@@ -33,74 +34,92 @@ MonoBehaviour:
       Faktur terlampir sudah jatuh tempo. Mohon dibuka dan dibayar hari ini untuk menghindari denda.'
     attachmentName: Faktur_INV-2026-118.pdf.exe
     attachmentSize: 2,4 MB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 1
     reason: Ekstensi ganda .pdf.exe adalah program, dan pengirim bukan rekanan yang dikenal.
   - senderName: Rudi (IT)
     senderAddress: rudi@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 22c99946cc1a8f84c9d3d2a8eb88a9f0, type: 3}
     subject: Panduan VPN Baru
     body: Mulai minggu depan kita memakai VPN baru. Panduan pemasangan terlampir.
     attachmentName: Panduan_VPN.pdf
     attachmentSize: 640 KB
+    link:
+      displayText: 
+      targetUrl: 
+      safe: 0
+      reason: 
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 0
     reason: Pengirim internal dan lampiran PDF biasa.
   - senderName: Panitia Lomba Foto
     senderAddress: panitia@ptmaju.co.id
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
     subject: Pengumuman Lomba Foto Kantor
-    body: Ayo ikut lomba foto kantor! Pendaftaran dibuka sampai akhir bulan.
+    body: Ayo ikut lomba foto kantor! Pendaftaran dibuka sampai akhir bulan. Isi {link} untuk ikut.
     attachmentName: 
     attachmentSize: 
+    link:
+      displayText: formulir pendaftaran
+      targetUrl: https://bit.ly/3FotoKt
+      safe: 1
+      reason: Tautan pendek bit.ly; pratinjau bit.ly/3FotoKt+ menunjukkan tujuan intranet.ptmaju.co.id, subdomain resmi dengan HTTPS.
+      shortLinkDestination: https://intranet.ptmaju.co.id/lomba-foto
+      shortLinkPageTitle: Intranet PT Maju Jaya - Lomba Foto
+      shortLinkCreated: 1 minggu yang lalu
+      shortLinkClicks: 128
     malicious: 0
     reason: Pengirim internal tanpa lampiran dan tanpa permintaan mencurigakan.
   - senderName: Layanan Pajak Online
     senderAddress: notifikasi@pajak-online-id.org
+    avatar: {fileID: 21300000, guid: d5ed48b1fe2303f409f19df77640bf11, type: 3}
     subject: Tagihan Pajak Kurang Bayar
-    body: Perusahaan Anda kurang bayar pajak. Buka rincian terlampir dan klik "Enable Content" untuk melihat jumlahnya.
-    attachmentName: SPT_Kurang_Bayar.xlsm
-    attachmentSize: 380 KB
+    body: Perusahaan Anda kurang bayar pajak. Segera {link} untuk melihat jumlah kekurangannya.
+    attachmentName: 
+    attachmentSize: 
+    link:
+      displayText: cek status pajak perusahaan
+      targetUrl: http://pajak-online-id.org.cek-status.biz/login
+      safe: 0
+      reason: Saat di-hover, domain sebenarnya cek-status.biz; nama layanan pajak hanya ditempel di depannya.
+      shortLinkDestination: 
+      shortLinkPageTitle: 
+      shortLinkCreated: 
+      shortLinkClicks: 0
     malicious: 1
-    reason: Berkas .xlsm berisi makro, domain bukan milik instansi resmi, dan meminta "Enable Content".
-  links:
-  - displayText: https://vpn.ptmaju.co.id/panduan
-    targetUrl: https://vpn.ptmaju.co.id/panduan
-    safe: 1
-    reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
-    shortLinkDestination: 
-    shortLinkPageTitle: 
-    shortLinkCreated: 
-    shortLinkClicks: 0
-  - displayText: Cek status pajak perusahaan
-    targetUrl: http://pajak-online-id.org.cek-status.biz/login
-    safe: 0
     reason: Saat di-hover, domain sebenarnya cek-status.biz; nama layanan pajak hanya ditempel di depannya.
-    shortLinkDestination: 
-    shortLinkPageTitle: 
-    shortLinkCreated: 
-    shortLinkClicks: 0
-  - displayText: Daftar lomba foto kantor
-    targetUrl: https://bit.ly/3FotoKt
-    safe: 1
-    reason: Tautan pendek bit.ly; pratinjau bit.ly/3FotoKt+ menunjukkan tujuan intranet.ptmaju.co.id, subdomain resmi dengan HTTPS.
-    shortLinkDestination: https://intranet.ptmaju.co.id/lomba-foto
-    shortLinkPageTitle: Intranet PT Maju Jaya - Lomba Foto
-    shortLinkCreated: 1 minggu yang lalu
-    shortLinkClicks: 128
   software:
   - name: Foxit PDF Reader
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
     installedVersion: 11.0
     latestVersion: 2024.2
     description: Pembaca PDF. Tersedia pembaruan.
     status: 1
   - name: Windows Defender
+    icon: {fileID: 21300000, guid: 0c385d3236c646f47882f63ab7c63cd6, type: 3}
     installedVersion: 4.18.24
     latestVersion: 4.18.24
     description: Antivirus. Definisi virus sudah terbaru.
     status: 0
   - name: Microsoft Office 2019
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
     installedVersion: 16.0.10
     latestVersion: 16.0.17
     description: Makro VBA aktif otomatis untuk dokumen dari internet.
     status: 2
   - name: AnyDesk
+    icon: {fileID: 21300000, guid: a6a08e7340d7d374191499adf80ea4e4, type: 3}
     installedVersion: 8.0.9
     latestVersion: 8.0.9
     description: Aplikasi remote desktop. Versi sudah terbaru.

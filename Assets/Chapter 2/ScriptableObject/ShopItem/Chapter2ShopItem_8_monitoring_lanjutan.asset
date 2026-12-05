@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_8_monitoring_lanjutan
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Monitoring Lanjutan
-  description: 'Pemantauan menyeluruh: serangan terdeteksi sekitar 6 menit setelah dimulai, sebelum sempat menyebar jauh.'
+  displayName: EDR + SOC 24 Jam
+  description: Alat EDR dan tim SOC yang memantau terus-menerus. Ransomware terdeteksi ~6 menit setelah mulai, sebelum sempat menyebar jauh.
   price: 2000000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6b7578fcce9967641a5d784ef7cf3443, type: 3}
   iconText: SOC
   effect: 4
   storageGB: 0

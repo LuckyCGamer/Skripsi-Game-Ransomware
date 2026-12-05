@@ -9,4 +9,5 @@ public class EmailInboxItem : MonoBehaviour
     public Image background;
     public TMP_Text title;
     public TMP_Text subtitle;
+    public Image avatar;
 }

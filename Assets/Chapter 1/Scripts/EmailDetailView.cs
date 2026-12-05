@@ -6,6 +6,8 @@ using UnityEngine.UI;
 public class EmailDetailView : MonoBehaviour
 {
     public TMP_Text title;
+    [Tooltip("Foto/ikon pengirim")]
+    public Image avatar;
     public TMP_Text senderName;
     public TMP_Text senderAddress;
     public TMP_Text message;

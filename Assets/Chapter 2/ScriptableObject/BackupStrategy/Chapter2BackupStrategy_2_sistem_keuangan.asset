@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Sistem Keuangan
   description: Laporan keuangan, penggajian, dan faktur.
   sizeGB: 150
+  icon: {fileID: 21300000, guid: 1816793fc50f2c542978cfc92d1112ad, type: 3}
   isImportant: 1
   reason: operasional dan pembayaran perusahaan bergantung pada data ini.
   frequencyOptions:

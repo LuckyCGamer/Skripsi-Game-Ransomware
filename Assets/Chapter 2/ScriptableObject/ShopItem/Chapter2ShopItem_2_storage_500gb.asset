@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a979bee5fae1fa46b9848e323777f4f, type: 3}
   m_Name: Chapter2ShopItem_2_storage_500gb
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
-  displayName: Storage +500 GB
-  description: Menambah kapasitas storage cadangan sebesar 500 GB. Anggaran berkurang setelah pembelian.
+  displayName: Backup +500 GB
+  description: Cukup untuk beberapa versi cadangan, sehingga masih ada salinan bersih dari sebelum ransomware masuk ke jaringan.
   price: 2500000
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ffd7abcf63373eb44962cf1983ad0619, type: 3}
   iconText: +500
   effect: 0
   storageGB: 500
+  detectMinutes: 18
+  restoreMultiplier: 0.7

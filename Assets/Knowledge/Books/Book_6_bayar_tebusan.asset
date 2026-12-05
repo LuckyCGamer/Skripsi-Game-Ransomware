@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_6_bayar_tebusan
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Bayar Tebusan atau Tidak?
+  subtitle: Keputusan sulit
+  coverColor: {r: 0.42, g: 0.26, b: 0.56, a: 1}
+  pages:
+  - 'Saat data terkunci, membayar tebusan terlihat seperti jalan pintas. Namun lembaga keamanan seperti FBI dan CISA <b>tidak menyarankan</b> membayar, dan pemerintah Indonesia menolak membayar tebusan pada serangan Pusat Data Nasional 2024.
+
+
+    - Tidak ada jaminan kunci dekripsi diberikan atau berfungsi.
+
+    - Data yang dicuri tetap bisa disebar atau dijual.
+
+    - Korban yang membayar sering diserang lagi.
+
+    - Uang tebusan membiayai serangan berikutnya.'
+  - '<b>Lebih baik bersiap</b>
+
+
+    Keputusan terbaik dibuat jauh sebelum serangan:
+
+
+    - backup yang terpisah dari jaringan dan sudah diuji,
+
+    - rencana IR dan DR yang jelas,
+
+    - tim yang pernah berlatih,
+
+    - monitoring yang mendeteksi serangan lebih awal.
+
+
+    Dengan persiapan itu, organisasi bisa pulih tanpa bergantung pada penyerang.'
+  - '<b>Kesalahan umum saat panik</b>
+
+
+    - Mematikan semua komputer sehingga bukti hilang.
+
+    - Langsung restore tanpa membersihkan malware, sehingga terinfeksi lagi.
+
+    - Memakai backup yang ternyata ikut terenkripsi.
+
+    - Tidak memberi tahu pelanggan dan pihak berwenang.
+
+    - Tidak mencari tahu pintu masuknya, sehingga penyerang kembali lewat jalan yang sama.'

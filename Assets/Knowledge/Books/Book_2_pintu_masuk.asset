@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8371df936037d4d85ee57223f61ac2, type: 3}
+  m_Name: Book_2_pintu_masuk
+  m_EditorClassIdentifier: Assembly-CSharp::KnowledgeBook
+  title: Pintu Masuk Ransomware
+  subtitle: Phishing, lampiran, celah
+  coverColor: {r: 0.2, g: 0.36, b: 0.62, a: 1}
+  pages:
+  - 'Penyerang hanya butuh satu pintu yang terbuka. Tiga pintu yang paling sering dipakai:
+
+
+    1. <b>Email phishing</b> yang berisi tautan palsu.
+
+    2. <b>Lampiran berbahaya</b> yang menjalankan program saat dibuka.
+
+    3. <b>Celah keamanan</b> pada software yang tidak diperbarui, termasuk VPN, website, dan akses jarak jauh (RDP).'
+  - '<b>Mengenali email phishing</b>
+
+
+    - Alamat pengirim mirip tetapi tidak sama, misalnya <b>ptmaju-co-id.net</b>, bukan <b>ptmaju.co.id</b>.
+
+    - Nada mendesak: "akun Anda dinonaktifkan dalam 24 jam".
+
+    - Meminta kata sandi, kode OTP, atau pembayaran.
+
+    - Salam umum seperti "Yth. Karyawan", bukan nama Anda.
+
+    - Hadiah yang terlalu bagus untuk jadi kenyataan.'
+  - '<b>Memeriksa tautan</b>
+
+
+    Teks tautan bisa berbeda dengan alamat tujuannya. Arahkan kursor ke tautan <b>tanpa mengklik</b>, lalu baca alamat aslinya di pojok kiri bawah layar.
+
+
+    Lihat nama domain utama, yaitu bagian tepat sebelum garis miring pertama. <b>ptmaju-co-id.login-verify.ru</b> sebenarnya milik <b>login-verify.ru</b>.
+
+
+    Tautan pendek seperti <b>bit.ly</b> menyembunyikan tujuan. Tambahkan tanda + di akhirnya (bit.ly/kode+) untuk melihat tujuan tanpa membukanya.'
+  - '<b>Lampiran berbahaya</b>
+
+
+    - <b>Ekstensi ganda</b>: Faktur.pdf.exe terlihat seperti PDF, padahal program.
+
+    - Berkas yang bisa menjalankan kode: .exe, .scr, .js, .vbs, .bat, .iso.
+
+    - Dokumen Office yang meminta "Enable Content" atau "Enable Macro".
+
+    - Arsip .zip bersandi, supaya antivirus tidak bisa memeriksa isinya.
+
+
+    Jika ragu, tanyakan langsung ke pengirim lewat saluran lain, misalnya telepon.'
+  - '<b>Celah keamanan software</b>
+
+
+    Celah yang sudah diketahui publik diberi kode <b>CVE</b>. Vendor merilis <b>patch</b> untuk menutupnya, tetapi penyerang juga membaca daftar yang sama.
+
+
+    - Selalu perbarui software, terutama yang terhubung ke internet (VPN, CMS website, server email).
+
+    - Software yang sudah tidak didukung vendor (end of life) tidak akan mendapat patch lagi, jadi harus diganti.
+
+    - Aktifkan autentikasi dua faktor (MFA) untuk VPN dan email.'

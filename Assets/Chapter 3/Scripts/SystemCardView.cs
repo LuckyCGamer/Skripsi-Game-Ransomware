@@ -14,6 +14,8 @@ namespace Chapter3
         public Button backupsButton;
         public Button isolateButton;
         public Button reconnectButton;
+        [Tooltip("Ikon sistem (opsional); diambil dari ikon berkas Chapter 2 yang terhubung")]
+        public Image systemIcon;
 
         [Header("Penanda status")]
         public Image background;
@@ -31,6 +33,12 @@ namespace Chapter3
         {
             nameText.text = s.data.displayName;
             descriptionText.text = s.data.description;
+            if (systemIcon)
+            {
+                var icon = s.data.backupSource ? s.data.backupSource.icon : null;
+                systemIcon.sprite = icon;
+                systemIcon.enabled = icon != null;
+            }
         }
 
         public void Refresh(SystemState s, bool revealInfection)

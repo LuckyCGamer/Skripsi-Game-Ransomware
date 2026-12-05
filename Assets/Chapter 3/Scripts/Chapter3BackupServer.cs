@@ -9,6 +9,8 @@ namespace Chapter3
     {
         public string displayName;
         [TextArea(1, 3)] public string description;
+        [Tooltip("Ikon di kartu server (boleh kosong)")]
+        public Sprite icon;
         [Tooltip("Lokasi yang diwakili, sesuai pilihan Storage Strategy pada Chapter 2")]
         public BackupLocation location;
         [Tooltip("Menit setelah serangan dimulai sampai lokasi ini ikut terenkripsi, jika belum diisolasi dan serangan belum terkendali. -1 = tidak pernah")]

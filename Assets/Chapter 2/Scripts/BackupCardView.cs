@@ -13,6 +13,8 @@ namespace Chapter2
         public TMP_Text nameText;
         public TMP_Text descriptionText;
         public TMP_Text sizeText;
+        [Tooltip("Ikon berkas (opsional)")]
+        public Image fileIcon;
         public Transform frequencyContainer;
         public Transform storageContainer;
         [Tooltip("Prefab ui_option_button")]
@@ -40,6 +42,11 @@ namespace Chapter2
             nameText.text = choice.file.displayName;
             descriptionText.text = choice.file.description;
             sizeText.text = choice.file.sizeGB + " GB";
+            if (fileIcon)
+            {
+                fileIcon.sprite = choice.file.icon;
+                fileIcon.enabled = choice.file.icon != null;
+            }
             BuildOptions(frequencyContainer, frequencyButtons, choice.file.frequencyOptions, o => o.label, onFrequency);
             BuildOptions(storageContainer, storageButtons, choice.file.storageOptions, o => o.label, onStorage);
             Refresh();

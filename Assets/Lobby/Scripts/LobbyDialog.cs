@@ -43,7 +43,9 @@ public class LobbyDialog : MonoBehaviour
         portraitTalk = talk;
         onDone = done;
         openedFrame = Time.frameCount;
+        bool wasOpen = root.activeSelf;
         root.SetActive(true);
+        if (!wasOpen) UITween.PopIn(root, 0.28f, root.transform); // panel dialog sendiri yang membesar
         StartLine(0);
     }
 
@@ -66,7 +68,12 @@ public class LobbyDialog : MonoBehaviour
         if (IsTyping)
         {
             typed += charsPerSecond * Time.deltaTime;
-            bodyText.maxVisibleCharacters = Mathf.Min((int)typed, total);
+            int visible = Mathf.Min((int)typed, total);
+            // Bunyi "bicara" setiap dua huruf yang muncul (spasi tidak dihitung).
+            if (visible / 2 > bodyText.maxVisibleCharacters / 2 && visible > 0 && visible <= total
+                && !char.IsWhiteSpace(bodyText.textInfo.characterInfo[visible - 1].character))
+                Sfx.Play(Sfx.DialogBlip);
+            bodyText.maxVisibleCharacters = visible;
             if (typed >= total) IsTyping = false;
         }
 

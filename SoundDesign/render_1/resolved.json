@@ -1,0 +1,9139 @@
+{
+ "schema": "sound-effects/1",
+ "made_by": "sound-effects 0.4.0",
+ "title": "Skripsi Game Ransomware UI",
+ "seed": 623284454,
+ "rate": 48000,
+ "level": {
+  "mode": "match",
+  "ceiling_dbtp": -1.0,
+  "target_lufs": -17.95094392903135,
+  "limited_by": "correct_02",
+  "held": false
+ },
+ "flows": [
+  {
+   "name": "hover, click, popup",
+   "sounds": [
+    "hover",
+    "click",
+    "popup_open"
+   ],
+   "gap": 0.15
+  },
+  {
+   "name": "switch tabs",
+   "sounds": [
+    "tab",
+    "tab",
+    "tab"
+   ],
+   "gap": 0.3
+  },
+  {
+   "name": "answer wrong then right",
+   "sounds": [
+    "click",
+    "wrong",
+    "click",
+    "correct"
+   ],
+   "gap": 0.35
+  },
+  {
+   "name": "isolate a system",
+   "sounds": [
+    "click",
+    "activity_start",
+    "activity_done",
+    "correct"
+   ],
+   "gap": 0.5
+  },
+  {
+   "name": "cancel an activity",
+   "sounds": [
+    "click",
+    "activity_start",
+    "activity_cancel"
+   ],
+   "gap": 0.4
+  },
+  {
+   "name": "attack spreads",
+   "sounds": [
+    "alarm",
+    "wrong"
+   ],
+   "gap": 0.2
+  },
+  {
+   "name": "buy in the shop",
+   "sounds": [
+    "click",
+    "coin"
+   ],
+   "gap": 0.08
+  },
+  {
+   "name": "result screen",
+   "sounds": [
+    "chapter_clear",
+    "score_tick",
+    "score_tick",
+    "score_tick",
+    "star",
+    "star",
+    "star"
+   ],
+   "gap": 0.05
+  },
+  {
+   "name": "NPC talks",
+   "sounds": [
+    "dialog_blip",
+    "dialog_blip",
+    "dialog_blip",
+    "dialog_blip",
+    "dialog_blip",
+    "dialog_blip"
+   ],
+   "gap": 0.04
+  }
+ ],
+ "sounds": [
+  {
+   "id": "hover",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -12.0,
+   "notes": "Pointer over any button (ButtonTween hover). Heard constantly, so the quietest and simplest.",
+   "vary": {
+    "base_hz": 30.0,
+    "length": 8.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.hover",
+   "params": {
+    "base_hz": 1568.0,
+    "length": 0.05,
+    "brightness": 0.12
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/hover_01.wav",
+     "seed": 15134856486520447702,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -8.844381891392459,
+     "loudness_before_lufs": -21.10656203763889,
+     "true_peak_before_dbtp": -1.9434724828865437,
+     "limited_db": 0.0,
+     "frames": 2356,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.4,
+       "peak_s": 0.004
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.05,
+        "pitch": [
+         [
+          0.0,
+          1541.0626985189538,
+          "exp"
+         ],
+         [
+          0.015,
+          1568.0
+         ]
+        ],
+        "env": {
+         "attack": 0.004,
+         "decay": 0.046,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4233.6,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1568.0,
+      "length": 0.05,
+      "brightness": 0.12
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/hover_02.wav",
+     "seed": 2975069918828238753,
+     "drawn": {
+      "base_hz": 0.38517456461708943,
+      "length": 0.934673672309511,
+      "brightness": 0.46565682862852853
+     },
+     "gain_db": -9.123865961330257,
+     "loudness_before_lufs": -20.827077967701094,
+     "true_peak_before_dbtp": -1.761723814462931,
+     "limited_db": 0.0,
+     "frames": 2524,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.2,
+       "peak_s": 0.004
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.053738694689238045,
+        "pitch": [
+         [
+          0.0,
+          1551.3830276632411,
+          "exp"
+         ],
+         [
+          0.015,
+          1578.500725320128
+         ]
+        ],
+        "env": {
+         "attack": 0.004,
+         "decay": 0.04973869468923804,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4702.975743408587,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1578.500725320128,
+      "length": 0.053738694689238045,
+      "brightness": 0.14793940971771172
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/hover_03.wav",
+     "seed": 2048394721763695006,
+     "drawn": {
+      "base_hz": 0.5674941312721435,
+      "length": -0.6410489834763606,
+      "brightness": 0.7681758231624094
+     },
+     "gain_db": -8.765054182980094,
+     "loudness_before_lufs": -21.185889746051256,
+     "true_peak_before_dbtp": -1.6830690509007937,
+     "limited_db": 0.0,
+     "frames": 2273,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.2,
+       "peak_s": 0.004
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.04743580406609456,
+        "pitch": [
+         [
+          0.0,
+          1556.2921517736304,
+          "exp"
+         ],
+         [
+          0.015,
+          1583.4956594084608
+         ]
+        ],
+        "env": {
+         "attack": 0.004,
+         "decay": 0.043435804066094555,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 5005.280129386962,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1583.4956594084608,
+      "length": 0.04743580406609456,
+      "brightness": 0.16609054938974455
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/hover_04.wav",
+     "seed": 13280802646202816961,
+     "drawn": {
+      "base_hz": 0.3018212459699261,
+      "length": 0.17991852959034027,
+      "brightness": -0.8343007898196984
+     },
+     "gain_db": -8.79811575347659,
+     "loudness_before_lufs": -21.15282817555476,
+     "true_peak_before_dbtp": -2.2178280555948575,
+     "limited_db": 0.0,
+     "frames": 2406,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.7,
+       "peak_s": 0.004
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.05071967411836136,
+        "pitch": [
+         [
+          0.0,
+          1549.1438229950636,
+          "exp"
+         ],
+         [
+          0.015,
+          1576.2223800437957
+         ]
+        ],
+        "env": {
+         "attack": 0.004,
+         "decay": 0.046719674118361365,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3466.774280157034,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1576.2223800437957,
+      "length": 0.05071967411836136,
+      "brightness": 0.06994195261081809
+     }
+    }
+   ]
+  },
+  {
+   "id": "click",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -4.0,
+   "notes": "Any button press (ButtonTween press).",
+   "vary": {
+    "base_hz": 30.0,
+    "length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.select",
+   "params": {
+    "base_hz": 1046.5,
+    "length": 0.07,
+    "brightness": 0.3
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/click_01.wav",
+     "seed": 14391970577709775176,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -0.4614355141855597,
+     "loudness_before_lufs": -21.48950841484579,
+     "true_peak_before_dbtp": -1.1210527786253388,
+     "limited_db": 0.0,
+     "frames": 3178,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.0,
+       "peak_s": 0.002
+      },
+      {
+       "source": "noise",
+       "peak_db": -42.0,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.07,
+        "pitch": [
+         [
+          0.0,
+          1016.7081764172485,
+          "exp"
+         ],
+         [
+          0.012,
+          1046.5
+         ]
+        ],
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.0685,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4709.25,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2093.0,
+         "q": 1.5
+        },
+        "gain_db": -18.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1046.5,
+      "length": 0.07,
+      "brightness": 0.3
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/click_02.wav",
+     "seed": 10014096251061647273,
+     "drawn": {
+      "base_hz": -0.9233732996256687,
+      "length": 0.23554840727739546,
+      "brightness": -0.6971428862750375
+     },
+     "gain_db": -0.49267124020398967,
+     "loudness_before_lufs": -21.45827268882736,
+     "true_peak_before_dbtp": -1.2084947374402852,
+     "limited_db": 0.0,
+     "frames": 3225,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.002
+      },
+      {
+       "source": "noise",
+       "peak_db": -41.9,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.07098930331056508,
+        "pitch": [
+         [
+          0.0,
+          1000.5694524761238,
+          "exp"
+         ],
+         [
+          0.012,
+          1029.8883753508285
+         ]
+        ],
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.06948930331056508,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4203.710076358816,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2059.776750701657,
+         "q": 1.5
+        },
+        "gain_db": -18.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1029.8883753508285,
+      "length": 0.07098930331056508,
+      "brightness": 0.25817142682349775
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/click_03.wav",
+     "seed": 2654432644013759180,
+     "drawn": {
+      "base_hz": -0.6303443143324512,
+      "length": -0.21266848867380106,
+      "brightness": 0.9991883313701786
+     },
+     "gain_db": -0.4101240367650121,
+     "loudness_before_lufs": -21.540819892266338,
+     "true_peak_before_dbtp": -1.050294991962363,
+     "limited_db": 0.0,
+     "frames": 3162,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.0,
+       "peak_s": 0.002
+      },
+      {
+       "source": "noise",
+       "peak_db": -46.2,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06910679234757004,
+        "pitch": [
+         [
+          0.0,
+          1005.6630706758326,
+          "exp"
+         ],
+         [
+          0.012,
+          1035.1312479563967
+         ]
+        ],
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.06760679234757004,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 5278.665254440594,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2070.2624959127934,
+         "q": 1.5
+        },
+        "gain_db": -18.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1035.1312479563967,
+      "length": 0.06910679234757004,
+      "brightness": 0.3599512998822107
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/click_04.wav",
+     "seed": 2186663472984618857,
+     "drawn": {
+      "base_hz": -0.732847295554341,
+      "length": -0.5020823063866093,
+      "brightness": -0.579463024768043
+     },
+     "gain_db": -0.32210383695225886,
+     "loudness_before_lufs": -21.62884009207909,
+     "true_peak_before_dbtp": -1.2062827298435956,
+     "limited_db": 0.0,
+     "frames": 3121,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.002
+      },
+      {
+       "source": "noise",
+       "peak_db": -36.3,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06789125431317625,
+        "pitch": [
+         [
+          0.0,
+          1003.8783558962244,
+          "exp"
+         ],
+         [
+          0.012,
+          1033.2942370419753
+         ]
+        ],
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.06639125431317625,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4290.57058424585,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2066.5884740839506,
+         "q": 1.5
+        },
+        "gain_db": -18.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1033.2942370419753,
+      "length": 0.06789125431317625,
+      "brightness": 0.26523221851391743
+     }
+    }
+   ]
+  },
+  {
+   "id": "tab",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -5.0,
+   "notes": "Switching tabs (File / Backup Protection / Activity, Email / Software, Backup Strategy / Shop).",
+   "vary": {
+    "base_hz": 30.0,
+    "length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.toggle_on",
+   "params": {
+    "base_hz": 784.0,
+    "sweep": 5.0,
+    "length": 0.06,
+    "brightness": 0.3
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/tab_01.wav",
+     "seed": 2640789419117017023,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -0.6788353711603285,
+     "loudness_before_lufs": -22.27210855787102,
+     "true_peak_before_dbtp": -0.45697242915579855,
+     "limited_db": 0.0,
+     "frames": 2823,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.5,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -39.4,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06,
+        "pitch": [
+         [
+          0.0,
+          784.0,
+          "exp"
+         ],
+         [
+          0.036,
+          1046.514445669307
+         ]
+        ],
+        "env": {
+         "attack": 0.001,
+         "decay": 0.059,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4709.315005511881,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 4000.0,
+         "q": 1.5
+        },
+        "gain_db": -16.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 784.0,
+      "sweep": 5.0,
+      "length": 0.06,
+      "brightness": 0.3
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/tab_02.wav",
+     "seed": 2881018585856320042,
+     "drawn": {
+      "base_hz": 0.49201565731800856,
+      "length": 0.15922527049018687,
+      "brightness": -0.4897423432758006
+     },
+     "gain_db": -0.713132037059971,
+     "loudness_before_lufs": -22.23781189197138,
+     "true_peak_before_dbtp": -0.4944346890293174,
+     "limited_db": 0.0,
+     "frames": 2851,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.6,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -33.9,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06057321097376467,
+        "pitch": [
+         [
+          0.0,
+          790.7129461699207,
+          "exp"
+         ],
+         [
+          0.0363439265842588,
+          1055.4751537558152
+         ]
+        ],
+        "env": {
+         "attack": 0.001,
+         "decay": 0.05957321097376467,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4439.491666859312,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 4000.0,
+         "q": 1.5
+        },
+        "gain_db": -16.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 790.7129461699207,
+      "sweep": 5.0,
+      "length": 0.06057321097376467,
+      "brightness": 0.27061545940345194
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/tab_03.wav",
+     "seed": 3189265253779710533,
+     "drawn": {
+      "base_hz": -0.41688795129909484,
+      "length": 0.7195057846167192,
+      "brightness": 0.5256719273631054
+     },
+     "gain_db": -0.8492595132138021,
+     "loudness_before_lufs": -22.101684415817548,
+     "true_peak_before_dbtp": -0.4292237948776413,
+     "limited_db": 0.0,
+     "frames": 2941,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.5,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -39.5,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06259022082462018,
+        "pitch": [
+         [
+          0.0,
+          778.3567001958095,
+          "exp"
+         ],
+         [
+          0.03755413249477211,
+          1038.9815441816436
+         ]
+        ],
+        "env": {
+         "attack": 0.001,
+         "decay": 0.06159022082462018,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 5003.115007312193,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 4000.0,
+         "q": 1.5
+        },
+        "gain_db": -16.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 778.3567001958095,
+      "sweep": 5.0,
+      "length": 0.06259022082462018,
+      "brightness": 0.3315403156417863
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/tab_04.wav",
+     "seed": 14605171167771462125,
+     "drawn": {
+      "base_hz": -0.8138088055961994,
+      "length": -0.8440694344071058,
+      "brightness": -0.699511763274864
+     },
+     "gain_db": -0.46818651861005023,
+     "loudness_before_lufs": -22.4827574104213,
+     "true_peak_before_dbtp": -0.5529360542760595,
+     "limited_db": 0.0,
+     "frames": 2706,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.6,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -33.5,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.056961350036134416,
+        "pitch": [
+         [
+          0.0,
+          773.0214431513256,
+          "exp"
+         ],
+         [
+          0.034176810021680645,
+          1031.859830446425
+         ]
+        ],
+        "env": {
+         "attack": 0.001,
+         "decay": 0.055961350036134415,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4210.290383340064,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 4000.0,
+         "q": 1.5
+        },
+        "gain_db": -16.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 773.0214431513256,
+      "sweep": 5.0,
+      "length": 0.056961350036134416,
+      "brightness": 0.2580292942035082
+     }
+    }
+   ]
+  },
+  {
+   "id": "popup_open",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -5.0,
+   "notes": "A popup or window appears (UIPopup, result screen, Lobby dialog).",
+   "vary": {
+    "base_hz": 30.0,
+    "length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.open",
+   "params": {
+    "base_hz": 523.25,
+    "length": 0.18,
+    "brightness": 0.35,
+    "tone_db": -8.0
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/popup_open_01.wav",
+     "seed": 3870638830219539951,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -0.959316980418393,
+     "loudness_before_lufs": -21.991626948612957,
+     "true_peak_before_dbtp": -7.584287163408025,
+     "limited_db": 0.0,
+     "frames": 8243,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -12.6,
+       "peak_s": 0.11
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.2,
+       "peak_s": 0.003
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.18,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          0.2,
+          "db"
+         ],
+         [
+          0.108,
+          1.0,
+          "db"
+         ],
+         [
+          0.18,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           600.0,
+           "exp"
+          ],
+          [
+           0.153,
+           3900.0
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.18,
+        "pitch": [
+         [
+          0.0,
+          523.25,
+          "exp"
+         ],
+         [
+          0.144,
+          784.875
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.177,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 523.25,
+      "length": 0.18,
+      "brightness": 0.35,
+      "tone_db": -8.0
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/popup_open_02.wav",
+     "seed": 8536196444068705626,
+     "drawn": {
+      "base_hz": 0.17931421102146095,
+      "length": -0.42925998272527766,
+      "brightness": 0.38541056143009955
+     },
+     "gain_db": -1.0978837372818688,
+     "loudness_before_lufs": -21.85306019174948,
+     "true_peak_before_dbtp": -7.151389625135673,
+     "limited_db": 0.0,
+     "frames": 8229,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -11.8,
+       "peak_s": 0.103
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.1,
+       "peak_s": 0.003
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.175363992186567,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          0.2,
+          "db"
+         ],
+         [
+          0.1052183953119402,
+          1.0,
+          "db"
+         ],
+         [
+          0.175363992186567,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           600.0,
+           "exp"
+          ],
+          [
+           0.14905939335858195,
+           3992.498534743224
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.175363992186567,
+        "pitch": [
+         [
+          0.0,
+          524.8784121273341,
+          "exp"
+         ],
+         [
+          0.1402911937492536,
+          787.3176181910011
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.172363992186567,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 524.8784121273341,
+      "length": 0.175363992186567,
+      "brightness": 0.37312463368580595,
+      "tone_db": -8.0
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/popup_open_03.wav",
+     "seed": 1148103821774892947,
+     "drawn": {
+      "base_hz": -0.3480073764694034,
+      "length": -0.009627736978901291,
+      "brightness": 0.13358846816911996
+     },
+     "gain_db": -0.7486892563103424,
+     "loudness_before_lufs": -22.202254672721008,
+     "true_peak_before_dbtp": -7.699947457705116,
+     "limited_db": 0.0,
+     "frames": 8252,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -9.7,
+       "peak_s": 0.102
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.2,
+       "peak_s": 0.003
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.17989602044062786,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          0.2,
+          "db"
+         ],
+         [
+          0.10793761226437672,
+          1.0,
+          "db"
+         ],
+         [
+          0.17989602044062786,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           600.0,
+           "exp"
+          ],
+          [
+           0.15291161737453368,
+           3932.0612323605887
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.17989602044062786,
+        "pitch": [
+         [
+          0.0,
+          520.1040319617565,
+          "exp"
+         ],
+         [
+          0.14391681635250228,
+          780.1560479426348
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.17689602044062785,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 520.1040319617565,
+      "length": 0.17989602044062786,
+      "brightness": 0.3580153080901472,
+      "tone_db": -8.0
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/popup_open_04.wav",
+     "seed": 4107417963050987451,
+     "drawn": {
+      "base_hz": -0.9316433801604038,
+      "length": 0.10833943711306016,
+      "brightness": -0.46399949372949356
+     },
+     "gain_db": -0.6653471965635376,
+     "loudness_before_lufs": -22.285596732467813,
+     "true_peak_before_dbtp": -7.705759592983895,
+     "limited_db": 0.0,
+     "frames": 8398,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -13.6,
+       "peak_s": 0.096
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.2,
+       "peak_s": 0.003
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.18117006592082102,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          0.2,
+          "db"
+         ],
+         [
+          0.10870203955249261,
+          1.0,
+          "db"
+         ],
+         [
+          0.18117006592082102,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           600.0,
+           "exp"
+          ],
+          [
+           0.15399455603269788,
+           3788.6401215049214
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.18117006592082102,
+        "pitch": [
+         [
+          0.0,
+          514.8703965302722,
+          "exp"
+         ],
+         [
+          0.14493605273665683,
+          772.3055947954083
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.17817006592082102,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 514.8703965302722,
+      "length": 0.18117006592082102,
+      "brightness": 0.32216003037623037,
+      "tone_db": -8.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "popup_close",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -6.0,
+   "notes": "A popup closes.",
+   "vary": {
+    "base_hz": 30.0,
+    "length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.close",
+   "params": {
+    "base_hz": 523.25,
+    "length": 0.15,
+    "brightness": 0.35,
+    "tone_db": -8.0
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/popup_close_01.wav",
+     "seed": 9697895291287950858,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -1.2183933861060794,
+     "loudness_before_lufs": -22.73255054292527,
+     "true_peak_before_dbtp": -5.5139658046485005,
+     "limited_db": 0.0,
+     "frames": 8380,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -12.3,
+       "peak_s": 0.005
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.3,
+       "peak_s": 0.004
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.2,
+       "peak_s": 0.122
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          1.0,
+          "db"
+         ],
+         [
+          0.15,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           3900.0,
+           "exp"
+          ],
+          [
+           0.1275,
+           600.0
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": [
+         [
+          0.0,
+          784.875,
+          "exp"
+         ],
+         [
+          0.12,
+          523.25
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.147,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.12,
+        "length": 0.04,
+        "pitch": 392.4375,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.038,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 523.25,
+      "length": 0.15,
+      "brightness": 0.35,
+      "tone_db": -8.0
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/popup_close_02.wav",
+     "seed": 14751299063080282745,
+     "drawn": {
+      "base_hz": -0.49266004302743993,
+      "length": -0.09463390609621136,
+      "brightness": 0.13490326361654836
+     },
+     "gain_db": -1.277572436488068,
+     "loudness_before_lufs": -22.673371492543282,
+     "true_peak_before_dbtp": -4.492357742229448,
+     "limited_db": 0.0,
+     "frames": 8286,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -10.8,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.3,
+       "peak_s": 0.003
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.1,
+       "peak_s": 0.121
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.1491482948451341,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          1.0,
+          "db"
+         ],
+         [
+          0.1491482948451341,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           3932.3767832679714,
+           "exp"
+          ],
+          [
+           0.12677605061836397,
+           600.0
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.1491482948451341,
+        "pitch": [
+         [
+          0.0,
+          778.2029267292028,
+          "exp"
+         ],
+         [
+          0.11931863587610728,
+          518.8019511528018
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.14614829484513409,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.11931863587610728,
+        "length": 0.04,
+        "pitch": 389.1014633646014,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.038,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 518.8019511528018,
+      "length": 0.1491482948451341,
+      "brightness": 0.35809419581699287,
+      "tone_db": -8.0
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/popup_close_03.wav",
+     "seed": 10055012636041509600,
+     "drawn": {
+      "base_hz": 0.049854966828211555,
+      "length": 0.052113923479529145,
+      "brightness": -0.802060089066766
+     },
+     "gain_db": -1.1538855801353272,
+     "loudness_before_lufs": -22.797058348896023,
+     "true_peak_before_dbtp": -4.203907802018808,
+     "limited_db": 0.0,
+     "frames": 8291,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -11.6,
+       "peak_s": 0.003
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.3,
+       "peak_s": 0.004
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.2,
+       "peak_s": 0.122
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.15046902531131576,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          1.0,
+          "db"
+         ],
+         [
+          0.15046902531131576,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           3707.5055786239764,
+           "exp"
+          ],
+          [
+           0.1278986715146184,
+           600.0
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.15046902531131576,
+        "pitch": [
+         [
+          0.0,
+          785.5533627762944,
+          "exp"
+         ],
+         [
+          0.12037522024905262,
+          523.702241850863
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.14746902531131575,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.12037522024905262,
+        "length": 0.04,
+        "pitch": 392.7766813881472,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.038,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 523.702241850863,
+      "length": 0.15046902531131576,
+      "brightness": 0.30187639465599403,
+      "tone_db": -8.0
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/popup_close_04.wav",
+     "seed": 8552472480584176123,
+     "drawn": {
+      "base_hz": 0.8603857829578165,
+      "length": 0.17355453480743321,
+      "brightness": -0.14507375258007804
+     },
+     "gain_db": -1.1883741951313986,
+     "loudness_before_lufs": -22.76256973389995,
+     "true_peak_before_dbtp": -6.155259710490178,
+     "limited_db": 0.0,
+     "frames": 8475,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -13.6,
+       "peak_s": 0.004
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.3,
+       "peak_s": 0.003
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.3,
+       "peak_s": 0.123
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.1515619908132669,
+        "env": [
+         [
+          0.0,
+          0.0,
+          "cos"
+         ],
+         [
+          0.001,
+          1.0,
+          "db"
+         ],
+         [
+          0.1515619908132669,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           3865.182299380781,
+           "exp"
+          ],
+          [
+           0.12882769219127688,
+           600.0
+          ]
+         ],
+         "q": 1.2
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.1515619908132669,
+        "pitch": [
+         [
+          0.0,
+          796.6646452614868,
+          "exp"
+         ],
+         [
+          0.12124959265061352,
+          531.1097635076579
+         ]
+        ],
+        "env": {
+         "attack": 0.003,
+         "decay": 0.1485619908132669,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.12124959265061352,
+        "length": 0.04,
+        "pitch": 398.3323226307434,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.038,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 531.1097635076579,
+      "length": 0.1515619908132669,
+      "brightness": 0.3412955748451953,
+      "tone_db": -8.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "correct",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": 0.0,
+   "notes": "Right decision, system becomes Contained, phishing email correctly handled.",
+   "vary": {
+    "base_hz": 30.0,
+    "note_length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.confirm",
+   "params": {
+    "base_hz": 523.25,
+    "interval": 7.0,
+    "note_length": 0.07,
+    "brightness": 0.35
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/correct_01.wav",
+     "seed": 1353231582079555926,
+     "drawn": {
+      "base_hz": 0.0,
+      "note_length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": 1.5878031507850792,
+     "loudness_before_lufs": -18.242130819698506,
+     "true_peak_before_dbtp": -0.320486323851829,
+     "limited_db": 2.2706099390049674,
+     "frames": 8151,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.7,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.8,
+       "peak_s": 0.072
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.082,
+        "pitch": 523.25,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.0805,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2616.25,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.07,
+        "length": 0.11200000000000002,
+        "pitch": 783.9891779757236,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.11050000000000001,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3919.945889878618,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 523.25,
+      "interval": 7.0,
+      "note_length": 0.07,
+      "brightness": 0.35
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/correct_02.wav",
+     "seed": 5461563965462261280,
+     "drawn": {
+      "base_hz": -0.25279116112981526,
+      "note_length": -0.8468574536670996,
+      "brightness": 0.2522916053144457
+     },
+     "gain_db": 5.304314724299844,
+     "loudness_before_lufs": -18.430950664479376,
+     "true_peak_before_dbtp": -0.3043147242998442,
+     "limited_db": 6.001069268171529,
+     "frames": 7754,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.6,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.8,
+       "peak_s": 0.068
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.07844319869459819,
+        "pitch": 520.9628970336895,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.07694319869459819,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2683.675224529584,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0664431986945982,
+        "length": 0.10630911791135711,
+        "pitch": 780.562395415755,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.10480911791135711,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4020.9695809512928,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 520.9628970336895,
+      "interval": 7.0,
+      "note_length": 0.0664431986945982,
+      "brightness": 0.3651374963188667
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/correct_03.wav",
+     "seed": 9536042843182095784,
+     "drawn": {
+      "base_hz": -0.4427102258313924,
+      "note_length": -0.6176479343932075,
+      "brightness": 0.47336147637982573
+     },
+     "gain_db": 2.106851768419668,
+     "loudness_before_lufs": -18.377198970374742,
+     "true_peak_before_dbtp": -0.2876421840725072,
+     "limited_db": 2.8292095843471636,
+     "frames": 7846,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.6,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.7,
+       "peak_s": 0.069
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.07940587867554853,
+        "pitch": 519.2512020386,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.07790587867554853,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2743.7321195583945,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.06740587867554854,
+        "length": 0.10784940588087766,
+        "pitch": 777.997750691158,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.10634940588087766,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4110.9532517882,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 519.2512020386,
+      "interval": 7.0,
+      "note_length": 0.06740587867554854,
+      "brightness": 0.3784016885827895
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/correct_04.wav",
+     "seed": 312428440799238756,
+     "drawn": {
+      "base_hz": 0.6064320465549558,
+      "note_length": 0.030923473586953243,
+      "brightness": -0.8313972985253322
+     },
+     "gain_db": 1.5163211197891755,
+     "loudness_before_lufs": -18.244598388647752,
+     "true_peak_before_dbtp": -0.38312868732746025,
+     "limited_db": 2.1356522349020457,
+     "frames": 8170,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.7,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.8,
+       "peak_s": 0.072
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.0821298785890652,
+        "pitch": 528.7776530512698,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.0806298785890652,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2380.113677895914,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0701298785890652,
+        "length": 0.11220780574250433,
+        "pitch": 792.2712996609602,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.11070780574250433,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3566.1411673624348,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 528.7776530512698,
+      "interval": 7.0,
+      "note_length": 0.0701298785890652,
+      "brightness": 0.30011616208848
+     }
+    }
+   ]
+  },
+  {
+   "id": "wrong",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -2.0,
+   "notes": "Wrong decision or an action that is not possible (no staff free, not enough money). Rough but soft.",
+   "vary": {
+    "base_hz": 25.0,
+    "roughness": 0.06,
+    "pulse_length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.error",
+   "params": {
+    "base_hz": 220.0,
+    "roughness": 0.4,
+    "pulse_length": 0.07,
+    "brightness": 0.35
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/wrong_01.wav",
+     "seed": 1634265207736604200,
+     "drawn": {
+      "base_hz": 0.0,
+      "roughness": 0.0,
+      "pulse_length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -7.288784385078044,
+     "loudness_before_lufs": -12.662159543953306,
+     "true_peak_before_dbtp": 6.096311048626205,
+     "limited_db": 0.0,
+     "frames": 8080,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.107
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.107
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.07,
+        "pitch": 220.0,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.068,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1583.9999999999998,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.0,
+         "depth": 0.36000000000000004
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.07,
+        "pitch": 225.1422562392905,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.068,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1583.9999999999998,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.0,
+         "depth": 0.36000000000000004
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.10500000000000001,
+        "length": 0.07,
+        "pitch": 207.65234878997256,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.068,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1495.0969112878024,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.0,
+         "depth": 0.36000000000000004
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.10500000000000001,
+        "length": 0.07,
+        "pitch": 212.50599236346602,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.068,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1495.0969112878024,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.0,
+         "depth": 0.36000000000000004
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 60.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 220.0,
+      "roughness": 0.4,
+      "pulse_length": 0.07,
+      "brightness": 0.35
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/wrong_02.wav",
+     "seed": 1058122533008520701,
+     "drawn": {
+      "base_hz": -0.5828323670331641,
+      "roughness": -0.2881735965689016,
+      "pulse_length": 0.9746790791045072,
+      "brightness": 0.8513736490017176
+     },
+     "gain_db": -7.571672776600428,
+     "loudness_before_lufs": -12.379271152430922,
+     "true_peak_before_dbtp": 6.2214868192651895,
+     "limited_db": 0.0,
+     "frames": 8415,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.111
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.111
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.07409365213223894,
+        "pitch": 218.1561557054938,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.07209365213223894,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1704.45165076088,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 55.30838336823464,
+         "depth": 0.34443862578527934
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.07409365213223894,
+        "pitch": 223.03245285632497,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.07209365213223894,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1704.45165076088,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 55.30838336823464,
+         "depth": 0.34443862578527934
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.10909365213223894,
+        "length": 0.07409365213223894,
+        "pitch": 205.91199152380347,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.07209365213223894,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1608.7881303611034,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 55.30838336823464,
+         "depth": 0.34443862578527934
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.10909365213223894,
+        "length": 0.07409365213223894,
+        "pitch": 210.51460314547595,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.07209365213223894,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1608.7881303611034,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 55.30838336823464,
+         "depth": 0.34443862578527934
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 60.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 218.1561557054938,
+      "roughness": 0.3827095842058659,
+      "pulse_length": 0.07409365213223894,
+      "brightness": 0.40108241894010305
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/wrong_03.wav",
+     "seed": 2555567603592026895,
+     "drawn": {
+      "base_hz": 0.9623327939538033,
+      "roughness": -0.9862829442208856,
+      "pulse_length": 0.4458832536434991,
+      "brightness": -0.9181732791265629
+     },
+     "gain_db": -7.638379750301679,
+     "loudness_before_lufs": -12.312564178729671,
+     "true_peak_before_dbtp": 6.169895388781143,
+     "limited_db": 0.0,
+     "frames": 8258,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -3.3,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.3,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.3,
+       "peak_s": 0.109
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.3,
+       "peak_s": 0.109
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.0718727096653027,
+        "pitch": 223.07860024607166,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06987270966530269,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1458.6920586502683,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 53.632920933869876,
+         "depth": 0.3067407210120722
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.0718727096653027,
+        "pitch": 227.5137978945472,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06987270966530269,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1458.6920586502683,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 53.632920933869876,
+         "depth": 0.3067407210120722
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.1068727096653027,
+        "length": 0.0718727096653027,
+        "pitch": 210.55816048125516,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06987270966530269,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1376.8219642727665,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 53.632920933869876,
+         "depth": 0.3067407210120722
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.1068727096653027,
+        "length": 0.0718727096653027,
+        "pitch": 214.7444296133175,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06987270966530269,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1376.8219642727665,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 53.632920933869876,
+         "depth": 0.3067407210120722
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 60.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 223.07860024607166,
+      "roughness": 0.3408230233467469,
+      "pulse_length": 0.0718727096653027,
+      "brightness": 0.2949096032524062
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/wrong_04.wav",
+     "seed": 4651068290407130783,
+     "drawn": {
+      "base_hz": -0.8010222219148639,
+      "roughness": 0.35025845878718975,
+      "pulse_length": 0.2348329629684469,
+      "brightness": -0.06597231127241598
+     },
+     "gain_db": -7.213847836308139,
+     "loudness_before_lufs": -12.737096092723212,
+     "true_peak_before_dbtp": 6.062499598544356,
+     "limited_db": 0.0,
+     "frames": 8068,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.108
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.4,
+       "peak_s": 0.108
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.07098629844446748,
+        "pitch": 217.4698742803765,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06898629844446748,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1555.453261847064,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.84062030108926,
+         "depth": 0.37891395677450823
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.07098629844446748,
+        "pitch": 222.82331348796433,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06898629844446748,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1555.453261847064,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.84062030108926,
+         "depth": 0.37891395677450823
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.10598629844446748,
+        "length": 0.07098629844446748,
+        "pitch": 205.26422811536466,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06898629844446748,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1468.1523784343958,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.84062030108926,
+         "depth": 0.37891395677450823
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.10598629844446748,
+        "length": 0.07098629844446748,
+        "pitch": 210.31720186790986,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.06898629844446748,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1468.1523784343958,
+         "q": 0.7071
+        },
+        "gain_db": -3.0,
+        "tremolo": {
+         "rate_hz": 56.84062030108926,
+         "depth": 0.37891395677450823
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 60.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 217.4698742803765,
+      "roughness": 0.4210155075272314,
+      "pulse_length": 0.07098629844446748,
+      "brightness": 0.346041661323655
+     }
+    }
+   ]
+  },
+  {
+   "id": "alarm",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -3.0,
+   "notes": "Ransomware spreads to a new system or status goes back to Not Contained. Two alternating tones with a 45 Hz flutter for urgency, kept short and filtered so it is not piercing.",
+   "vary": {
+    "pitch_cents": 15.0,
+    "gain_db": 1.0
+   },
+   "level_measure": "brief",
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/alarm_01.wav",
+     "seed": 8052106761527974513,
+     "drawn": {
+      "pitch_cents": 0.0,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "gain_db": -15.368555633630077,
+     "loudness_before_lufs": -5.582388295401273,
+     "true_peak_before_dbtp": 1.7569706213506282,
+     "limited_db": 0.0,
+     "frames": 34600,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -0.2,
+       "peak_s": 0.067
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.3,
+       "peak_s": 0.097
+      },
+      {
+       "source": "osc",
+       "peak_db": -0.1,
+       "peak_s": 0.192
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.3,
+       "peak_s": 0.253
+      },
+      {
+       "source": "osc",
+       "peak_db": -0.2,
+       "peak_s": 0.407
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.3,
+       "peak_s": 0.437
+      },
+      {
+       "source": "osc",
+       "peak_db": -0.1,
+       "peak_s": 0.621
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.3,
+       "peak_s": 0.593
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 932.3,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 932.3,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200
+        },
+        "gain_db": -14,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 698.5,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 698.5,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200
+        },
+        "gain_db": -14,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 932.3,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 932.3,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200
+        },
+        "gain_db": -14,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 698.5,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 698.5,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200
+        },
+        "gain_db": -14,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 200
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/alarm_02.wav",
+     "seed": 247686932610439880,
+     "drawn": {
+      "pitch_cents": 0.5829556974105554,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       0.20217620180225038,
+       0.7670870506259817,
+       -0.9436885257914127,
+       -0.8000961063286425,
+       0.44885179970393185,
+       -0.9765612463205571,
+       -0.37786936200357757,
+       -0.5966386445833827
+      ]
+     },
+     "gain_db": -15.278927664363575,
+     "loudness_before_lufs": -5.672016264667774,
+     "true_peak_before_dbtp": 1.8769920993978144,
+     "limited_db": 0.0,
+     "frames": 34562,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": 0.0,
+       "peak_s": 0.022
+      },
+      {
+       "source": "osc",
+       "peak_db": -12.5,
+       "peak_s": 0.069
+      },
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.193
+      },
+      {
+       "source": "osc",
+       "peak_db": -14.1,
+       "peak_s": 0.271
+      },
+      {
+       "source": "osc",
+       "peak_db": 0.3,
+       "peak_s": 0.362
+      },
+      {
+       "source": "osc",
+       "peak_db": -14.2,
+       "peak_s": 0.409
+      },
+      {
+       "source": "osc",
+       "peak_db": -0.5,
+       "peak_s": 0.621
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.9,
+       "peak_s": 0.627
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 932.6139847621733,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": 0.20217620180225038
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 932.6139847621733,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -13.232912949374018,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 698.735244402422,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": -0.9436885257914127
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 698.735244402422,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.800096106328642,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 932.6139847621733,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": 0.44885179970393185
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 932.6139847621733,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.976561246320557,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 698.735244402422,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        },
+        "gain_db": -0.37786936200357757
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 698.735244402422,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.596638644583383,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 200
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/alarm_03.wav",
+     "seed": 5756184951145218857,
+     "drawn": {
+      "pitch_cents": -4.2775339746223375,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       -0.8198644104729822,
+       -0.3576132541494159,
+       0.5242908155903538,
+       -0.04037881065630189,
+       0.7828541389273045,
+       -0.40782177690845756,
+       0.03891710626256306,
+       -0.483238527228002
+      ]
+     },
+     "gain_db": -15.770781830595702,
+     "loudness_before_lufs": -5.180162098435647,
+     "true_peak_before_dbtp": 2.163619801695342,
+     "limited_db": 0.0,
+     "frames": 34589,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.0,
+       "peak_s": 0.089
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.6,
+       "peak_s": 0.009
+      },
+      {
+       "source": "osc",
+       "peak_db": 0.4,
+       "peak_s": 0.193
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.3,
+       "peak_s": 0.175
+      },
+      {
+       "source": "osc",
+       "peak_db": 0.6,
+       "peak_s": 0.429
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.7,
+       "peak_s": 0.349
+      },
+      {
+       "source": "osc",
+       "peak_db": -0.1,
+       "peak_s": 0.533
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.7,
+       "peak_s": 0.515
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 929.9993161186729,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": -0.8198644104729822
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 929.9993161186729,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.357613254149417,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 696.7762762081874,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": 0.5242908155903538
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 696.7762762081874,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.040378810656302,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 929.9993161186729,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": 0.7828541389273045
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 929.9993161186729,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.407821776908458,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 696.7762762081874,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        },
+        "gain_db": 0.03891710626256306
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 696.7762762081874,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -14.483238527228002,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 200
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/alarm_04.wav",
+     "seed": 9917329155223406866,
+     "drawn": {
+      "pitch_cents": 5.574462871337644,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       -0.9063133603243727,
+       0.20627271317742912,
+       0.14949764132978816,
+       0.2664953923126281,
+       -0.3772913416599457,
+       0.1260861389055341,
+       0.18312738055893263,
+       0.11370526469490394
+      ]
+     },
+     "gain_db": -15.475006367982967,
+     "loudness_before_lufs": -5.475937561048383,
+     "true_peak_before_dbtp": 1.9313370232355176,
+     "limited_db": 0.0,
+     "frames": 34602,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.022
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.1,
+       "peak_s": 0.051
+      },
+      {
+       "source": "osc",
+       "peak_db": 0.0,
+       "peak_s": 0.259
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.0,
+       "peak_s": 0.218
+      },
+      {
+       "source": "osc",
+       "peak_db": -0.6,
+       "peak_s": 0.362
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.1,
+       "peak_s": 0.391
+      },
+      {
+       "source": "osc",
+       "peak_db": 0.1,
+       "peak_s": 0.599
+      },
+      {
+       "source": "osc",
+       "peak_db": -13.1,
+       "peak_s": 0.558
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 935.3067845793311,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": -0.9063133603243727
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.0,
+        "length": 0.15,
+        "pitch": 935.3067845793311,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -13.793727286822572,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 700.752750218452,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": 0.14949764132978816
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.17,
+        "length": 0.15,
+        "pitch": 700.752750218452,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -13.733504607687372,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 935.3067845793311,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        },
+        "gain_db": -0.3772913416599457
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.34,
+        "length": 0.15,
+        "pitch": 935.3067845793311,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -13.873913861094465,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.1,
+         "decay": 0.047
+        }
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 700.752750218452,
+        "tremolo": {
+         "rate_hz": 45,
+         "depth": 0.35
+        },
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        },
+        "gain_db": 0.18312738055893263
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "square"
+        },
+        "start": 0.51,
+        "length": 0.22,
+        "pitch": 700.752750218452,
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2200.0
+        },
+        "gain_db": -13.886294735305096,
+        "env": {
+         "attack": 0.003,
+         "hold": 0.12,
+         "decay": 0.097
+        }
+       }
+      ],
+      "chain": {
+       "eq": {
+        "low_cut_hz": 200
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "activity_start",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -7.0,
+   "notes": "An IT Staff activity starts (isolate, reconnect, verify, restore).",
+   "vary": {
+    "base_hz": 25.0,
+    "length": 6.0
+   },
+   "level_measure": "brief",
+   "recipe": "retro.blip",
+   "params": {
+    "base_hz": 880.0,
+    "length": 0.06,
+    "duty": 0.25,
+    "console": 2.0
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/activity_start_01.wav",
+     "seed": 13349910156536425038,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0
+     },
+     "gain_db": -11.659879943939748,
+     "loudness_before_lufs": -13.291063985091602,
+     "true_peak_before_dbtp": 0.9990870658284827,
+     "limited_db": 0.0,
+     "frames": 3120,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.8,
+       "peak_s": 0.001
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.06,
+        "pitch": 880.0,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.043333333333333335,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 880.0,
+      "length": 0.06,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/activity_start_02.wav",
+     "seed": 7434909016712363716,
+     "drawn": {
+      "base_hz": 0.20617855172494925,
+      "length": -0.10343217616193012
+     },
+     "gain_db": -11.659879988195966,
+     "loudness_before_lufs": -13.291063940835384,
+     "true_peak_before_dbtp": 0.9990870658285395,
+     "limited_db": 0.0,
+     "frames": 3102,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.8,
+       "peak_s": 0.001
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.05962764416581705,
+        "pitch": 882.6239590977025,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.042960977499150385,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 882.6239590977025,
+      "length": 0.05962764416581705,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/activity_start_03.wav",
+     "seed": 4183893008600138856,
+     "drawn": {
+      "base_hz": -0.8353683907408804,
+      "length": -0.4661131650082573
+     },
+     "gain_db": -11.6463084796226,
+     "loudness_before_lufs": -13.30463544940875,
+     "true_peak_before_dbtp": 0.9937405378699491,
+     "limited_db": 0.0,
+     "frames": 3039,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.005
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.05832199260597028,
+        "pitch": 869.4481628930246,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.041655325939303614,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 869.4481628930246,
+      "length": 0.05832199260597028,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/activity_start_04.wav",
+     "seed": 4965540687626707013,
+     "drawn": {
+      "base_hz": 0.839404382995621,
+      "length": -0.39055590935827733
+     },
+     "gain_db": -11.646830945838758,
+     "loudness_before_lufs": -13.304112983192592,
+     "true_peak_before_dbtp": 1.005654167491615,
+     "limited_db": 0.0,
+     "frames": 3053,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.012
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.0585939987263102,
+        "pitch": 890.7318089323187,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.04192733205964354,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 890.7318089323187,
+      "length": 0.0585939987263102,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "activity_done",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -3.0,
+   "notes": "An activity finishes successfully.",
+   "vary": {
+    "base_hz": 25.0,
+    "note_length": 6.0,
+    "decay": 8.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.notify",
+   "params": {
+    "base_hz": 1046.5,
+    "interval": 5.0,
+    "note_length": 0.1,
+    "decay": 0.3,
+    "brightness": 0.4
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/activity_done_01.wav",
+     "seed": 3065263278079985526,
+     "drawn": {
+      "base_hz": 0.0,
+      "note_length": 0.0,
+      "decay": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -13.365540581765984,
+     "loudness_before_lufs": -7.585403347265366,
+     "true_peak_before_dbtp": 3.1849469356052285,
+     "limited_db": 0.0,
+     "frames": 23418,
+     "layers": [
+      {
+       "source": "fm",
+       "peak_db": -0.1,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -6.0,
+       "peak_s": 0.002
+      },
+      {
+       "source": "fm",
+       "peak_db": -2.0,
+       "peak_s": 0.101
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.1,
+       "peak_s": 0.102
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.5,
+           "db"
+          ],
+          [
+           0.3,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.3,
+        "pitch": 1046.5,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.299,
+         "curve": "db"
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.3,
+        "pitch": 1046.5,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.298,
+         "curve": "db"
+        },
+        "gain_db": -6.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.5,
+           "db"
+          ],
+          [
+           0.44999999999999996,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.1,
+        "length": 0.44999999999999996,
+        "pitch": 1396.909907388941,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.44899999999999995,
+         "curve": "db"
+        },
+        "gain_db": -2.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.1,
+        "length": 0.44999999999999996,
+        "pitch": 1396.909907388941,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.44799999999999995,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1046.5,
+      "interval": 5.0,
+      "note_length": 0.1,
+      "decay": 0.3,
+      "brightness": 0.4
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/activity_done_02.wav",
+     "seed": 682785097481543717,
+     "drawn": {
+      "base_hz": -0.5019243546508354,
+      "note_length": 0.3772578982219372,
+      "decay": -0.07615609051817107,
+      "brightness": 0.9471038549918136
+     },
+     "gain_db": -13.237019016941286,
+     "loudness_before_lufs": -7.7139249120900635,
+     "true_peak_before_dbtp": 3.183203151860355,
+     "limited_db": 0.0,
+     "frames": 23435,
+     "layers": [
+      {
+       "source": "fm",
+       "peak_db": -0.1,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -6.0,
+       "peak_s": 0.002
+      },
+      {
+       "source": "fm",
+       "peak_db": -2.1,
+       "peak_s": 0.103
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.1,
+       "peak_s": 0.105
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.642065578248772,
+           "db"
+          ],
+          [
+           0.29817225382756385,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.29817225382756385,
+        "pitch": 1038.9423151630467,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.29717225382756385,
+         "curve": "db"
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.29817225382756385,
+        "pitch": 1038.9423151630467,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.29617225382756385,
+         "curve": "db"
+        },
+        "gain_db": -6.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.642065578248772,
+           "db"
+          ],
+          [
+           0.4472583807413458,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.10226354738933163,
+        "length": 0.4472583807413458,
+        "pitch": 1386.821608463319,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.4462583807413458,
+         "curve": "db"
+        },
+        "gain_db": -2.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.10226354738933163,
+        "length": 0.4472583807413458,
+        "pitch": 1386.821608463319,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.44525838074134577,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1038.9423151630467,
+      "interval": 5.0,
+      "note_length": 0.10226354738933163,
+      "decay": 0.29817225382756385,
+      "brightness": 0.45682623129950883
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/activity_done_03.wav",
+     "seed": 2921423593356322380,
+     "drawn": {
+      "base_hz": 0.6937243978118186,
+      "note_length": -0.2550598153876342,
+      "decay": -0.47799922907474146,
+      "brightness": 0.9720682938246428
+     },
+     "gain_db": -13.135814092359823,
+     "loudness_before_lufs": -7.815129836671528,
+     "true_peak_before_dbtp": 3.124359275816615,
+     "limited_db": 0.0,
+     "frames": 22651,
+     "layers": [
+      {
+       "source": "fm",
+       "peak_db": -0.1,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -6.0,
+       "peak_s": 0.002
+      },
+      {
+       "source": "fm",
+       "peak_db": -2.1,
+       "peak_s": 0.1
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.1,
+       "peak_s": 0.101
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.6458102440736964,
+           "db"
+          ],
+          [
+           0.2885280185022062,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.2885280185022062,
+        "pitch": 1057.0362865341276,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.2875280185022062,
+         "curve": "db"
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.2885280185022062,
+        "pitch": 1057.0362865341276,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.2865280185022062,
+         "curve": "db"
+        },
+        "gain_db": -6.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.6458102440736964,
+           "db"
+          ],
+          [
+           0.4327920277533093,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0984696411076742,
+        "length": 0.4327920277533093,
+        "pitch": 1410.9741625696495,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.4317920277533093,
+         "curve": "db"
+        },
+        "gain_db": -2.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0984696411076742,
+        "length": 0.4327920277533093,
+        "pitch": 1410.9741625696495,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.4307920277533093,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1057.0362865341276,
+      "interval": 5.0,
+      "note_length": 0.0984696411076742,
+      "decay": 0.2885280185022062,
+      "brightness": 0.45832409762947857
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/activity_done_04.wav",
+     "seed": 857708114373928837,
+     "drawn": {
+      "base_hz": 0.772811200426414,
+      "note_length": -0.5363919185114383,
+      "decay": -0.3551338506256356,
+      "brightness": 0.756839572136702
+     },
+     "gain_db": -13.204454891766197,
+     "loudness_before_lufs": -7.746489037265153,
+     "true_peak_before_dbtp": 3.1272180486299535,
+     "limited_db": 0.0,
+     "frames": 22721,
+     "layers": [
+      {
+       "source": "fm",
+       "peak_db": -0.1,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -6.0,
+       "peak_s": 0.002
+      },
+      {
+       "source": "fm",
+       "peak_db": -2.1,
+       "peak_s": 0.098
+      },
+      {
+       "source": "osc",
+       "peak_db": -8.1,
+       "peak_s": 0.099
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.6135259358205054,
+           "db"
+          ],
+          [
+           0.29147678758498474,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.29147678758498474,
+        "pitch": 1058.2441731143233,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.29047678758498474,
+         "curve": "db"
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.0,
+        "length": 0.29147678758498474,
+        "pitch": 1058.2441731143233,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.28947678758498474,
+         "curve": "db"
+        },
+        "gain_db": -6.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.6135259358205054,
+           "db"
+          ],
+          [
+           0.4372151813774771,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.09678164848893138,
+        "length": 0.4372151813774771,
+        "pitch": 1412.5864977162119,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.4362151813774771,
+         "curve": "db"
+        },
+        "gain_db": -2.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.09678164848893138,
+        "length": 0.4372151813774771,
+        "pitch": 1412.5864977162119,
+        "env": {
+         "attack": 0.002,
+         "decay": 0.4352151813774771,
+         "curve": "db"
+        },
+        "gain_db": -8.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1058.2441731143233,
+      "interval": 5.0,
+      "note_length": 0.09678164848893138,
+      "decay": 0.29147678758498474,
+      "brightness": 0.44541037432820213
+     }
+    }
+   ]
+  },
+  {
+   "id": "activity_cancel",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -3.0,
+   "notes": "Player presses Batalkan on an activity.",
+   "vary": {
+    "base_hz": 30.0,
+    "note_length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.back",
+   "params": {
+    "base_hz": 659.25,
+    "interval": 5.0,
+    "note_length": 0.06,
+    "brightness": 0.3
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/activity_cancel_01.wav",
+     "seed": 14761807609081186441,
+     "drawn": {
+      "base_hz": 0.0,
+      "note_length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -2.1225699751786316,
+     "loudness_before_lufs": -18.82837395385272,
+     "true_peak_before_dbtp": -0.8958239696867085,
+     "limited_db": 0.0,
+     "frames": 7044,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.3,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.8,
+       "peak_s": 0.062
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.072,
+        "pitch": 659.25,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.0705,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2966.625,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.06,
+        "length": 0.096,
+        "pitch": 493.87947021547615,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.0945,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2222.4576159696426,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 659.25,
+      "interval": 5.0,
+      "note_length": 0.06,
+      "brightness": 0.3
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/activity_cancel_02.wav",
+     "seed": 3116113670680175759,
+     "drawn": {
+      "base_hz": 0.0611821582383576,
+      "note_length": -0.7659368606259516,
+      "brightness": -0.8912788445789559
+     },
+     "gain_db": -1.9391737949989327,
+     "loudness_before_lufs": -19.011770134032417,
+     "true_peak_before_dbtp": -1.0192684525142663,
+     "limited_db": 0.0,
+     "frames": 6806,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.9,
+       "peak_s": 0.059
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06924262730174657,
+        "pitch": 659.9493114550687,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.06774262730174657,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2616.8525856711985,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.05724262730174657,
+        "length": 0.09158820368279452,
+        "pitch": 494.4033618665113,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.09008820368279452,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1960.4243741270996,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 659.9493114550687,
+      "interval": 5.0,
+      "note_length": 0.05724262730174657,
+      "brightness": 0.24652326932526264
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/activity_cancel_03.wav",
+     "seed": 17764717585249873976,
+     "drawn": {
+      "base_hz": 0.6029370119438011,
+      "note_length": -0.30320246599048484,
+      "brightness": 0.8405580005843936
+     },
+     "gain_db": -2.0644428819175076,
+     "loudness_before_lufs": -18.886501047113843,
+     "true_peak_before_dbtp": -0.8163737208729234,
+     "limited_db": 0.0,
+     "frames": 6949,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.2,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.7,
+       "peak_s": 0.06
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.07090847112243424,
+        "pitch": 666.1740198530699,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.06940847112243424,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3333.757830640193,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.05890847112243425,
+        "length": 0.0942535537958948,
+        "pitch": 499.0666241886208,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.0927535537958948,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2497.496475120627,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 666.1740198530699,
+      "interval": 5.0,
+      "note_length": 0.05890847112243425,
+      "brightness": 0.3504334800350636
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/activity_cancel_04.wav",
+     "seed": 9585097648443699909,
+     "drawn": {
+      "base_hz": 0.34077615828196905,
+      "note_length": -0.8757099080830377,
+      "brightness": -0.5439371521593932
+     },
+     "gain_db": -1.920827378768461,
+     "loudness_before_lufs": -19.03011655026289,
+     "true_peak_before_dbtp": -0.9722159485066241,
+     "limited_db": 0.0,
+     "frames": 6678,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.3,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -2.9,
+       "peak_s": 0.058
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.06884744433090106,
+        "pitch": 663.1545207924594,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.06734744433090106,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2767.7667146771805,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.05684744433090107,
+        "length": 0.09095591092944172,
+        "pitch": 496.80455578305316,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.08945591092944172,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 2073.4822278722713,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 663.1545207924594,
+      "interval": 5.0,
+      "note_length": 0.05684744433090107,
+      "brightness": 0.2673637708704364
+     }
+    }
+   ]
+  },
+  {
+   "id": "star",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -2.0,
+   "notes": "A star lights up on the result screen. The game can raise the pitch for the 2nd and 3rd star.",
+   "vary": {
+    "base_hz": 20.0,
+    "note": 6.0,
+    "tail": 6.0
+   },
+   "level_measure": "brief",
+   "recipe": "retro.coin",
+   "params": {
+    "base_hz": 1046.5,
+    "note": 0.045,
+    "tail": 0.3,
+    "duty": 0.25,
+    "console": 2.0
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/star_01.wav",
+     "seed": 11448850544140765056,
+     "drawn": {
+      "base_hz": 0.0,
+      "note": 0.0,
+      "tail": 0.0
+     },
+     "gain_db": -15.877129341308121,
+     "loudness_before_lufs": -4.073814587723229,
+     "true_peak_before_dbtp": 0.8204900209120302,
+     "limited_db": 0.0,
+     "frames": 18393,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.025
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.1,
+       "peak_s": 0.05
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.0,
+       "peak_s": 0.098
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.045,
+        "pitch": 1046.5,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.045,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.045,
+        "length": 0.045,
+        "pitch": 1567.9783559514472,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.045,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.09,
+        "length": 0.3,
+        "pitch": 2093.0,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.2833333333333333,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1046.5,
+      "note": 0.045,
+      "tail": 0.3,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/star_02.wav",
+     "seed": 2336424307029899121,
+     "drawn": {
+      "base_hz": 0.038379018915797314,
+      "note": 0.3425080192452188,
+      "tail": 0.13229490576868175
+     },
+     "gain_db": -15.898920101674591,
+     "loudness_before_lufs": -4.052023827356759,
+     "true_peak_before_dbtp": 0.8204900209120372,
+     "limited_db": 0.0,
+     "frames": 18482,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.025
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.1,
+       "peak_s": 0.051
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.0,
+       "peak_s": 0.1
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.045924771651962085,
+        "pitch": 1046.9640914767906,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.045924771651962085,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.045924771651962085,
+        "length": 0.045924771651962085,
+        "pitch": 1568.6737074954408,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.045924771651962085,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.09184954330392417,
+        "length": 0.30238130830383625,
+        "pitch": 2093.928182953581,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.2857146416371696,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1046.9640914767906,
+      "note": 0.045924771651962085,
+      "tail": 0.30238130830383625,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/star_03.wav",
+     "seed": 142863373131825664,
+     "drawn": {
+      "base_hz": -0.338905892942293,
+      "note": 0.7316902785229851,
+      "tail": -0.6613458745955589
+     },
+     "gain_db": -15.850676507861866,
+     "loudness_before_lufs": -4.100267421169484,
+     "true_peak_before_dbtp": 0.8204900209120529,
+     "limited_db": 0.0,
+     "frames": 17726,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.025
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.1,
+       "peak_s": 0.073
+      },
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.107
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.04697556375201206,
+        "pitch": 1042.4107593670635,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.04697556375201206,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.04697556375201206,
+        "length": 0.04697556375201206,
+        "pitch": 1561.8514177720667,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.04697556375201206,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.09395112750402412,
+        "length": 0.28809577425727995,
+        "pitch": 2084.821518734127,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.2714291075906133,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1042.4107593670635,
+      "note": 0.04697556375201206,
+      "tail": 0.28809577425727995,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/star_04.wav",
+     "seed": 11151532448371682218,
+     "drawn": {
+      "base_hz": -0.6223586821831495,
+      "note": 0.8074078314212378,
+      "tail": 0.43417767443807453
+     },
+     "gain_db": -15.959177316665112,
+     "loudness_before_lufs": -3.991766612366238,
+     "true_peak_before_dbtp": 0.8408484303103587,
+     "limited_db": 0.0,
+     "frames": 18563,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.042
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.1,
+       "peak_s": 0.074
+      },
+      {
+       "source": "chip",
+       "peak_db": 0.9,
+       "peak_s": 0.107
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.047180001144837336,
+        "pitch": 1039.0028898328574,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.047180001144837336,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.047180001144837336,
+        "length": 0.047180001144837336,
+        "pitch": 1556.7453827318932,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.047180001144837336,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.25,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.09436000228967467,
+        "length": 0.30781519813988534,
+        "pitch": 2078.0057796657147,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.2911485314732187,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1039.0028898328574,
+      "note": 0.047180001144837336,
+      "tail": 0.30781519813988534,
+      "duty": 0.25,
+      "console": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "score_tick",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -11.0,
+   "notes": "Ticks while the score counts up (played every few points, not every frame).",
+   "vary": {
+    "base_hz": 40.0,
+    "length": 8.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.tick",
+   "params": {
+    "base_hz": 1760.0,
+    "length": 0.03,
+    "brightness": 0.3
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/score_tick_01.wav",
+     "seed": 14330574985579553839,
+     "drawn": {
+      "base_hz": 0.0,
+      "length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -5.354390002910751,
+     "loudness_before_lufs": -23.5965539261206,
+     "true_peak_before_dbtp": -1.8688590440252546,
+     "limited_db": 0.0,
+     "frames": 1538,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.2,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -35.1,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.03,
+        "pitch": [
+         [
+          0.0,
+          2200.0,
+          "exp"
+         ],
+         [
+          0.006,
+          1760.0
+         ]
+        ],
+        "env": {
+         "attack": 0.0005,
+         "decay": 0.0295,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 7920.0,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2816.0,
+         "q": 1.5
+        },
+        "gain_db": -14.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1760.0,
+      "length": 0.03,
+      "brightness": 0.3
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/score_tick_02.wav",
+     "seed": 410487033966080318,
+     "drawn": {
+      "base_hz": 0.6373878733339255,
+      "length": -0.7697991048929831,
+      "brightness": -0.40621951018750857
+     },
+     "gain_db": -5.383480807033401,
+     "loudness_before_lufs": -23.56746312199795,
+     "true_peak_before_dbtp": -1.935013910841719,
+     "limited_db": 0.0,
+     "frames": 1546,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.4,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -34.3,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.03,
+        "pitch": [
+         [
+          0.0,
+          2232.6386727100976,
+          "exp"
+         ],
+         [
+          0.006,
+          1786.110938168078
+         ]
+        ],
+        "env": {
+         "attack": 0.0005,
+         "decay": 0.0295,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 7602.167355490439,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2857.777501068925,
+         "q": 1.5
+        },
+        "gain_db": -14.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1786.110938168078,
+      "length": 0.03,
+      "brightness": 0.2756268293887495
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/score_tick_03.wav",
+     "seed": 7756256295939211158,
+     "drawn": {
+      "base_hz": 0.5630572749513156,
+      "length": 0.09869897470947286,
+      "brightness": 0.5023621201278994
+     },
+     "gain_db": -5.435261221780095,
+     "loudness_before_lufs": -23.515682707251255,
+     "true_peak_before_dbtp": -1.7570328154912809,
+     "limited_db": 0.0,
+     "frames": 1548,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.3,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -38.2,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.030236877539302737,
+        "pitch": [
+         [
+          0.0,
+          2228.8076263910416,
+          "exp"
+         ],
+         [
+          0.006,
+          1783.0461011128334
+         ]
+        ],
+        "env": {
+         "attack": 0.0005,
+         "decay": 0.029736877539302736,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 8561.148346792246,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2852.8737617805336,
+         "q": 1.5
+        },
+        "gain_db": -14.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1783.0461011128334,
+      "length": 0.030236877539302737,
+      "brightness": 0.33014172720767393
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/score_tick_04.wav",
+     "seed": 2226416208192143545,
+     "drawn": {
+      "base_hz": 0.1489906448076601,
+      "length": 0.7016106501571815,
+      "brightness": -0.8318451756910727
+     },
+     "gain_db": -5.571397810265772,
+     "loudness_before_lufs": -23.379546118765578,
+     "true_peak_before_dbtp": -1.9811371349212346,
+     "limited_db": 0.0,
+     "frames": 1615,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.3,
+       "peak_s": 0.001
+      },
+      {
+       "source": "noise",
+       "peak_db": -32.9,
+       "peak_s": 0.0
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.03168386556037723,
+        "pitch": [
+         [
+          0.0,
+          2207.5863628734915,
+          "exp"
+         ],
+         [
+          0.006,
+          1766.069090298793
+         ]
+        ],
+        "env": {
+         "attack": 0.0005,
+         "decay": 0.03118386556037723,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 7065.853274723266,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "noise",
+         "color": "white"
+        },
+        "start": 0.0,
+        "length": 0.004,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "db"
+         ],
+         [
+          0.004,
+          0.0
+         ]
+        ],
+        "filter": {
+         "type": "bandpass",
+         "cutoff": 2825.710544478069,
+         "q": 1.5
+        },
+        "gain_db": -14.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1766.069090298793,
+      "length": 0.03168386556037723,
+      "brightness": 0.25008928945853565
+     }
+    }
+   ]
+  },
+  {
+   "id": "coin",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -4.0,
+   "notes": "Money spent: buying in the Chapter 2 shop, hiring a contractor in Chapter 3.",
+   "vary": {
+    "base_hz": 20.0,
+    "note": 6.0,
+    "tail": 6.0
+   },
+   "level_measure": "brief",
+   "recipe": "retro.coin",
+   "params": {
+    "base_hz": 1318.5,
+    "note": 0.04,
+    "tail": 0.2,
+    "duty": 0.5,
+    "console": 2.0
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/coin_01.wav",
+     "seed": 7613296192554029758,
+     "drawn": {
+      "base_hz": 0.0,
+      "note": 0.0,
+      "tail": 0.0
+     },
+     "gain_db": -22.16242491510187,
+     "loudness_before_lufs": 0.2114809860705188,
+     "true_peak_before_dbtp": 1.8748043473783562,
+     "limited_db": 0.0,
+     "frames": 12897,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 1.4,
+       "peak_s": 0.013
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.5,
+       "peak_s": 0.071
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.4,
+       "peak_s": 0.094
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.04,
+        "pitch": 1318.5,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.04,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.04,
+        "length": 0.04,
+        "pitch": 1975.5178808619046,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.04,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.08,
+        "length": 0.2,
+        "pitch": 2637.0,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.18333333333333335,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1318.5,
+      "note": 0.04,
+      "tail": 0.2,
+      "duty": 0.5,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/coin_02.wav",
+     "seed": 9757636042291556639,
+     "drawn": {
+      "base_hz": -0.19571418039257482,
+      "note": -0.42186873303555084,
+      "tail": 0.0109300810135331
+     },
+     "gain_db": -22.11542444130661,
+     "loudness_before_lufs": 0.1644805122752624,
+     "true_peak_before_dbtp": 1.8748043473783378,
+     "limited_db": 0.0,
+     "frames": 13022,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 1.4,
+       "peak_s": 0.013
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.5,
+       "peak_s": 0.07
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.5,
+       "peak_s": 0.081
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.03898751504071468,
+        "pitch": 1315.5222669212542,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.03898751504071468,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.03898751504071468,
+        "length": 0.03898751504071468,
+        "pitch": 1971.05632231697,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.03898751504071468,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.07797503008142936,
+        "length": 0.20013116097216244,
+        "pitch": 2631.0445338425084,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.18346449430549577,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1315.5222669212542,
+      "note": 0.03898751504071468,
+      "tail": 0.20013116097216244,
+      "duty": 0.5,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/coin_03.wav",
+     "seed": 15650874342209072462,
+     "drawn": {
+      "base_hz": 0.7831971860742799,
+      "note": -0.4630493551122026,
+      "tail": -0.6824070986190502
+     },
+     "gain_db": -22.045027844949523,
+     "loudness_before_lufs": 0.09408391591817344,
+     "true_peak_before_dbtp": 1.8867041593776512,
+     "limited_db": 0.0,
+     "frames": 12791,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 1.4,
+       "peak_s": 0.005
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.5,
+       "peak_s": 0.076
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.4,
+       "peak_s": 0.091
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.038888681547730716,
+        "pitch": 1330.4837201877656,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.038888681547730716,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.038888681547730716,
+        "length": 0.038888681547730716,
+        "pitch": 1993.4731736265437,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.038888681547730716,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.07777736309546143,
+        "length": 0.19181111481657143,
+        "pitch": 2660.967440375531,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.17514444814990476,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1330.4837201877656,
+      "note": 0.038888681547730716,
+      "tail": 0.19181111481657143,
+      "duty": 0.5,
+      "console": 2.0
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/coin_04.wav",
+     "seed": 16493386914443466799,
+     "drawn": {
+      "base_hz": -0.7362052185112373,
+      "note": 0.1693655992444676,
+      "tail": -0.717940685317515
+     },
+     "gain_db": -22.0998841091894,
+     "loudness_before_lufs": 0.14894018015804822,
+     "true_peak_before_dbtp": 1.850414404855643,
+     "limited_db": 0.0,
+     "frames": 13148,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 1.4,
+       "peak_s": 0.002
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.5,
+       "peak_s": 0.072
+      },
+      {
+       "source": "chip",
+       "peak_db": 1.5,
+       "peak_s": 0.083
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.0,
+        "length": 0.040406477438186726,
+        "pitch": 1307.333740584834,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.040406477438186726,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.040406477438186726,
+        "length": 0.040406477438186726,
+        "pitch": 1958.7873953579206,
+        "env": [
+         [
+          0.0,
+          1.0,
+          "hold"
+         ],
+         [
+          0.040406477438186726,
+          1.0
+         ]
+        ],
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "chip",
+         "wave": "pulse",
+         "duty": 0.5,
+         "mode": "long",
+         "step_hz": 60.0
+        },
+        "start": 0.08081295487637345,
+        "length": 0.19138471177618985,
+        "pitch": 2614.667481169668,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.17471804510952318,
+          0.0
+         ]
+        ],
+        "gain_db": 0.0
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 1307.333740584834,
+      "note": 0.040406477438186726,
+      "tail": 0.19138471177618985,
+      "duty": 0.5,
+      "console": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "whoosh",
+   "category": "foley",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -6.0,
+   "notes": "Scene transition (SceneFade): zoom into the PC from the Lobby, chapter to chapter.",
+   "vary": {
+    "pitch_cents": 40.0,
+    "time_pct": 6.0,
+    "cutoff_cents": 80.0
+   },
+   "peak_at": 0.28,
+   "level_measure": "brief",
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/whoosh_01.wav",
+     "seed": 2447419590974269236,
+     "drawn": {
+      "pitch_cents": 0.0,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       0.0,
+       0.0
+      ]
+     },
+     "gain_db": -6.152617723128365,
+     "loudness_before_lufs": -17.798326205902985,
+     "true_peak_before_dbtp": -7.831642105742707,
+     "limited_db": 0.0,
+     "frames": 26387,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -10.1,
+       "peak_s": 0.352
+      },
+      {
+       "source": "osc",
+       "peak_db": -16.0,
+       "peak_s": 0.301
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0,
+        "length": 0.55,
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0,
+           350
+          ],
+          [
+           0.3,
+           2200
+          ],
+          [
+           0.55,
+           700
+          ]
+         ],
+         "q": 1.4
+        },
+        "env": [
+         [
+          0,
+          0
+         ],
+         [
+          0.28,
+          1,
+          "cos"
+         ],
+         [
+          0.55,
+          0,
+          "cos"
+         ]
+        ]
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.05,
+        "length": 0.45,
+        "pitch": [
+         [
+          0,
+          262
+         ],
+         [
+          0.45,
+          523
+         ]
+        ],
+        "env": [
+         [
+          0,
+          0
+         ],
+         [
+          0.25,
+          1,
+          "cos"
+         ],
+         [
+          0.45,
+          0,
+          "cos"
+         ]
+        ],
+        "gain_db": -16
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/whoosh_02.wav",
+     "seed": 2507852689435209534,
+     "drawn": {
+      "pitch_cents": 7.29478919933614,
+      "time_pct": -0.47923172812510373,
+      "cutoff_cents": -76.55787233986811,
+      "gain_db": [
+       0.0,
+       0.0
+      ]
+     },
+     "gain_db": -6.10316091591125,
+     "loudness_before_lufs": -17.8477830131201,
+     "true_peak_before_dbtp": -8.43915459153912,
+     "limited_db": 0.0,
+     "frames": 26215,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -11.1,
+       "peak_s": 0.291
+      },
+      {
+       "source": "osc",
+       "peak_db": -16.0,
+       "peak_s": 0.3
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.5473642254953119,
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           334.8596850040508
+          ],
+          [
+           0.2985623048156247,
+           2104.832305739748
+          ],
+          [
+           0.5473642254953119,
+           669.7193700081016
+          ]
+         ],
+         "q": 1.4
+        },
+        "env": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.2786581511612497,
+          1.0,
+          "cos"
+         ],
+         [
+          0.5473642254953119,
+          0.0,
+          "cos"
+         ]
+        ]
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.04976038413593745,
+        "length": 0.44784345722343705,
+        "pitch": [
+         [
+          0.0,
+          263.1063016327035
+         ],
+         [
+          0.44784345722343705,
+          525.2083807400913
+         ]
+        ],
+        "env": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.24880192067968723,
+          1.0,
+          "cos"
+         ],
+         [
+          0.44784345722343705,
+          0.0,
+          "cos"
+         ]
+        ],
+        "gain_db": -16
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/whoosh_03.wav",
+     "seed": 7410292487881913981,
+     "drawn": {
+      "pitch_cents": 35.638624008981516,
+      "time_pct": -4.5813057576934355,
+      "cutoff_cents": 76.58613886843281,
+      "gain_db": [
+       0.0,
+       0.0
+      ]
+     },
+     "gain_db": -6.01668186449184,
+     "loudness_before_lufs": -17.93426206453951,
+     "true_peak_before_dbtp": -7.479612507795315,
+     "limited_db": 0.0,
+     "frames": 25242,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -10.9,
+       "peak_s": 0.293
+      },
+      {
+       "source": "osc",
+       "peak_db": -16.0,
+       "peak_s": 0.287
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.5248028183326862,
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           365.83084081851234
+          ],
+          [
+           0.2862560827269197,
+           2299.508142287792
+          ],
+          [
+           0.5248028183326862,
+           731.6616816370247
+          ]
+         ],
+         "q": 1.4
+        },
+        "env": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.2671723438784584,
+          1.0,
+          "cos"
+         ],
+         [
+          0.5248028183326862,
+          0.0,
+          "cos"
+         ]
+        ]
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.04770934712115329,
+        "length": 0.42938412409037957,
+        "pitch": [
+         [
+          0.0,
+          267.4493440109151
+         ],
+         [
+          0.42938412409037957,
+          533.8778889988879
+         ]
+        ],
+        "env": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.23854673560576642,
+          1.0,
+          "cos"
+         ],
+         [
+          0.42938412409037957,
+          0.0,
+          "cos"
+         ]
+        ],
+        "gain_db": -16
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/whoosh_04.wav",
+     "seed": 10455566808409925873,
+     "drawn": {
+      "pitch_cents": -34.04237678159282,
+      "time_pct": 5.263313907141303,
+      "cutoff_cents": -64.42168561050373,
+      "gain_db": [
+       0.0,
+       0.0
+      ]
+     },
+     "gain_db": -6.148127154357052,
+     "loudness_before_lufs": -17.802816774674298,
+     "true_peak_before_dbtp": -6.629856814557252,
+     "limited_db": 0.0,
+     "frames": 27666,
+     "layers": [
+      {
+       "source": "noise",
+       "peak_db": -10.2,
+       "peak_s": 0.315
+      },
+      {
+       "source": "osc",
+       "peak_db": -16.0,
+       "peak_s": 0.317
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "noise",
+         "color": "pink"
+        },
+        "start": 0.0,
+        "length": 0.5789482264892772,
+        "filter": {
+         "type": "bandpass",
+         "cutoff": [
+          [
+           0.0,
+           337.2153441515231
+          ],
+          [
+           0.3157899417214239,
+           2119.6393060952882
+          ],
+          [
+           0.5789482264892772,
+           674.4306883030462
+          ]
+         ],
+         "q": 1.4
+        },
+        "env": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.2947372789399957,
+          1.0,
+          "cos"
+         ],
+         [
+          0.5789482264892772,
+          0.0,
+          "cos"
+         ]
+        ]
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "sine"
+        },
+        "start": 0.05263165695357065,
+        "length": 0.47368491258213585,
+        "pitch": [
+         [
+          0.0,
+          256.89844620683124
+         ],
+         [
+          0.47368491258213585,
+          512.8163639930258
+         ]
+        ],
+        "env": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.26315828476785325,
+          1.0,
+          "cos"
+         ],
+         [
+          0.47368491258213585,
+          0.0,
+          "cos"
+         ]
+        ],
+        "gain_db": -16
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dialog_blip",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -9.0,
+   "notes": "Lobby NPC dialog: one blip every couple of letters as text types out. Variants spread in pitch so speech chatters.",
+   "vary": {
+    "pitch_cents": 250.0,
+    "gain_db": 1.5
+   },
+   "level_measure": "brief",
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/dialog_blip_01.wav",
+     "seed": 16834469618509834907,
+     "drawn": {
+      "pitch_cents": 0.0,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       0.0
+      ]
+     },
+     "gain_db": -13.844601714595802,
+     "loudness_before_lufs": -13.106342214435548,
+     "true_peak_before_dbtp": 0.5547600477158457,
+     "limited_db": 0.0,
+     "frames": 3626,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.1,
+       "peak_s": 0.004
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "triangle"
+        },
+        "start": 0,
+        "length": 0.05,
+        "pitch": 523.25,
+        "env": [
+         [
+          0,
+          1
+         ],
+         [
+          0.05,
+          0
+         ]
+        ]
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/dialog_blip_02.wav",
+     "seed": 9100115385912832616,
+     "drawn": {
+      "pitch_cents": -61.86188610894089,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       -0.7126496065691053
+      ]
+     },
+     "gain_db": -13.11028284391983,
+     "loudness_before_lufs": -13.84066108511152,
+     "true_peak_before_dbtp": -0.15894258688935226,
+     "limited_db": 0.0,
+     "frames": 3560,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": -0.6,
+       "peak_s": 0.014
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.05,
+        "pitch": 504.8829068211482,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.05,
+          0.0
+         ]
+        ],
+        "gain_db": -0.7126496065691053
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/dialog_blip_03.wav",
+     "seed": 385456657476287135,
+     "drawn": {
+      "pitch_cents": -40.15352475184392,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       1.493413543057251
+      ]
+     },
+     "gain_db": -15.364465837732329,
+     "loudness_before_lufs": -11.586478091299021,
+     "true_peak_before_dbtp": 2.102413341107358,
+     "limited_db": 0.0,
+     "frames": 3514,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 1.6,
+       "peak_s": 0.012
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.05,
+        "pitch": 511.25361382243653,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.05,
+          0.0
+         ]
+        ],
+        "gain_db": 1.493413543057251
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/dialog_blip_04.wav",
+     "seed": 14899949648497600230,
+     "drawn": {
+      "pitch_cents": 62.2291916796926,
+      "time_pct": 0.0,
+      "cutoff_cents": 0.0,
+      "gain_db": [
+       0.18413749518457756
+      ]
+     },
+     "gain_db": -14.055029066268093,
+     "loudness_before_lufs": -12.895914862763258,
+     "true_peak_before_dbtp": 0.7904095916722995,
+     "limited_db": 0.0,
+     "frames": 3739,
+     "layers": [
+      {
+       "source": "chip",
+       "peak_db": 0.3,
+       "peak_s": 0.017
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "chip",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.05,
+        "pitch": 542.4003337574502,
+        "env": [
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.05,
+          0.0
+         ]
+        ],
+        "gain_db": 0.18413749518457756
+       }
+      ],
+      "chain": {
+       "console": {
+        "model": "famicom"
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chapter_clear",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": 0.0,
+   "notes": "Result screen opens after a good result (2-3 stars) or recovery succeeded. Rare hero sound.",
+   "vary": {
+    "base_hz": 25.0,
+    "note_length": 5.0,
+    "ring": 5.0,
+    "brightness": 0.06,
+    "warmth_db": 1.0,
+    "sparkle": 0.08
+   },
+   "level_measure": "brief",
+   "recipe": "ui.success",
+   "params": {
+    "base_hz": 523.25,
+    "note_length": 0.1,
+    "ring": 0.8,
+    "brightness": 0.45,
+    "warmth_db": -6.0,
+    "sparkle": 0.4
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/chapter_clear_01.wav",
+     "seed": 4851373762055394214,
+     "drawn": {
+      "base_hz": 0.0,
+      "note_length": 0.0,
+      "ring": 0.0,
+      "brightness": 0.0,
+      "warmth_db": 0.0,
+      "sparkle": 0.0
+     },
+     "gain_db": -12.80327838649897,
+     "loudness_before_lufs": -5.147665542532379,
+     "true_peak_before_dbtp": 3.1127798782576344,
+     "limited_db": 0.0,
+     "frames": 53918,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.5,
+       "peak_s": 0.083
+      },
+      {
+       "source": "fm",
+       "peak_db": -10.1,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.168
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.1,
+       "peak_s": 0.101
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.259
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.4,
+       "peak_s": 0.202
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.395
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.1,
+       "peak_s": 0.301
+      },
+      {
+       "source": "osc",
+       "peak_db": -6.9,
+       "peak_s": 0.372
+      },
+      {
+       "source": "osc",
+       "peak_db": -9.9,
+       "peak_s": 0.422
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.16000000000000003,
+        "pitch": 523.25,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09200000000000001,
+         "decay": 0.06400000000000002,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3139.5,
+         "q": 0.7071
+        },
+        "gain_db": -1.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.625,
+           "db"
+          ],
+          [
+           0.16000000000000003,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.16000000000000003,
+        "pitch": 523.25,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15900000000000003,
+         "curve": "db"
+        },
+        "gain_db": -10.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.1,
+        "length": 0.16000000000000003,
+        "pitch": 659.2536893574924,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09200000000000001,
+         "decay": 0.06400000000000002,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3955.522136144954,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.625,
+           "db"
+          ],
+          [
+           0.16000000000000003,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.1,
+        "length": 0.16000000000000003,
+        "pitch": 659.2536893574924,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15900000000000003,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2,
+        "length": 0.16000000000000003,
+        "pitch": 783.9891779757236,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09200000000000001,
+         "decay": 0.06400000000000002,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4703.9350678543415,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.625,
+           "db"
+          ],
+          [
+           0.16000000000000003,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.2,
+        "length": 0.16000000000000003,
+        "pitch": 783.9891779757236,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15900000000000003,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.30000000000000004,
+        "length": 0.8,
+        "pitch": 1046.5,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.35600000000000004,
+         "decay": 0.44,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 6279.0,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.625,
+           "db"
+          ],
+          [
+           0.3,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.30000000000000004,
+        "length": 0.3,
+        "pitch": 1046.5,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.299,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.30000000000000004,
+        "length": 0.8,
+        "pitch": 261.625,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.35600000000000004,
+         "decay": 0.44,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 915.6875,
+         "q": 0.7071
+        },
+        "gain_db": -6.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.30000000000000004,
+        "length": 0.8,
+        "pitch": 391.9945889878618,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.35600000000000004,
+         "decay": 0.44,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1371.9810614575163,
+         "q": 0.7071
+        },
+        "gain_db": -9.0
+       }
+      ],
+      "chain": {
+       "delay": {
+        "time": 0.09,
+        "feedback": 0.25,
+        "mix": 0.168,
+        "damping_hz": 6000.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 523.25,
+      "note_length": 0.1,
+      "ring": 0.8,
+      "brightness": 0.45,
+      "warmth_db": -6.0,
+      "sparkle": 0.4
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/chapter_clear_02.wav",
+     "seed": 15873894283351441410,
+     "drawn": {
+      "base_hz": -0.23937329220405923,
+      "note_length": -0.33459055966608875,
+      "ring": -0.6057989962495578,
+      "brightness": 0.8357082246466607,
+      "warmth_db": -0.8157117784058416,
+      "sparkle": -0.06638077582518509
+     },
+     "gain_db": -12.841200042966571,
+     "loudness_before_lufs": -5.109743886064779,
+     "true_peak_before_dbtp": 3.116622489355298,
+     "limited_db": 0.0,
+     "frames": 53809,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.5,
+       "peak_s": 0.028
+      },
+      {
+       "source": "fm",
+       "peak_db": -10.0,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.189
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.1,
+       "peak_s": 0.099
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.289
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.5,
+       "peak_s": 0.198
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.438
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.2,
+       "peak_s": 0.296
+      },
+      {
+       "source": "osc",
+       "peak_db": -7.8,
+       "peak_s": 0.369
+      },
+      {
+       "source": "osc",
+       "peak_db": -10.8,
+       "peak_s": 0.607
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15732327552267134,
+        "pitch": 521.4444115833113,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09039396531360279,
+         "decay": 0.06292931020906854,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3390.1316995735947,
+         "q": 0.7071
+        },
+        "gain_db": -1.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.750356233696999,
+           "db"
+          ],
+          [
+           0.15732327552267134,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.15732327552267134,
+        "pitch": 521.4444115833113,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15632327552267133,
+         "curve": "db"
+        },
+        "gain_db": -10.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.09832704720166957,
+        "length": 0.15732327552267134,
+        "pitch": 656.97879050386,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09039396531360279,
+         "decay": 0.06292931020906854,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4271.298290208654,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.750356233696999,
+           "db"
+          ],
+          [
+           0.15732327552267134,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.09832704720166957,
+        "length": 0.15732327552267134,
+        "pitch": 656.97879050386,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15632327552267133,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.19665409440333914,
+        "length": 0.15732327552267134,
+        "pitch": 781.2838520730724,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09039396531360279,
+         "decay": 0.06292931020906854,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 5079.458317015089,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.750356233696999,
+           "db"
+          ],
+          [
+           0.15732327552267134,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.19665409440333914,
+        "length": 0.15732327552267134,
+        "pitch": 781.2838520730724,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15632327552267133,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2949811416050087,
+        "length": 0.7757680401500178,
+        "pitch": 1042.8888231666226,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.345095618067508,
+         "decay": 0.4266724220825098,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 6780.263399147189,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.750356233696999,
+           "db"
+          ],
+          [
+           0.3,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.2949811416050087,
+        "length": 0.3,
+        "pitch": 1042.8888231666226,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.299,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2949811416050087,
+        "length": 0.7757680401500178,
+        "pitch": 260.72220579165565,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.345095618067508,
+         "decay": 0.4266724220825098,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 912.5277202707948,
+         "q": 0.7071
+        },
+        "gain_db": -6.815711778405841
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2949811416050087,
+        "length": 0.7757680401500178,
+        "pitch": 390.6419260365362,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.345095618067508,
+         "decay": 0.4266724220825098,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1367.2467411278767,
+         "q": 0.7071
+        },
+        "gain_db": -9.815711778405841
+       }
+      ],
+      "chain": {
+       "delay": {
+        "time": 0.09,
+        "feedback": 0.25,
+        "mix": 0.16683169834547673,
+        "damping_hz": 6000.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 521.4444115833113,
+      "note_length": 0.09832704720166957,
+      "ring": 0.7757680401500178,
+      "brightness": 0.5001424934787997,
+      "warmth_db": -6.815711778405841,
+      "sparkle": 0.3946895379339852
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/chapter_clear_03.wav",
+     "seed": 3560736997766288891,
+     "drawn": {
+      "base_hz": -0.8665912137465486,
+      "note_length": -0.5738795574263218,
+      "ring": -0.7971995410164923,
+      "brightness": 0.5747651652529873,
+      "warmth_db": -0.16410736136128423,
+      "sparkle": -0.3231878623950235
+     },
+     "gain_db": -13.563709746106376,
+     "loudness_before_lufs": -4.387234182924974,
+     "true_peak_before_dbtp": 3.991008036213788,
+     "limited_db": 0.0,
+     "frames": 54540,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.5,
+       "peak_s": 0.01
+      },
+      {
+       "source": "fm",
+       "peak_db": -10.0,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.16
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.1,
+       "peak_s": 0.098
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.199
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.4,
+       "peak_s": 0.196
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.5,
+       "peak_s": 0.432
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.1,
+       "peak_s": 0.293
+      },
+      {
+       "source": "osc",
+       "peak_db": -7.1,
+       "peak_s": 0.302
+      },
+      {
+       "source": "osc",
+       "peak_db": -10.1,
+       "peak_s": 0.321
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15540896354058945,
+        "pitch": 516.7428146000464,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.08924537812435367,
+         "decay": 0.062163585416235775,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3278.6603491364117,
+         "q": 0.7071
+        },
+        "gain_db": -1.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.711214774787948,
+           "db"
+          ],
+          [
+           0.15540896354058945,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.15540896354058945,
+        "pitch": 516.7428146000464,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15440896354058944,
+         "curve": "db"
+        },
+        "gain_db": -10.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0971306022128684,
+        "length": 0.15540896354058945,
+        "pitch": 651.0551494965222,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.08924537812435367,
+         "decay": 0.062163585416235775,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4130.853189332639,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.711214774787948,
+           "db"
+          ],
+          [
+           0.15540896354058945,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0971306022128684,
+        "length": 0.15540896354058945,
+        "pitch": 651.0551494965222,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15440896354058944,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.1942612044257368,
+        "length": 0.15540896354058945,
+        "pitch": 774.2394160404244,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.08924537812435367,
+         "decay": 0.062163585416235775,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4912.440003786057,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.711214774787948,
+           "db"
+          ],
+          [
+           0.15540896354058945,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.1942612044257368,
+        "length": 0.15540896354058945,
+        "pitch": 774.2394160404244,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.15440896354058944,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2913918066386052,
+        "length": 0.7681120183593404,
+        "pitch": 1033.4856292000927,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.3416504082617032,
+         "decay": 0.4224616100976372,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 6557.320698272823,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.711214774787948,
+           "db"
+          ],
+          [
+           0.3,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.2913918066386052,
+        "length": 0.3,
+        "pitch": 1033.4856292000927,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.299,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2913918066386052,
+        "length": 0.7681120183593404,
+        "pitch": 258.3714073000232,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.3416504082617032,
+         "decay": 0.4224616100976372,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 904.2999255500811,
+         "q": 0.7071
+        },
+        "gain_db": -6.1641073613612845
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.2913918066386052,
+        "length": 0.7681120183593404,
+        "pitch": 387.1197080202122,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.3416504082617032,
+         "decay": 0.4224616100976372,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1354.9189780707427,
+         "q": 0.7071
+        },
+        "gain_db": -9.164107361361285
+       }
+      ],
+      "chain": {
+       "delay": {
+        "time": 0.09,
+        "feedback": 0.25,
+        "mix": 0.1623118936218476,
+        "damping_hz": 6000.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 516.7428146000464,
+      "note_length": 0.0971306022128684,
+      "ring": 0.7681120183593404,
+      "brightness": 0.48448590991517926,
+      "warmth_db": -6.1641073613612845,
+      "sparkle": 0.37414497100839816
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/chapter_clear_04.wav",
+     "seed": 11539511557739382089,
+     "drawn": {
+      "base_hz": 0.9384520391097613,
+      "note_length": 0.14089342483821188,
+      "ring": -0.40292718653168835,
+      "brightness": -0.3111501125304288,
+      "warmth_db": 0.4072407263454556,
+      "sparkle": 0.20684102041798513
+     },
+     "gain_db": -12.839942241010096,
+     "loudness_before_lufs": -5.111001688021253,
+     "true_peak_before_dbtp": 3.6696655318941174,
+     "limited_db": 0.0,
+     "frames": 54148,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.6,
+       "peak_s": 0.007
+      },
+      {
+       "source": "fm",
+       "peak_db": -10.2,
+       "peak_s": 0.001
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.6,
+       "peak_s": 0.178
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.0,
+       "peak_s": 0.102
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.6,
+       "peak_s": 0.297
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.4,
+       "peak_s": 0.203
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.6,
+       "peak_s": 0.653
+      },
+      {
+       "source": "fm",
+       "peak_db": -12.1,
+       "peak_s": 0.303
+      },
+      {
+       "source": "osc",
+       "peak_db": -6.5,
+       "peak_s": 0.511
+      },
+      {
+       "source": "osc",
+       "peak_db": -9.5,
+       "peak_s": 0.431
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.1611271473987057,
+        "pitch": 530.3892336833613,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09267628843922342,
+         "decay": 0.06445085895948229,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3083.3170002528645,
+         "q": 0.7071
+        },
+        "gain_db": -1.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.5783274831204357,
+           "db"
+          ],
+          [
+           0.1611271473987057,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.0,
+        "length": 0.1611271473987057,
+        "pitch": 530.3892336833613,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.1601271473987057,
+         "curve": "db"
+        },
+        "gain_db": -10.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.10070446712419107,
+        "length": 0.1611271473987057,
+        "pitch": 668.2485601552779,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09267628843922342,
+         "decay": 0.06445085895948229,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 3884.7359921173006,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.5783274831204357,
+           "db"
+          ],
+          [
+           0.1611271473987057,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.10070446712419107,
+        "length": 0.1611271473987057,
+        "pitch": 668.2485601552779,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.1601271473987057,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.20140893424838213,
+        "length": 0.1611271473987057,
+        "pitch": 794.6859423269802,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.09267628843922342,
+         "decay": 0.06445085895948229,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 4619.755681733048,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.5783274831204357,
+           "db"
+          ],
+          [
+           0.1611271473987057,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.20140893424838213,
+        "length": 0.1611271473987057,
+        "pitch": 794.6859423269802,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.1601271473987057,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.3021134013725732,
+        "length": 0.7838829125387325,
+        "pitch": 1060.7784673667227,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.34874731064242964,
+         "decay": 0.4311356018963029,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 6166.634000505729,
+         "q": 0.7071
+        },
+        "gain_db": -3.0
+       },
+       {
+        "source": {
+         "type": "fm",
+         "ratio": 1.4,
+         "index": [
+          [
+           0.0,
+           1.5783274831204357,
+           "db"
+          ],
+          [
+           0.3,
+           0.3
+          ]
+         ]
+        },
+        "start": 0.3021134013725732,
+        "length": 0.3,
+        "pitch": 1060.7784673667227,
+        "env": {
+         "attack": 0.001,
+         "decay": 0.299,
+         "curve": "db"
+        },
+        "gain_db": -12.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.3021134013725732,
+        "length": 0.7838829125387325,
+        "pitch": 265.19461684168067,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.34874731064242964,
+         "decay": 0.4311356018963029,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 928.1811589458823,
+         "q": 0.7071
+        },
+        "gain_db": -5.592759273654544
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.3021134013725732,
+        "length": 0.7838829125387325,
+        "pitch": 397.3429711634901,
+        "env": {
+         "attack": 0.004,
+         "hold": 0.34874731064242964,
+         "decay": 0.4311356018963029,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1390.7003990722155,
+         "q": 0.7071
+        },
+        "gain_db": -8.592759273654544
+       }
+      ],
+      "chain": {
+       "delay": {
+        "time": 0.09,
+        "feedback": 0.25,
+        "mix": 0.17164040195935654,
+        "damping_hz": 6000.0
+       },
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 530.3892336833613,
+      "note_length": 0.10070446712419107,
+      "ring": 0.7838829125387325,
+      "brightness": 0.4313309932481743,
+      "warmth_db": -5.592759273654544,
+      "sparkle": 0.41654728163343885
+     }
+    }
+   ]
+  },
+  {
+   "id": "chapter_fail",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -2.0,
+   "notes": "Result screen after a poor result (0-1 star) or Pemulihan Gagal. Sad, not punishing.",
+   "vary": {
+    "base_hz": 30.0,
+    "note_length": 6.0,
+    "brightness": 0.06
+   },
+   "level_measure": "brief",
+   "recipe": "ui.back",
+   "params": {
+    "base_hz": 392.0,
+    "interval": 3.0,
+    "note_length": 0.14,
+    "brightness": 0.25
+   },
+   "variants": [
+    {
+     "n": 1,
+     "file": "master/chapter_fail_01.wav",
+     "seed": 1746040846888293048,
+     "drawn": {
+      "base_hz": 0.0,
+      "note_length": 0.0,
+      "brightness": 0.0
+     },
+     "gain_db": -4.2805995757367175,
+     "loudness_before_lufs": -15.670344353294633,
+     "true_peak_before_dbtp": -0.5114380004700321,
+     "limited_db": 0.0,
+     "frames": 16111,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.2,
+       "peak_s": 0.142
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15200000000000002,
+        "pitch": 392.0,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.15050000000000002,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1568.0,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.14,
+        "length": 0.22400000000000003,
+        "pitch": 329.63139477945606,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.22250000000000003,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1318.5255791178242,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 392.0,
+      "interval": 3.0,
+      "note_length": 0.14,
+      "brightness": 0.25
+     }
+    },
+    {
+     "n": 2,
+     "file": "master/chapter_fail_02.wav",
+     "seed": 10997519515931977696,
+     "drawn": {
+      "base_hz": 0.3253295779928569,
+      "note_length": -0.03907099771112765,
+      "brightness": 0.36358334891805555
+     },
+     "gain_db": -4.277861331719974,
+     "loudness_before_lufs": -15.673082597311376,
+     "true_peak_before_dbtp": -0.467040040195684,
+     "limited_db": 0.0,
+     "frames": 16113,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.1,
+       "peak_s": 0.142
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15167180361922655,
+        "pitch": 394.21615349010244,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.15017180361922655,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1662.862871530525,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.13967180361922654,
+        "length": 0.22347488579076247,
+        "pitch": 331.49495030493523,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.22197488579076247,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1398.2954277285164,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 394.21615349010244,
+      "interval": 3.0,
+      "note_length": 0.13967180361922654,
+      "brightness": 0.2718150009350833
+     }
+    },
+    {
+     "n": 3,
+     "file": "master/chapter_fail_03.wav",
+     "seed": 12653611836316848432,
+     "drawn": {
+      "base_hz": -0.694827960111593,
+      "note_length": 0.06618927824107268,
+      "brightness": -0.6564841987143721
+     },
+     "gain_db": -4.279015926709599,
+     "loudness_before_lufs": -15.671928002321751,
+     "true_peak_before_dbtp": -0.6058552105232514,
+     "limited_db": 0.0,
+     "frames": 16176,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.2,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.3,
+       "peak_s": 0.143
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15255598993722502,
+        "pitch": 387.30844409635495,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.15105598993722502,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1396.6766522386763,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.140555989937225,
+        "length": 0.22488958389956004,
+        "pitch": 325.68628223811857,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.22338958389956004,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1174.460390136062,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 387.30844409635495,
+      "interval": 3.0,
+      "note_length": 0.140555989937225,
+      "brightness": 0.21061094807713768
+     }
+    },
+    {
+     "n": 4,
+     "file": "master/chapter_fail_04.wav",
+     "seed": 1549848235102172308,
+     "drawn": {
+      "base_hz": -0.3217607760768235,
+      "note_length": -0.171984220362855,
+      "brightness": -0.1753017444406082
+     },
+     "gain_db": -4.236216572116046,
+     "loudness_before_lufs": -15.714727356915304,
+     "true_peak_before_dbtp": -0.5392170325835173,
+     "limited_db": 0.0,
+     "frames": 15947,
+     "layers": [
+      {
+       "source": "osc",
+       "peak_db": -1.1,
+       "peak_s": 0.002
+      },
+      {
+       "source": "osc",
+       "peak_db": -3.2,
+       "peak_s": 0.141
+      }
+     ],
+     "spec": {
+      "layers": [
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.0,
+        "length": 0.15055533254895204,
+        "pitch": 389.82041176753455,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.14905533254895204,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1518.2799281492953,
+         "q": 0.7071
+        },
+        "gain_db": 0.0
+       },
+       {
+        "source": {
+         "type": "osc",
+         "wave": "triangle"
+        },
+        "start": 0.13855533254895203,
+        "length": 0.22168853207832326,
+        "pitch": 327.7985868480467,
+        "env": {
+         "attack": 0.0015,
+         "decay": 0.22018853207832326,
+         "curve": "db"
+        },
+        "filter": {
+         "type": "lowpass",
+         "cutoff": 1276.7161489324094,
+         "q": 0.7071
+        },
+        "gain_db": -2.0
+       }
+      ],
+      "chain": {
+       "tilt": {
+        "db": -1.5
+       }
+      }
+     },
+     "params": {
+      "base_hz": 389.82041176753455,
+      "interval": 3.0,
+      "note_length": 0.13855533254895203,
+      "brightness": 0.2394818953335635
+     }
+    }
+   ]
+  }
+ ]
+}

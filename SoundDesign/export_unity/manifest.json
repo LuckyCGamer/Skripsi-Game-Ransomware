@@ -1,0 +1,1430 @@
+{
+ "schema": "sound-effects-export/1",
+ "made_by": "sound-effects 0.4.0",
+ "target": "unity",
+ "render": "render_2",
+ "title": "Skripsi Game Ransomware UI",
+ "rate": 48000,
+ "formats": [
+  "wav"
+ ],
+ "level": {
+  "mode": "match",
+  "ceiling_dbtp": -1.0,
+  "target_lufs": -17.95094392903135,
+  "limited_by": "correct_02",
+  "held": false
+ },
+ "files": 72,
+ "sounds": [
+  {
+   "id": "hover",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -12.0,
+   "notes": "Pointer over any button (ButtonTween hover). Heard constantly, so the quietest and simplest.",
+   "files": [
+    {
+     "path": "sfx/hover_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2356,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.787314243067481,
+     "loudness_lufs": -29.95094167241422,
+     "loudness_measure": "brief",
+     "bytes": 4756
+    },
+    {
+     "path": "sfx/hover_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2524,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.88550672620853,
+     "loudness_lufs": -29.95081752822837,
+     "loudness_measure": "brief",
+     "bytes": 5092
+    },
+    {
+     "path": "sfx/hover_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2273,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.449017403329277,
+     "loudness_lufs": -29.95092745539073,
+     "loudness_measure": "brief",
+     "bytes": 4590
+    },
+    {
+     "path": "sfx/hover_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2406,
+     "frames_added": 0,
+     "true_peak_dbtp": -11.01576013180312,
+     "loudness_lufs": -29.95095378947078,
+     "loudness_measure": "brief",
+     "bytes": 4856
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "click",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -4.0,
+   "notes": "Any button press (ButtonTween press).",
+   "files": [
+    {
+     "path": "sfx/click_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3178,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.582374872670294,
+     "loudness_lufs": -21.95094656869214,
+     "loudness_measure": "brief",
+     "bytes": 6400
+    },
+    {
+     "path": "sfx/click_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3225,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.70099259267712,
+     "loudness_lufs": -21.950947620719536,
+     "loudness_measure": "brief",
+     "bytes": 6494
+    },
+    {
+     "path": "sfx/click_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3162,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.460589714168425,
+     "loudness_lufs": -21.950960987864402,
+     "loudness_measure": "brief",
+     "bytes": 6368
+    },
+    {
+     "path": "sfx/click_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3121,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.5283045229298957,
+     "loudness_lufs": -21.950958591783866,
+     "loudness_measure": "brief",
+     "bytes": 6286
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "tab",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -5.0,
+   "notes": "Switching tabs (File / Backup Protection / Activity, Email / Software, Backup Strategy / Shop).",
+   "files": [
+    {
+     "path": "sfx/tab_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2823,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.1358443654615558,
+     "loudness_lufs": -22.95094015557696,
+     "loudness_measure": "brief",
+     "bytes": 5690
+    },
+    {
+     "path": "sfx/tab_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2851,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.207455437124432,
+     "loudness_lufs": -22.950973164499114,
+     "loudness_measure": "brief",
+     "bytes": 5746
+    },
+    {
+     "path": "sfx/tab_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2941,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.2783048685753409,
+     "loudness_lufs": -22.950948874582437,
+     "loudness_measure": "brief",
+     "bytes": 5926
+    },
+    {
+     "path": "sfx/tab_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 2706,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.0214028498203032,
+     "loudness_lufs": -22.950940885702714,
+     "loudness_measure": "brief",
+     "bytes": 5456
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "popup_open",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -5.0,
+   "notes": "A popup or window appears (UIPopup, result screen, Lobby dialog).",
+   "files": [
+    {
+     "path": "sfx/popup_open_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8243,
+     "frames_added": 0,
+     "true_peak_dbtp": -8.543251355546257,
+     "loudness_lufs": -22.950915560026534,
+     "loudness_measure": "brief",
+     "bytes": 16530
+    },
+    {
+     "path": "sfx/popup_open_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8229,
+     "frames_added": 0,
+     "true_peak_dbtp": -8.248933166116947,
+     "loudness_lufs": -22.950952636589047,
+     "loudness_measure": "brief",
+     "bytes": 16502
+    },
+    {
+     "path": "sfx/popup_open_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8252,
+     "frames_added": 0,
+     "true_peak_dbtp": -8.448784941769977,
+     "loudness_lufs": -22.950921609826434,
+     "loudness_measure": "brief",
+     "bytes": 16548
+    },
+    {
+     "path": "sfx/popup_open_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8398,
+     "frames_added": 0,
+     "true_peak_dbtp": -8.370615596945605,
+     "loudness_lufs": -22.950941103332884,
+     "loudness_measure": "brief",
+     "bytes": 16840
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "popup_close",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -6.0,
+   "notes": "A popup closes.",
+   "files": [
+    {
+     "path": "sfx/popup_close_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8380,
+     "frames_added": 0,
+     "true_peak_dbtp": -6.731571132327461,
+     "loudness_lufs": -23.95094087532623,
+     "loudness_measure": "brief",
+     "bytes": 16804
+    },
+    {
+     "path": "sfx/popup_close_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8286,
+     "frames_added": 0,
+     "true_peak_dbtp": -5.769923331369274,
+     "loudness_lufs": -23.950960823982644,
+     "loudness_measure": "brief",
+     "bytes": 16616
+    },
+    {
+     "path": "sfx/popup_close_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8291,
+     "frames_added": 0,
+     "true_peak_dbtp": -5.357763134404763,
+     "loudness_lufs": -23.950955871406112,
+     "loudness_measure": "brief",
+     "bytes": 16626
+    },
+    {
+     "path": "sfx/popup_close_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8475,
+     "frames_added": 0,
+     "true_peak_dbtp": -7.3436459889794286,
+     "loudness_lufs": -23.950918879886245,
+     "loudness_measure": "brief",
+     "bytes": 16994
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "correct",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": 0.0,
+   "notes": "Right decision, system becomes Contained, phishing email correctly handled.",
+   "files": [
+    {
+     "path": "sfx/correct_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8151,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.0032982256731402,
+     "loudness_lufs": -17.94808399714383,
+     "loudness_measure": "brief",
+     "bytes": 16346
+    },
+    {
+     "path": "sfx/correct_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 7754,
+     "frames_added": 0,
+     "true_peak_dbtp": -0.9999620800899582,
+     "loudness_lufs": -17.950950804568397,
+     "loudness_measure": "brief",
+     "bytes": 15552
+    },
+    {
+     "path": "sfx/correct_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 7846,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.0100058942573047,
+     "loudness_lufs": -17.950957836041045,
+     "loudness_measure": "brief",
+     "bytes": 15736
+    },
+    {
+     "path": "sfx/correct_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8170,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.0026832414023317,
+     "loudness_lufs": -17.950638366467178,
+     "loudness_measure": "brief",
+     "bytes": 16384
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "wrong",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -2.0,
+   "notes": "Wrong decision or an action that is not possible (no staff free, not enough money). Rough but soft.",
+   "files": [
+    {
+     "path": "sfx/wrong_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8056,
+     "frames_added": 0,
+     "true_peak_dbtp": -3.0466311506760464,
+     "loudness_lufs": -19.95095375633307,
+     "loudness_measure": "brief",
+     "bytes": 16156
+    },
+    {
+     "path": "sfx/wrong_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8334,
+     "frames_added": 0,
+     "true_peak_dbtp": -3.2500875641567877,
+     "loudness_lufs": -19.95094823767268,
+     "loudness_measure": "brief",
+     "bytes": 16712
+    },
+    {
+     "path": "sfx/wrong_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8056,
+     "frames_added": 0,
+     "true_peak_dbtp": -3.257508166699294,
+     "loudness_lufs": -19.95094624427385,
+     "loudness_measure": "brief",
+     "bytes": 16156
+    },
+    {
+     "path": "sfx/wrong_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 8135,
+     "frames_added": 0,
+     "true_peak_dbtp": -3.011779409483224,
+     "loudness_lufs": -19.95095333014764,
+     "loudness_measure": "brief",
+     "bytes": 16314
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "alarm",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -3.0,
+   "notes": "Ransomware spreads to a new system or status goes back to Not Contained. Two alternating tones with a 45 Hz flutter for urgency, kept short and filtered so it is not piercing.",
+   "files": [
+    {
+     "path": "sfx/alarm_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 34600,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.611497277464203,
+     "loudness_lufs": -20.950946118905975,
+     "loudness_measure": "brief",
+     "bytes": 69244
+    },
+    {
+     "path": "sfx/alarm_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 34562,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.400839380732265,
+     "loudness_lufs": -20.950932197768534,
+     "loudness_measure": "brief",
+     "bytes": 69168
+    },
+    {
+     "path": "sfx/alarm_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 34589,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.605496489008516,
+     "loudness_lufs": -20.950950549088112,
+     "loudness_measure": "brief",
+     "bytes": 69222
+    },
+    {
+     "path": "sfx/alarm_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 34602,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.543406275200496,
+     "loudness_lufs": -20.950929535942674,
+     "loudness_measure": "brief",
+     "bytes": 69248
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "activity_start",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -7.0,
+   "notes": "An IT Staff activity starts (isolate, reconnect, verify, restore).",
+   "files": [
+    {
+     "path": "sfx/activity_start_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3120,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.660540124140333,
+     "loudness_lufs": -24.95096319757923,
+     "loudness_measure": "brief",
+     "bytes": 6284
+    },
+    {
+     "path": "sfx/activity_start_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3102,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.660835090808154,
+     "loudness_lufs": -24.950934613310576,
+     "loudness_measure": "brief",
+     "bytes": 6248
+    },
+    {
+     "path": "sfx/activity_start_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3039,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.651887876145436,
+     "loudness_lufs": -24.9509489526763,
+     "loudness_measure": "brief",
+     "bytes": 6122
+    },
+    {
+     "path": "sfx/activity_start_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3053,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.640794111854195,
+     "loudness_lufs": -24.950943326532144,
+     "loudness_measure": "brief",
+     "bytes": 6150
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "activity_done",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -3.0,
+   "notes": "An activity finishes successfully.",
+   "files": [
+    {
+     "path": "sfx/activity_done_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 23418,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.180979570225057,
+     "loudness_lufs": -20.95094390994473,
+     "loudness_measure": "brief",
+     "bytes": 46880
+    },
+    {
+     "path": "sfx/activity_done_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 23435,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.053675116192544,
+     "loudness_lufs": -20.950929988171684,
+     "loudness_measure": "brief",
+     "bytes": 46914
+    },
+    {
+     "path": "sfx/activity_done_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 22651,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.012045339808417,
+     "loudness_lufs": -20.95095959657012,
+     "loudness_measure": "brief",
+     "bytes": 45346
+    },
+    {
+     "path": "sfx/activity_done_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 22721,
+     "frames_added": 0,
+     "true_peak_dbtp": -10.076809980683505,
+     "loudness_lufs": -20.950962304417995,
+     "loudness_measure": "brief",
+     "bytes": 45486
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "activity_cancel",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -3.0,
+   "notes": "Player presses Batalkan on an activity.",
+   "files": [
+    {
+     "path": "sfx/activity_cancel_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 7044,
+     "frames_added": 0,
+     "true_peak_dbtp": -3.018164176905768,
+     "loudness_lufs": -20.95091911104285,
+     "loudness_measure": "brief",
+     "bytes": 14132
+    },
+    {
+     "path": "sfx/activity_cancel_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 6806,
+     "frames_added": 0,
+     "true_peak_dbtp": -2.958693131627607,
+     "loudness_lufs": -20.950946635789396,
+     "loudness_measure": "brief",
+     "bytes": 13656
+    },
+    {
+     "path": "sfx/activity_cancel_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 6949,
+     "frames_added": 0,
+     "true_peak_dbtp": -2.8805090583481063,
+     "loudness_lufs": -20.950938504225157,
+     "loudness_measure": "brief",
+     "bytes": 13942
+    },
+    {
+     "path": "sfx/activity_cancel_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 6678,
+     "frames_added": 0,
+     "true_peak_dbtp": -2.89287494965315,
+     "loudness_lufs": -20.95096003431438,
+     "loudness_measure": "brief",
+     "bytes": 13400
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "star",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -2.0,
+   "notes": "A star lights up on the result screen. The game can raise the pitch for the 2nd and 3rd star.",
+   "files": [
+    {
+     "path": "sfx/star_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 18393,
+     "frames_added": 0,
+     "true_peak_dbtp": -15.056605403045308,
+     "loudness_lufs": -19.950958451823805,
+     "loudness_measure": "brief",
+     "bytes": 36830
+    },
+    {
+     "path": "sfx/star_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 18482,
+     "frames_added": 0,
+     "true_peak_dbtp": -15.077769104181321,
+     "loudness_lufs": -19.950960181161324,
+     "loudness_measure": "brief",
+     "bytes": 37008
+    },
+    {
+     "path": "sfx/star_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 17726,
+     "frames_added": 0,
+     "true_peak_dbtp": -15.029772354798475,
+     "loudness_lufs": -19.950918373387147,
+     "loudness_measure": "brief",
+     "bytes": 35496
+    },
+    {
+     "path": "sfx/star_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 18563,
+     "frames_added": 0,
+     "true_peak_dbtp": -15.116969697344203,
+     "loudness_lufs": -19.950934089584248,
+     "loudness_measure": "brief",
+     "bytes": 37170
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "score_tick",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -11.0,
+   "notes": "Ticks while the score counts up (played every few points, not every frame).",
+   "files": [
+    {
+     "path": "sfx/score_tick_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 1538,
+     "frames_added": 0,
+     "true_peak_dbtp": -7.223373355603058,
+     "loudness_lufs": -28.951026884794167,
+     "loudness_measure": "brief",
+     "bytes": 3120
+    },
+    {
+     "path": "sfx/score_tick_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 1546,
+     "frames_added": 0,
+     "true_peak_dbtp": -7.318413271647936,
+     "loudness_lufs": -28.950852644211043,
+     "loudness_measure": "brief",
+     "bytes": 3136
+    },
+    {
+     "path": "sfx/score_tick_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 1548,
+     "frames_added": 0,
+     "true_peak_dbtp": -7.191883458522713,
+     "loudness_lufs": -28.950932406188727,
+     "loudness_measure": "brief",
+     "bytes": 3140
+    },
+    {
+     "path": "sfx/score_tick_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 1615,
+     "frames_added": 0,
+     "true_peak_dbtp": -7.552235600333347,
+     "loudness_lufs": -28.950960865227927,
+     "loudness_measure": "brief",
+     "bytes": 3274
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "coin",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -4.0,
+   "notes": "Money spent: buying in the Chapter 2 shop, hiring a contractor in Chapter 3.",
+   "files": [
+    {
+     "path": "sfx/coin_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 12897,
+     "frames_added": 0,
+     "true_peak_dbtp": -20.289922553789964,
+     "loudness_lufs": -21.95094669446114,
+     "loudness_measure": "brief",
+     "bytes": 25838
+    },
+    {
+     "path": "sfx/coin_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 13022,
+     "frames_added": 0,
+     "true_peak_dbtp": -20.241870002103028,
+     "loudness_lufs": -21.950949913939805,
+     "loudness_measure": "brief",
+     "bytes": 26088
+    },
+    {
+     "path": "sfx/coin_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 12791,
+     "frames_added": 0,
+     "true_peak_dbtp": -20.159720424151082,
+     "loudness_lufs": -21.950908536238085,
+     "loudness_measure": "brief",
+     "bytes": 25626
+    },
+    {
+     "path": "sfx/coin_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 13148,
+     "frames_added": 0,
+     "true_peak_dbtp": -20.247996795108918,
+     "loudness_lufs": -21.950978958762146,
+     "loudness_measure": "brief",
+     "bytes": 26340
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "whoosh",
+   "category": "foley",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -6.0,
+   "notes": "Scene transition (SceneFade): zoom into the PC from the Lobby, chapter to chapter.",
+   "files": [
+    {
+     "path": "sfx/whoosh_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 26387,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.984364292515023,
+     "loudness_lufs": -23.95093341034089,
+     "loudness_measure": "brief",
+     "bytes": 52818
+    },
+    {
+     "path": "sfx/whoosh_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 26215,
+     "frames_added": 0,
+     "true_peak_dbtp": -14.542312830681798,
+     "loudness_lufs": -23.950942665320145,
+     "loudness_measure": "brief",
+     "bytes": 52474
+    },
+    {
+     "path": "sfx/whoosh_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 25242,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.495943993966593,
+     "loudness_lufs": -23.950933879944408,
+     "loudness_measure": "brief",
+     "bytes": 50528
+    },
+    {
+     "path": "sfx/whoosh_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 27666,
+     "frames_added": 0,
+     "true_peak_dbtp": -12.778450563774339,
+     "loudness_lufs": -23.950974471797753,
+     "loudness_measure": "brief",
+     "bytes": 55376
+    }
+   ],
+   "engine": {
+    "compression_format": "ADPCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives ADPCM to noisy sounds played in large numbers, naming impacts",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "dialog_blip",
+   "category": "retro",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -9.0,
+   "notes": "Lobby NPC dialog: one blip every couple of letters as text types out. Variants spread in pitch so speech chatters.",
+   "files": [
+    {
+     "path": "sfx/dialog_blip_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3626,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.289484980802015,
+     "loudness_lufs": -26.950965834672232,
+     "loudness_measure": "brief",
+     "bytes": 7296
+    },
+    {
+     "path": "sfx/dialog_blip_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3560,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.268973916221816,
+     "loudness_lufs": -26.950966612780103,
+     "loudness_measure": "brief",
+     "bytes": 7164
+    },
+    {
+     "path": "sfx/dialog_blip_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3514,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.26289227944862,
+     "loudness_lufs": -26.95093281962025,
+     "loudness_measure": "brief",
+     "bytes": 7072
+    },
+    {
+     "path": "sfx/dialog_blip_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 3739,
+     "frames_added": 0,
+     "true_peak_dbtp": -13.265744274323856,
+     "loudness_lufs": -26.950955277397068,
+     "loudness_measure": "brief",
+     "bytes": 7522
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "chapter_clear",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": 0.0,
+   "notes": "Result screen opens after a good result (2-3 stars) or recovery succeeded. Rare hero sound.",
+   "files": [
+    {
+     "path": "sfx/chapter_clear_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 53918,
+     "frames_added": 0,
+     "true_peak_dbtp": -9.690831917960203,
+     "loudness_lufs": -17.95094766165653,
+     "loudness_measure": "brief",
+     "bytes": 107880
+    },
+    {
+     "path": "sfx/chapter_clear_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 53809,
+     "frames_added": 0,
+     "true_peak_dbtp": -9.724396336365862,
+     "loudness_lufs": -17.950949252321514,
+     "loudness_measure": "brief",
+     "bytes": 107662
+    },
+    {
+     "path": "sfx/chapter_clear_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 54540,
+     "frames_added": 0,
+     "true_peak_dbtp": -9.572707026179287,
+     "loudness_lufs": -17.95095317807948,
+     "loudness_measure": "brief",
+     "bytes": 109124
+    },
+    {
+     "path": "sfx/chapter_clear_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 54148,
+     "frames_added": 0,
+     "true_peak_dbtp": -9.169949962007419,
+     "loudness_lufs": -17.95093217635156,
+     "loudness_measure": "brief",
+     "bytes": 108340
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  },
+  {
+   "id": "chapter_fail",
+   "category": "ui",
+   "use": "one_shot",
+   "channels": 1,
+   "trim_db": -2.0,
+   "notes": "Result screen after a poor result (0-1 star) or Pemulihan Gagal. Sad, not punishing.",
+   "files": [
+    {
+     "path": "sfx/chapter_fail_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 16107,
+     "frames_added": 0,
+     "true_peak_dbtp": -4.79492164797273,
+     "loudness_lufs": -19.95092569205759,
+     "loudness_measure": "brief",
+     "bytes": 32258
+    },
+    {
+     "path": "sfx/chapter_fail_02.wav",
+     "variant": 2,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 16092,
+     "frames_added": 0,
+     "true_peak_dbtp": -4.7630439770444335,
+     "loudness_lufs": -19.950949475052408,
+     "loudness_measure": "brief",
+     "bytes": 32228
+    },
+    {
+     "path": "sfx/chapter_fail_03.wav",
+     "variant": 3,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 16189,
+     "frames_added": 0,
+     "true_peak_dbtp": -4.872905766569982,
+     "loudness_lufs": -19.950925080507012,
+     "loudness_measure": "brief",
+     "bytes": 32422
+    },
+    {
+     "path": "sfx/chapter_fail_04.wav",
+     "variant": 4,
+     "format": "wav",
+     "bits": 16,
+     "channels": 1,
+     "loop": null,
+     "frames": 15925,
+     "frames_added": 0,
+     "true_peak_dbtp": -4.7726819628897035,
+     "loudness_lufs": -19.95095216757318,
+     "loudness_measure": "brief",
+     "bytes": 31894
+    }
+   ],
+   "engine": {
+    "compression_format": "PCM",
+    "load_type": "Decompress On Load",
+    "why": "the manual gives PCM to short sound effects",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "variants": "an Audio Random Container with these clips",
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   }
+  }
+ ],
+ "flags": [],
+ "sources": {
+  "unity_clip": "Unity 6.6 Manual: Audio Clip Import Settings reference",
+  "unity_random": "Unity 6.6 Manual: Audio playlist randomization (Audio Random Container)"
+ }
+}

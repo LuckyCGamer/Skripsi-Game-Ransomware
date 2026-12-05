@@ -107,6 +107,8 @@ public class Chapter1Controller : MonoBehaviour
             : GameSession.PickChapter1Variation(database.scenarios.Length);
         scenario = database.scenarios[index];
 
+        ButtonTween.SetSound(tabEmail, Sfx.Tab);
+        ButtonTween.SetSound(tabSoftware, Sfx.Tab);
         tabEmail.onClick.AddListener(() => ShowTab(Tab.Email));
         tabSoftware.onClick.AddListener(() => ShowTab(Tab.Software));
         hintButton.onClick.AddListener(ShowHint);
@@ -205,6 +207,7 @@ public class Chapter1Controller : MonoBehaviour
     // ------------------------------------------------------------------ tabs
     void ShowTab(Tab tab)
     {
+        if (tab != currentTab) UITween.FadeIn(tab == Tab.Email ? panelEmail : panelSoftware);
         currentTab = tab;
         panelEmail.SetActive(tab == Tab.Email);
         panelSoftware.SetActive(tab == Tab.Software);
@@ -223,6 +226,7 @@ public class Chapter1Controller : MonoBehaviour
     void SelectEmail(int i)
     {
         if (selectedEmail != i && linkPreview) linkPreview.Hide();
+        if (selectedEmail != i && emailDetail) UITween.FadeIn(emailDetail.gameObject);
         selectedEmail = i;
         emailOpened[i] = true;
         RefreshInbox();

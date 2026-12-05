@@ -46,6 +46,7 @@ public class SceneFade : MonoBehaviour
     {
         var f = Get();
         if (f.busy) return;
+        Sfx.Play(Sfx.Whoosh);
         f.StartCoroutine(f.Run(sceneName, fadeOut, fadeIn, zoomCamera, zoomTarget, zoomFactor));
     }
 

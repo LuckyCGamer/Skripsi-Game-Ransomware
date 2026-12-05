@@ -58,7 +58,13 @@ public class UIPopup : MonoBehaviour
 
         root.SetActive(true);
         root.transform.SetAsLastSibling();
+        UITween.PopIn(root);
+        Sfx.Play(Sfx.PopupOpen);
     }
 
-    public void Hide() => root.SetActive(false);
+    public void Hide()
+    {
+        if (root.activeSelf) Sfx.Play(Sfx.PopupClose);
+        root.SetActive(false);
+    }
 }

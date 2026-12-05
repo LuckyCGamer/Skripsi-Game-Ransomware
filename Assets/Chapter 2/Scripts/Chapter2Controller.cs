@@ -62,6 +62,8 @@ namespace Chapter2
         {
             game = new Chapter2Game(database);
 
+            ButtonTween.SetSound(backupTab, Sfx.Tab);
+            ButtonTween.SetSound(shopTab, Sfx.Tab);
             backupTab.onClick.AddListener(() => ShowTab(false));
             shopTab.onClick.AddListener(() => ShowTab(true));
             finishButton.onClick.AddListener(OnFinish);
@@ -94,8 +96,11 @@ namespace Chapter2
         }
 
         // ------------------------------------------------------------------ tampilan
+        long shownMoney = -1, shownStorage = -1; // untuk animasi saat nilai berubah
+
         void ShowTab(bool shop)
         {
+            if (shopPanel.activeSelf != shop) UITween.FadeIn(shop ? shopPanel : backupPanel);
             backupPanel.SetActive(!shop);
             shopPanel.SetActive(shop);
             backupTab.targetGraphic.color = shop ? tabInactiveColor : tabActiveColor;
@@ -104,6 +109,11 @@ namespace Chapter2
 
         void Refresh()
         {
+            if (shownMoney >= 0 && game.Money != shownMoney) UITween.Punch(moneyText);
+            if (shownMoney >= 0 && game.Money < shownMoney) Sfx.Play(Sfx.Coin); // uang terpakai
+            if (shownStorage >= 0 && game.StorageFree != shownStorage) UITween.Punch(storageText);
+            shownMoney = game.Money;
+            shownStorage = game.StorageFree;
             moneyText.text = "Sisa uang: " + Rupiah(game.Money);
             storageText.text = $"Sisa storage: {game.StorageFree} GB / {game.StorageTotal} GB";
             foreach (var card in cards) card.Refresh();

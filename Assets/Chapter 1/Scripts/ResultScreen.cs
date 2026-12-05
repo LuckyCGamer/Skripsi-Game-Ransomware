@@ -101,6 +101,8 @@ public class ResultScreen : MonoBehaviour
     List<Category> categories = new List<Category>();
     int total, maxScore;
     Coroutine countUp;
+    int starShown, shownScore;   // jumlah bintang yang sudah menyala (untuk animasi saat bintang baru menyala)
+    bool rankShown;
 
     public bool IsOpen => root.activeSelf;
 
@@ -109,6 +111,7 @@ public class ResultScreen : MonoBehaviour
         categoryTemplate.SetActive(false);
         itemTemplate.SetActive(false);
         root.SetActive(false);
+        foreach (var tab in new[] { scoreTab, correctTab, wrongTab }) ButtonTween.SetSound(tab, Sfx.Tab);
         scoreTab.onClick.AddListener(() => ShowPage(0));
         correctTab.onClick.AddListener(() => ShowPage(1));
         wrongTab.onClick.AddListener(() => ShowPage(2));
@@ -158,6 +161,10 @@ public class ResultScreen : MonoBehaviour
 
         root.SetActive(true);
         root.transform.SetAsLastSibling();
+        UITween.PopIn(root);
+        // Fanfare untuk hasil baik (2-3 bintang), nada sedih untuk hasil buruk (0 bintang).
+        float ratio = maxScore > 0 ? (float)total / maxScore : 0f;
+        Sfx.Play(ratio >= 0.7f ? Sfx.ChapterClear : ratio < 0.4f ? Sfx.ChapterFail : Sfx.PopupOpen);
         ShowPage(0);
     }
 
@@ -181,6 +188,9 @@ public class ResultScreen : MonoBehaviour
 
         if (page == 0)
         {
+            starShown = 0;
+            shownScore = 0;
+            rankShown = false;
             if (countUp != null) StopCoroutine(countUp);
             countUp = StartCoroutine(CountUp());
         }
@@ -206,6 +216,8 @@ public class ResultScreen : MonoBehaviour
     void SetScore(float k)
     {
         int shown = Mathf.RoundToInt(total * k);
+        if (shown != shownScore && k < 1f) Sfx.Play(Sfx.ScoreTick); // dibatasi Sfx agar tidak terlalu rapat
+        shownScore = shown;
         float ratio = maxScore > 0 ? (float)total / maxScore : 0f;
         Color c = ratio >= 0.7f ? goodColor : ratio >= 0.4f ? midColor : badColor;
         totalText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(c)}>{shown}</color><size=50%> / {maxScore}</size>";
@@ -215,8 +227,15 @@ public class ResultScreen : MonoBehaviour
         {
             bool on = i < starCount && k >= (i + 1f) / (stars.Length + 1f);
             stars[i].color = on ? starOnColor : starOffColor;
+            if (on && i >= starShown)
+            {
+                starShown = i + 1;
+                UITween.Punch(stars[i], 0.45f, 0.4f);
+                Sfx.Play(Sfx.Star, 1f, 1f + 0.12f * i); // bintang berikutnya sedikit lebih tinggi
+            }
         }
         rankText.text = k < 1f ? "" : starCount == 3 ? "Luar biasa!" : starCount == 2 ? "Bagus!" : starCount == 1 ? "Cukup, masih bisa lebih baik" : "Perlu belajar lagi";
+        if (k >= 1f && !rankShown) { rankShown = true; UITween.Punch(rankText, 0.2f, 0.35f); UITween.Punch(totalText, 0.12f, 0.3f); }
 
         for (int i = 0; i < categories.Count; i++)
         {
@@ -250,6 +269,7 @@ public class ResultScreen : MonoBehaviour
             // Beberapa alasan ditulis sebagai lanjutan kalimat; awali dengan huruf besar di kartu.
             detail.text = string.IsNullOrEmpty(item.detail) ? "" : char.ToUpper(item.detail[0]) + item.detail.Substring(1);
             detail.gameObject.SetActive(!string.IsNullOrEmpty(item.detail));
+            UITween.Appear(card.transform, Mathf.Min(n - 1, 8) * 0.05f); // kartu muncul berurutan
         }
         for (int i = n; i < itemCards.Count; i++) itemCards[i].SetActive(false);
         emptyText.gameObject.SetActive(n == 0);

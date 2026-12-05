@@ -108,6 +108,7 @@ namespace Chapter3
             for (int i = 0; i < tabs.Length; i++)
             {
                 int index = i;
+                ButtonTween.SetSound(tabs[i], Sfx.Tab);
                 tabs[i].onClick.AddListener(() => ShowTab(index));
             }
             hireButton.onClick.AddListener(Hire);
@@ -170,6 +171,7 @@ namespace Chapter3
 
         void ShowTab(int index)
         {
+            if (!panels[index].activeSelf) UITween.FadeIn(panels[index]);
             for (int i = 0; i < tabs.Length; i++)
             {
                 panels[i].SetActive(i == index);
@@ -189,12 +191,34 @@ namespace Chapter3
             for (int i = 0; i < staffBoxes.Count; i++)
                 staffBoxes[i].color = i < game.StaffFree ? staffFreeColor : staffBusyColor;
             hireButton.interactable = game.ContractorAvailable;
+            if (shownMoney >= 0 && game.Money != shownMoney) UITween.Punch(moneyText);
+            if (shownMoney >= 0 && game.Money < shownMoney) Sfx.Play(Sfx.Coin); // menyewa kontraktor
+            shownMoney = game.Money;
             moneyText.text = "Sisa uang\n<b>" + Rupiah(game.Money) + "</b>";
 
             timeText.text = Chapter3Game.Clock(game.AttackAbs + Mathf.FloorToInt(game.AttackMinutes));
             containmentImage.color = game.Contained ? containedColor : uncontainedColor;
             containmentText.text = game.Contained ? "Contained" : "Not Contained";
+            if (shownContained.HasValue && shownContained != game.Contained)
+            {
+                // Terkendali: berdenyut. Tidak terkendali lagi: bergetar sebagai peringatan.
+                if (game.Contained) { UITween.Punch(containmentImage, 0.18f, 0.4f); Sfx.Play(Sfx.Correct); }
+                else { UITween.Shake(containmentImage); Sfx.Play(Sfx.Alarm); }
+            }
+            shownContained = game.Contained;
+
+            // Ransomware menyebar ke sistem atau server cadangan baru: alarm.
+            int hit = game.Systems.Count(s => s.isInfected) + game.Servers.Count(s => s.encrypted);
+            if (shownInfected >= 0 && hit > shownInfected) Sfx.Play(Sfx.Alarm);
+            shownInfected = hit;
         }
+
+        int shownInfected = -1;
+        readonly HashSet<Activity> heardFinished = new HashSet<Activity>();
+
+        long shownMoney = -1;
+        bool? shownContained;
+        readonly HashSet<Activity> animatedActivities = new HashSet<Activity>();
 
         // Tab Activity: aktivitas berjalan di atas, lalu riwayat aktivitas selesai (terbaru di atas).
         void RefreshActivities()
@@ -209,14 +233,25 @@ namespace Chapter3
             while (activityRows.Count < total)
             {
                 var row = Instantiate(activityRowPrefab, activityContainer);
-                row.cancelRequested = a => { game.Cancel(a); Refresh(); };
+                row.cancelRequested = a => { game.Cancel(a); Sfx.Play(Sfx.ActivityCancel); Refresh(); };
                 activityRows.Add(row);
             }
             for (int i = 0; i < activityRows.Count; i++)
             {
                 bool used = i < total;
                 activityRows[i].gameObject.SetActive(used);
-                if (used) activityRows[i].Refresh(i < running ? game.Activities[i] : game.History[i - running]);
+                if (!used) continue;
+                var activity = i < running ? game.Activities[i] : game.History[i - running];
+                activityRows[i].Refresh(activity);
+                // Aktivitas baru muncul dengan animasi.
+                if (i < running && animatedActivities.Add(activity))
+                {
+                    UITween.Appear(activityRows[i]);
+                    Sfx.Play(Sfx.ActivityStart);
+                }
+                // Aktivitas selesai: bel jika berhasil, bunyi salah jika gagal (batal sudah berbunyi saat ditekan).
+                if (i >= running && heardFinished.Add(activity) && !activity.cancelled)
+                    Sfx.Play(activity.success ? Sfx.ActivityDone : Sfx.Wrong);
             }
             // activity_empty adalah teks di atas panel (bukan bagian daftar), jadi saat ada riwayat
             // keterangan "tidak ada aktivitas" ditulis di judul riwayat agar tidak bertumpuk.
@@ -359,6 +394,7 @@ namespace Chapter3
             GameSession.Chapter3Report = report;
 
             // Sebelum skor, jelaskan kenapa perusahaan rugi sebesar ini (juga saat pemulihan berhasil).
+            Sfx.Play(game.Recovered ? Sfx.Correct : Sfx.Wrong);
             popup.Show(game.Recovered ? "Pemulihan Berhasil - Laporan Kerugian" : "Pemulihan Gagal - Laporan Kerugian",
                 game.LossBreakdown(), "Lihat Skor", ShowSummary);
         }

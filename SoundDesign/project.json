@@ -1,0 +1,588 @@
+{
+  "schema": "sound-effects/1",
+  "title": "Skripsi Game Ransomware UI",
+  "variants": 4,
+  "channels": 1,
+  "style": {
+    "tilt_db": -1.5
+  },
+  "notes": "Pixel-art educational game about ransomware in an Indonesian office (uGUI). Palette: soft, dry interface sounds (no shared room), slightly dark tilt so nothing is harsh; tonal cues share C major (C5 523, E5 659, G5 784, C6 1047); chip voices (coin, star, dialog blip, activity start) carry the retro pixel flavour. Warnings use roughness and alternation rather than loudness.",
+  "sounds": [
+    {
+      "id": "hover",
+      "category": "ui",
+      "recipe": "ui.hover",
+      "params": {
+        "base_hz": 1568,
+        "length": 0.05,
+        "brightness": 0.12
+      },
+      "trim_db": -12,
+      "notes": "Pointer over any button (ButtonTween hover). Heard constantly, so the quietest and simplest."
+    },
+    {
+      "id": "click",
+      "category": "ui",
+      "recipe": "ui.select",
+      "params": {
+        "base_hz": 1046.5,
+        "length": 0.07,
+        "brightness": 0.3
+      },
+      "trim_db": -4,
+      "notes": "Any button press (ButtonTween press)."
+    },
+    {
+      "id": "tab",
+      "category": "ui",
+      "recipe": "ui.toggle_on",
+      "params": {
+        "base_hz": 784,
+        "sweep": 5,
+        "length": 0.06,
+        "brightness": 0.3
+      },
+      "trim_db": -5,
+      "notes": "Switching tabs (File / Backup Protection / Activity, Email / Software, Backup Strategy / Shop)."
+    },
+    {
+      "id": "popup_open",
+      "category": "ui",
+      "recipe": "ui.open",
+      "params": {
+        "base_hz": 523.25,
+        "length": 0.18,
+        "brightness": 0.35,
+        "tone_db": -8
+      },
+      "trim_db": -5,
+      "notes": "A popup or window appears (UIPopup, result screen, Lobby dialog)."
+    },
+    {
+      "id": "popup_close",
+      "category": "ui",
+      "recipe": "ui.close",
+      "params": {
+        "base_hz": 523.25,
+        "length": 0.15,
+        "brightness": 0.35,
+        "tone_db": -8
+      },
+      "trim_db": -6,
+      "notes": "A popup closes."
+    },
+    {
+      "id": "correct",
+      "category": "ui",
+      "recipe": "ui.confirm",
+      "params": {
+        "base_hz": 523.25,
+        "interval": 7,
+        "note_length": 0.07,
+        "brightness": 0.35
+      },
+      "notes": "Right decision, system becomes Contained, phishing email correctly handled."
+    },
+    {
+      "id": "wrong",
+      "category": "ui",
+      "recipe": "ui.error",
+      "params": {
+        "base_hz": 440,
+        "roughness": 0.4,
+        "pulse_length": 0.07,
+        "brightness": 0.35
+      },
+      "trim_db": -2,
+      "notes": "Wrong decision or an action that is not possible (no staff free, not enough money). Rough but soft."
+    },
+    {
+      "id": "alarm",
+      "category": "ui",
+      "layers": [
+        {
+          "source": {
+            "type": "osc",
+            "wave": "triangle"
+          },
+          "start": 0.0,
+          "length": 0.15,
+          "pitch": 932.3,
+          "tremolo": {
+            "rate_hz": 45,
+            "depth": 0.35
+          },
+          "env": {
+            "attack": 0.003,
+            "hold": 0.1,
+            "decay": 0.047
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "square"
+          },
+          "start": 0.0,
+          "length": 0.15,
+          "pitch": 932.3,
+          "filter": {
+            "type": "lowpass",
+            "cutoff": 2200
+          },
+          "gain_db": -14,
+          "env": {
+            "attack": 0.003,
+            "hold": 0.1,
+            "decay": 0.047
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "triangle"
+          },
+          "start": 0.17,
+          "length": 0.15,
+          "pitch": 698.5,
+          "tremolo": {
+            "rate_hz": 45,
+            "depth": 0.35
+          },
+          "env": {
+            "attack": 0.003,
+            "hold": 0.1,
+            "decay": 0.047
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "square"
+          },
+          "start": 0.17,
+          "length": 0.15,
+          "pitch": 698.5,
+          "filter": {
+            "type": "lowpass",
+            "cutoff": 2200
+          },
+          "gain_db": -14,
+          "env": {
+            "attack": 0.003,
+            "hold": 0.1,
+            "decay": 0.047
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "triangle"
+          },
+          "start": 0.34,
+          "length": 0.15,
+          "pitch": 932.3,
+          "tremolo": {
+            "rate_hz": 45,
+            "depth": 0.35
+          },
+          "env": {
+            "attack": 0.003,
+            "hold": 0.1,
+            "decay": 0.047
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "square"
+          },
+          "start": 0.34,
+          "length": 0.15,
+          "pitch": 932.3,
+          "filter": {
+            "type": "lowpass",
+            "cutoff": 2200
+          },
+          "gain_db": -14,
+          "env": {
+            "attack": 0.003,
+            "hold": 0.1,
+            "decay": 0.047
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "triangle"
+          },
+          "start": 0.51,
+          "length": 0.22,
+          "pitch": 698.5,
+          "tremolo": {
+            "rate_hz": 45,
+            "depth": 0.35
+          },
+          "env": {
+            "attack": 0.003,
+            "hold": 0.12,
+            "decay": 0.097
+          }
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "square"
+          },
+          "start": 0.51,
+          "length": 0.22,
+          "pitch": 698.5,
+          "filter": {
+            "type": "lowpass",
+            "cutoff": 2200
+          },
+          "gain_db": -14,
+          "env": {
+            "attack": 0.003,
+            "hold": 0.12,
+            "decay": 0.097
+          }
+        }
+      ],
+      "chain": {
+        "eq": {
+          "low_cut_hz": 200
+        }
+      },
+      "vary": {
+        "pitch_cents": 15,
+        "gain_db": 1
+      },
+      "trim_db": -3,
+      "notes": "Ransomware spreads to a new system or status goes back to Not Contained. Two alternating tones with a 45 Hz flutter for urgency, kept short and filtered so it is not piercing."
+    },
+    {
+      "id": "activity_start",
+      "category": "retro",
+      "recipe": "retro.blip",
+      "params": {
+        "base_hz": 880,
+        "length": 0.06,
+        "duty": 0.25,
+        "console": 2
+      },
+      "trim_db": -7,
+      "notes": "An IT Staff activity starts (isolate, reconnect, verify, restore)."
+    },
+    {
+      "id": "activity_done",
+      "category": "ui",
+      "recipe": "ui.notify",
+      "params": {
+        "base_hz": 1046.5,
+        "interval": 5,
+        "note_length": 0.1,
+        "decay": 0.3,
+        "brightness": 0.4
+      },
+      "trim_db": -3,
+      "notes": "An activity finishes successfully."
+    },
+    {
+      "id": "activity_cancel",
+      "category": "ui",
+      "recipe": "ui.back",
+      "params": {
+        "base_hz": 659.25,
+        "interval": 5,
+        "note_length": 0.06,
+        "brightness": 0.3
+      },
+      "trim_db": -3,
+      "notes": "Player presses Batalkan on an activity."
+    },
+    {
+      "id": "star",
+      "category": "retro",
+      "recipe": "retro.coin",
+      "params": {
+        "base_hz": 1046.5,
+        "note": 0.045,
+        "tail": 0.3,
+        "duty": 0.25,
+        "console": 2
+      },
+      "trim_db": -2,
+      "notes": "A star lights up on the result screen. The game can raise the pitch for the 2nd and 3rd star."
+    },
+    {
+      "id": "score_tick",
+      "category": "ui",
+      "recipe": "ui.tick",
+      "params": {
+        "base_hz": 1760,
+        "length": 0.03,
+        "brightness": 0.3
+      },
+      "trim_db": -11,
+      "notes": "Ticks while the score counts up (played every few points, not every frame)."
+    },
+    {
+      "id": "coin",
+      "category": "retro",
+      "recipe": "retro.coin",
+      "params": {
+        "base_hz": 1318.5,
+        "note": 0.04,
+        "tail": 0.2,
+        "duty": 0.5,
+        "console": 2
+      },
+      "trim_db": -4,
+      "notes": "Money spent: buying in the Chapter 2 shop, hiring a contractor in Chapter 3."
+    },
+    {
+      "id": "whoosh",
+      "category": "foley",
+      "layers": [
+        {
+          "source": {
+            "type": "noise",
+            "color": "pink"
+          },
+          "start": 0,
+          "length": 0.55,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": [
+              [
+                0,
+                350
+              ],
+              [
+                0.3,
+                2200
+              ],
+              [
+                0.55,
+                700
+              ]
+            ],
+            "q": 1.4
+          },
+          "env": [
+            [
+              0,
+              0
+            ],
+            [
+              0.28,
+              1,
+              "cos"
+            ],
+            [
+              0.55,
+              0,
+              "cos"
+            ]
+          ]
+        },
+        {
+          "source": {
+            "type": "osc",
+            "wave": "sine"
+          },
+          "start": 0.05,
+          "length": 0.45,
+          "pitch": [
+            [
+              0,
+              262
+            ],
+            [
+              0.45,
+              523
+            ]
+          ],
+          "env": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              1,
+              "cos"
+            ],
+            [
+              0.45,
+              0,
+              "cos"
+            ]
+          ],
+          "gain_db": -16
+        }
+      ],
+      "vary": {
+        "pitch_cents": 40,
+        "time_pct": 6,
+        "cutoff_cents": 80
+      },
+      "trim_db": -6,
+      "notes": "Scene transition (SceneFade): zoom into the PC from the Lobby, chapter to chapter."
+    },
+    {
+      "id": "dialog_blip",
+      "category": "retro",
+      "layers": [
+        {
+          "source": {
+            "type": "chip",
+            "wave": "triangle"
+          },
+          "start": 0,
+          "length": 0.05,
+          "pitch": 523.25,
+          "env": [
+            [
+              0,
+              1
+            ],
+            [
+              0.05,
+              0
+            ]
+          ]
+        }
+      ],
+      "chain": {
+        "console": {
+          "model": "famicom"
+        }
+      },
+      "vary": {
+        "pitch_cents": 250,
+        "gain_db": 1.5
+      },
+      "trim_db": -9,
+      "notes": "Lobby NPC dialog: one blip every couple of letters as text types out. Variants spread in pitch so speech chatters."
+    },
+    {
+      "id": "chapter_clear",
+      "category": "ui",
+      "recipe": "ui.success",
+      "params": {
+        "base_hz": 523.25,
+        "note_length": 0.1,
+        "ring": 0.8,
+        "brightness": 0.45,
+        "warmth_db": -6,
+        "sparkle": 0.4
+      },
+      "notes": "Result screen opens after a good result (2-3 stars) or recovery succeeded. Rare hero sound."
+    },
+    {
+      "id": "chapter_fail",
+      "category": "ui",
+      "recipe": "ui.back",
+      "params": {
+        "base_hz": 523.25,
+        "interval": 3,
+        "note_length": 0.14,
+        "brightness": 0.25
+      },
+      "trim_db": -2,
+      "notes": "Result screen after a poor result (0-1 star) or Pemulihan Gagal. Sad, not punishing."
+    }
+  ],
+  "flows": [
+    {
+      "name": "hover, click, popup",
+      "sounds": [
+        "hover",
+        "click",
+        "popup_open"
+      ],
+      "gap": 0.15
+    },
+    {
+      "name": "switch tabs",
+      "sounds": [
+        "tab",
+        "tab",
+        "tab"
+      ],
+      "gap": 0.3
+    },
+    {
+      "name": "answer wrong then right",
+      "sounds": [
+        "click",
+        "wrong",
+        "click",
+        "correct"
+      ],
+      "gap": 0.35
+    },
+    {
+      "name": "isolate a system",
+      "sounds": [
+        "click",
+        "activity_start",
+        "activity_done",
+        "correct"
+      ],
+      "gap": 0.5
+    },
+    {
+      "name": "cancel an activity",
+      "sounds": [
+        "click",
+        "activity_start",
+        "activity_cancel"
+      ],
+      "gap": 0.4
+    },
+    {
+      "name": "attack spreads",
+      "sounds": [
+        "alarm",
+        "wrong"
+      ],
+      "gap": 0.2
+    },
+    {
+      "name": "buy in the shop",
+      "sounds": [
+        "click",
+        "coin"
+      ],
+      "gap": 0.08
+    },
+    {
+      "name": "result screen",
+      "sounds": [
+        "chapter_clear",
+        "score_tick",
+        "score_tick",
+        "score_tick",
+        "star",
+        "star",
+        "star"
+      ],
+      "gap": 0.05
+    },
+    {
+      "name": "NPC talks",
+      "sounds": [
+        "dialog_blip",
+        "dialog_blip",
+        "dialog_blip",
+        "dialog_blip",
+        "dialog_blip",
+        "dialog_blip"
+      ],
+      "gap": 0.04
+    }
+  ]
+}

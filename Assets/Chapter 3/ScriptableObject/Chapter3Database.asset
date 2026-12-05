@@ -26,7 +26,27 @@ MonoBehaviour:
     feedback: Membayar tebusan tidak menjamin data kembali dan mendorong serangan berikutnya. Waktu terbuang dan penanganan berjalan tanpa rencana.
   - label: Mengaktifkan rencana Incident Response (IR)
     activatesIncidentResponse: 1
-    feedback: Tim bergerak sesuai rencana. Sistem yang terinfeksi kini ditandai di tab File.
+    feedback: '<b>Rencana Incident Response (IR)</b> adalah panduan tertulis yang sudah disiapkan sebelum serangan: siapa melakukan apa, dan dalam urutan apa. Karena sudah disiapkan, tim tidak perlu berdebat dulu dan bisa langsung bekerja.
+
+
+      <b>Yang dilakukan tim sekarang:</b>
+
+      - <b>Ketua insiden</b> memimpin dan menentukan sistem mana yang ditangani lebih dulu.
+
+      - <b>Tim IT</b> memeriksa setiap sistem. Sistem yang terinfeksi kini ditandai <b>TERINFEKSI</b> di tab File. Tanpa rencana, semua sistem hanya terlihat "Terhubung".
+
+      - <b>Bukti</b> seperti pesan tebusan dan log disimpan untuk penyelidikan.
+
+      - <b>Karyawan</b> diberi tahu agar tidak menyalakan ulang atau menyambungkan perangkat.
+
+
+      <b>Langkah berikutnya sesuai rencana:</b>
+
+      1. <b>Isolasi</b> sistem yang terinfeksi agar ransomware berhenti menyebar.
+
+      2. <b>Lindungi cadangan</b> di tab Backup Protection.
+
+      3. <b>Verifikasi</b> cadangan, lalu <b>pulihkan</b> sistem terpenting lebih dulu.'
   - label: Menyalakan ulang semua komputer
     activatesIncidentResponse: 0
     feedback: Menyalakan ulang tidak menghentikan enkripsi dan dapat menghilangkan bukti. Penanganan berjalan tanpa rencana.

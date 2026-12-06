@@ -40,6 +40,8 @@ namespace Chapter3
     {
         public Chapter3BackupServer data;
         public bool isolated, busy, encrypted;
+        /// <summary>Menit serangan saat server ini terenkripsi (-1 = belum).</summary>
+        public int encryptedAt = -1;
         public bool IsOffline => data.location == BackupLocation.Offline;
     }
 
@@ -230,6 +232,7 @@ namespace Chapter3
                 int at = server.data.encryptMinute;
                 if (at < 0 || server.encrypted || server.isolated || now < at || (Contained && afterDetection)) continue;
                 server.encrypted = true;
+                server.encryptedAt = at;
                 Log($"{server.data.displayName} terjangkau ransomware. Semua cadangan di sana ikut terenkripsi.", at);
             }
 
@@ -315,6 +318,23 @@ namespace Chapter3
                 s.isolated = false;
                 Log(s.data.displayName + " terhubung kembali." + (Contained ? "" : " Serangan dapat menyebar lagi!"));
             }, () => s.busy = false);
+        }
+
+        /// <summary>Sisa menit sebelum server terjangkau ransomware yang membuat statusnya "TERANCAM".</summary>
+        public const int ImminentMinutes = 15;
+
+        /// <summary>
+        /// Ancaman terhadap server cadangan: 0 aman (terisolasi, offline, sudah terenkripsi, tidak terjangkau
+        /// atau serangan sudah terkendali), 1 berisiko (masih terhubung ke jaringan yang terserang),
+        /// 2 terancam (ransomware akan menjangkaunya dalam <see cref="ImminentMinutes"/> menit).
+        /// </summary>
+        public int ThreatLevel(ServerState s, out int minutesLeft)
+        {
+            minutesLeft = -1;
+            int at = s.data.encryptMinute;
+            if (at < 0 || s.encrypted || s.isolated || s.IsOffline || Contained) return 0;
+            minutesLeft = Mathf.Max(0, Mathf.CeilToInt(at - AttackMinutes));
+            return minutesLeft <= ImminentMinutes ? 2 : 1;
         }
 
         public void Isolate(ServerState s)

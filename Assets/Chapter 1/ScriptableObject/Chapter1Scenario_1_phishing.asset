@@ -41,9 +41,9 @@ MonoBehaviour:
     attachmentSize: 
     link:
       displayText: verifikasi akun email kantor
-      targetUrl: http://ptmaju-co-id.login-verify.ru/owa
+      targetUrl: https://ptmaju-co-id.login-verify.ru/owa
       safe: 0
-      reason: Saat di-hover, domain tujuannya login-verify.ru yang meniru nama perusahaan, bukan ptmaju.co.id.
+      reason: Saat di-hover, domain tujuannya login-verify.ru yang meniru nama perusahaan, bukan ptmaju.co.id. Tautan ini memakai HTTPS, tetapi HTTPS hanya berarti koneksinya terenkripsi, bukan bukti situsnya asli.
       shortLinkDestination: 
       shortLinkPageTitle: 
       shortLinkCreated: 
@@ -133,13 +133,13 @@ MonoBehaviour:
       displayText: https://hr.ptmaju.co.id/slip-gaji
       targetUrl: https://hr.ptmaju.co.id/slip-gaji
       safe: 1
-      reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
+      reason: 'Alamatnya terlihat langsung: subdomain resmi milik domain ptmaju.co.id.'
       shortLinkDestination: 
       shortLinkPageTitle: 
       shortLinkCreated: 
       shortLinkClicks: 0
     malicious: 0
-    reason: Pengirim memakai domain resmi ptmaju.co.id dan tautannya mengarah ke hr.ptmaju.co.id dengan HTTPS.
+    reason: Pengirim memakai domain resmi ptmaju.co.id dan tautannya mengarah ke hr.ptmaju.co.id.
   software:
   - name: Microsoft Office
     icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}

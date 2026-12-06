@@ -1,0 +1,160 @@
+{
+ "schema": "sound-effects-export/1",
+ "made_by": "sound-effects 0.4.0",
+ "target": "unity",
+ "render": "render_1",
+ "title": "Skripsi Game Ransomware Ambience",
+ "rate": 48000,
+ "formats": [
+  "wav"
+ ],
+ "level": {
+  "mode": "match",
+  "ceiling_dbtp": -1.0,
+  "target_lufs": 2.6220542594045018,
+  "limited_by": "amb_tense_01",
+  "held": false,
+  "next": {
+   "sound": "amb_tense",
+   "rise_db": 2.76,
+   "then": "amb_lobby_01"
+  }
+ },
+ "files": 3,
+ "sounds": [
+  {
+   "id": "amb_office",
+   "category": "ambience",
+   "use": "loop",
+   "channels": 2,
+   "trim_db": -14.0,
+   "notes": "Chapters 1 and 2: a quiet office. Air conditioning (low pink noise), computer fans (band of noise near 300 Hz), faint mains hum, and a soft sine pad on C3-G3-E4 breathing slowly so the room feels calm and focused.",
+   "files": [
+    {
+     "path": "sfx/amb_office_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 2,
+     "loop": {
+      "start": 0,
+      "end": 768000,
+      "smpl_end": 767999
+     },
+     "frames": 768000,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.000259506413478,
+     "loudness_lufs": -11.372892985198176,
+     "loudness_measure": "integrated",
+     "seam_step": 0.0157470703125,
+     "seam_largest_inner_step": 0.031097412109375,
+     "bytes": 3072112
+    }
+   ],
+   "engine": {
+    "compression_format": "Vorbis",
+    "load_type": "Streaming",
+    "loop": "AudioSource.loop = true",
+    "why": "a long loop is continuous audio, which the manual gives to Streaming; Vorbis suits longer sounds. If several sources play it at once, Compressed In Memory saves a stream for each",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   },
+   "loop_seconds": 16.0
+  },
+  {
+   "id": "amb_lobby",
+   "category": "ambience",
+   "use": "loop",
+   "channels": 2,
+   "trim_db": -14.0,
+   "notes": "Main menu and lobby: warmer and a little brighter than the office, an F major 7 pad (F3, A3, C4, E4) on soft triangles that swells in turn, over a light room tone. Welcoming rather than busy.",
+   "files": [
+    {
+     "path": "sfx/amb_lobby_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 2,
+     "loop": {
+      "start": 0,
+      "end": 768000,
+      "smpl_end": 767999
+     },
+     "frames": 768000,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.0100802930303063,
+     "loudness_lufs": -11.372462902571016,
+     "loudness_measure": "integrated",
+     "seam_step": 0.0164794921875,
+     "seam_largest_inner_step": 0.023162841796875,
+     "bytes": 3072112
+    }
+   ],
+   "engine": {
+    "compression_format": "Vorbis",
+    "load_type": "Streaming",
+    "loop": "AudioSource.loop = true",
+    "why": "a long loop is continuous audio, which the manual gives to Streaming; Vorbis suits longer sounds. If several sources play it at once, Compressed In Memory saves a stream for each",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   },
+   "loop_seconds": 16.0
+  },
+  {
+   "id": "amb_tense",
+   "category": "ambience",
+   "use": "loop",
+   "channels": 2,
+   "trim_db": -13.0,
+   "notes": "Chapter 3, the attack: a low server-room drone on A1 (55 Hz saw, filtered) with a semitone rub (B flat) that slowly comes and goes, a pulse at 1 Hz like a heartbeat, and a thin high hiss of machines. Uneasy but steady, so it can run for minutes under the alarms.",
+   "files": [
+    {
+     "path": "sfx/amb_tense_01.wav",
+     "variant": 1,
+     "format": "wav",
+     "bits": 16,
+     "channels": 2,
+     "loop": {
+      "start": 0,
+      "end": 768000,
+      "smpl_end": 767999
+     },
+     "frames": 768000,
+     "frames_added": 0,
+     "true_peak_dbtp": -1.0100690531967258,
+     "loudness_lufs": -10.37794606652279,
+     "loudness_measure": "integrated",
+     "seam_step": 0.02777099609375,
+     "seam_largest_inner_step": 0.074951171875,
+     "bytes": 3072112
+    }
+   ],
+   "engine": {
+    "compression_format": "Vorbis",
+    "load_type": "Streaming",
+    "loop": "AudioSource.loop = true",
+    "why": "a long loop is continuous audio, which the manual gives to Streaming; Vorbis suits longer sounds. If several sources play it at once, Compressed In Memory saves a stream for each",
+    "sample_rate_setting": "Preserve Sample Rate",
+    "force_to_mono": false,
+    "sources": [
+     "unity_clip",
+     "unity_random"
+    ]
+   },
+   "loop_seconds": 16.0
+  }
+ ],
+ "flags": [],
+ "sources": {
+  "unity_clip": "Unity 6.6 Manual: Audio Clip Import Settings reference",
+  "unity_random": "Unity 6.6 Manual: Audio playlist randomization (Audio Random Container)"
+ }
+}

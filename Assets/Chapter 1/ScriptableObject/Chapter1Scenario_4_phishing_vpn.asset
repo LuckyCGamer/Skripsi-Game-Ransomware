@@ -22,10 +22,10 @@ MonoBehaviour:
     Periksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk.'
   correctMethod: 1
   failHint: Peretas login memakai akun VPN yang sah, artinya kata sandi Yoga bocor. Telusuri email yang meminta login dan periksa alamat tujuan tautannya dengan teliti.
-  methodReason: Akun VPN Yoga dipakai login secara sah tanpa program asing, berarti kata sandinya dicuri. Email "Konfirmasi Bonus Akhir Tahun" meminta login VPN melalui tautan palsu login-secure.top.
+  methodReason: Akun VPN Yoga dipakai login secara sah tanpa program asing, berarti kata sandinya dicuri. Email "Konfirmasi Bonus Akhir Tahun" meminta login VPN melalui tautan palsu ptmajuu.co.id yang ejaannya mirip domain kantor.
   emails:
   - senderName: Tim HR
-    senderAddress: hr-portal@ptmaju-hr.net
+    senderAddress: hr-portal@ptmajuu.co.id
     avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
     subject: Konfirmasi Bonus Akhir Tahun
     body: 'Selamat! Bonus akhir tahun Anda sudah siap.
@@ -36,15 +36,15 @@ MonoBehaviour:
     attachmentSize: 
     link:
       displayText: Login Portal Bonus Karyawan
-      targetUrl: http://ptmaju-hr.net.login-secure.top/bonus
+      targetUrl: https://hr.ptmajuu.co.id/bonus
       safe: 0
-      reason: Saat di-hover, domain sebenarnya login-secure.top; nama perusahaan hanya ditempel di depannya.
+      reason: Saat di-hover, domainnya ptmajuu.co.id (huruf u ganda), bukan ptmaju.co.id. Penyerang mendaftarkan nama yang ejaannya mirip dan memasang HTTPS agar terlihat resmi.
       shortLinkDestination: 
       shortLinkPageTitle: 
       shortLinkCreated: 
       shortLinkClicks: 0
     malicious: 1
-    reason: Domain ptmaju-hr.net bukan domain resmi, bernada mendesak, dan meminta login memakai akun VPN.
+    reason: Domain ptmajuu.co.id (huruf u ganda) meniru ptmaju.co.id, bernada mendesak, dan meminta login memakai akun VPN.
   - senderName: Dewi (Keuangan)
     senderAddress: dewi@ptmaju.co.id
     avatar: {fileID: 21300000, guid: a3b13591a9f9793498ff90d2514304df, type: 3}
@@ -92,7 +92,7 @@ MonoBehaviour:
       displayText: https://mail.ptmaju.co.id
       targetUrl: https://mail.ptmaju.co.id
       safe: 1
-      reason: 'Alamatnya terlihat langsung: subdomain resmi ptmaju.co.id dengan HTTPS.'
+      reason: 'Alamatnya terlihat langsung: subdomain resmi milik domain ptmaju.co.id.'
       shortLinkDestination: 
       shortLinkPageTitle: 
       shortLinkCreated: 

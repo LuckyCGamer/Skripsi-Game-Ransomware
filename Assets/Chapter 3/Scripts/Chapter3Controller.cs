@@ -206,7 +206,7 @@ namespace Chapter3
             int infected = game.ResponseActivated ? game.Systems.Count(s => s.isInfected && s.outcome == Outcome.None) : 0;
             int[] counts = new int[tabs.Length];
             if (FileTab < counts.Length) counts[FileTab] = infected;
-            if (BackupTab < counts.Length) counts[BackupTab] = encrypted - seenEncrypted;
+            if (BackupTab < counts.Length) counts[BackupTab] = encrypted - seenEncrypted + game.Servers.Count(s => game.ThreatLevel(s, out _) == 2 && !s.busy);
             if (ActivityTab < counts.Length) counts[ActivityTab] = finished - seenFinished;
             for (int i = 0; i < badges.Length; i++) badges[i].Set(i == currentTab ? 0 : counts[i]);
         }
@@ -214,7 +214,9 @@ namespace Chapter3
         void Refresh()
         {
             for (int i = 0; i < systemCards.Count; i++) systemCards[i].Refresh(game.Systems[i], game.ResponseActivated);
-            for (int i = 0; i < serverCards.Count; i++) serverCards[i].Refresh(game.Servers[i]);
+            bool newThreat = false;
+            for (int i = 0; i < serverCards.Count; i++) newThreat |= serverCards[i].Refresh(game.Servers[i], game);
+            if (newThreat) Sfx.Play(Sfx.Alarm);
             RefreshBackupRows();
 
             RefreshActivities();

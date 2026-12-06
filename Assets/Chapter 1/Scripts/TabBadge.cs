@@ -12,6 +12,7 @@ public class TabBadge : MonoBehaviour
     public static readonly Color BadgeColor = new Color32(214, 58, 48, 255);
 
     TMP_Text countText;
+    IconLabelCenter layout;
     int shown = -1;
 
     /// <summary>Pasang tanda pada sebuah tab (sekali saja; panggilan berikutnya memakai yang sudah ada).</summary>
@@ -60,6 +61,9 @@ public class TabBadge : MonoBehaviour
 
         var badge = rt.gameObject.AddComponent<TabBadge>();
         badge.countText = text;
+        badge.layout = tab.GetComponentInChildren<IconLabelCenter>(true);
+        // Teks tab tetap satu baris; saat ruang dipakai tanda, auto size mengecilkan huruf, bukan memecah baris.
+        if (badge.layout && badge.layout.label) badge.layout.label.textWrappingMode = TextWrappingModes.NoWrap;
         rt.gameObject.SetActive(false);
         return badge;
     }
@@ -71,6 +75,8 @@ public class TabBadge : MonoBehaviour
         bool grew = count > Mathf.Max(0, shown);
         shown = count;
         gameObject.SetActive(count > 0);
+        // Geser ikon + teks tab ke kiri selama tanda tampil supaya tanda tidak menutupi teks.
+        if (layout) layout.reserveRight = count > 0 ? ((RectTransform)transform).rect.width + 4f : 0f;
         if (count <= 0) return;
         countText.text = count > 9 ? "9+" : count.ToString();
         if (grew) UITween.Punch(this, 0.35f, 0.4f);

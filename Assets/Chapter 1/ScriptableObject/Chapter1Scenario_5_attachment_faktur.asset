@@ -74,7 +74,7 @@ MonoBehaviour:
       displayText: formulir pendaftaran
       targetUrl: https://bit.ly/3FotoKt
       safe: 1
-      reason: Tautan pendek bit.ly; pratinjau bit.ly/3FotoKt+ menunjukkan tujuan intranet.ptmaju.co.id, subdomain resmi dengan HTTPS.
+      reason: Tautan pendek bit.ly; pratinjau bit.ly/3FotoKt+ menunjukkan tujuan intranet.ptmaju.co.id, subdomain resmi milik ptmaju.co.id.
       shortLinkDestination: https://intranet.ptmaju.co.id/lomba-foto
       shortLinkPageTitle: Intranet PT Maju Jaya - Lomba Foto
       shortLinkCreated: 1 minggu yang lalu
@@ -90,15 +90,15 @@ MonoBehaviour:
     attachmentSize: 
     link:
       displayText: cek status pajak perusahaan
-      targetUrl: http://pajak-online-id.org.cek-status.biz/login
+      targetUrl: https://pajak-online-id.org.cek-status.biz/login
       safe: 0
-      reason: Saat di-hover, domain sebenarnya cek-status.biz; nama layanan pajak hanya ditempel di depannya.
+      reason: Saat di-hover, domain sebenarnya cek-status.biz (bagian paling kanan sebelum garis miring); nama layanan pajak hanya ditempel di depannya. HTTPS tidak membuatnya aman.
       shortLinkDestination: 
       shortLinkPageTitle: 
       shortLinkCreated: 
       shortLinkClicks: 0
     malicious: 1
-    reason: Saat di-hover, domain sebenarnya cek-status.biz; nama layanan pajak hanya ditempel di depannya.
+    reason: Saat di-hover, domain sebenarnya cek-status.biz (bagian paling kanan sebelum garis miring); nama layanan pajak hanya ditempel di depannya. HTTPS tidak membuatnya aman.
   software:
   - name: Foxit PDF Reader
     icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}

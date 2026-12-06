@@ -14,6 +14,10 @@ public class IconLabelCenter : MonoBehaviour
     public float gap = 4f;
     [Tooltip("Geser vertikal ikon dari tengah teks yang tergambar")]
     public float iconOffsetY = 0f;
+    [Tooltip("Ruang kosong di kanan tombol (mis. untuk tanda notifikasi); ikon + teks ditengahkan di sisa ruang")]
+    public float reserveRight = 0f;
+
+    float baseSide = -1f;
 
     void Reset()
     {
@@ -33,8 +37,9 @@ public class IconLabelCenter : MonoBehaviour
 
         // Geser teks ke kanan setengah lebar (ikon + jarak) agar kelompoknya simetris.
         var m = label.margin;
-        float side = Mathf.Min(m.x, m.z);
-        var wanted = new Vector4(side + iconW + gap, m.y, side, m.w);
+        if (baseSide < 0f) baseSide = Mathf.Min(m.x, m.z - reserveRight);
+        float side = Application.isPlaying ? baseSide : Mathf.Min(m.x, m.z);
+        var wanted = new Vector4(side + iconW + gap, m.y, side + reserveRight, m.w);
         if ((wanted - m).sqrMagnitude > 0.0001f) label.margin = wanted;
 
         var bounds = label.textBounds;

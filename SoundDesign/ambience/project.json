@@ -1,0 +1,55 @@
+{
+  "schema": "sound-effects/1",
+  "title": "Skripsi Game Ransomware Ambience",
+  "notes": "Background beds heard under the UI sounds for a whole scene, so quiet, slow and without sharp events. Stereo 16 s loops. C major family like the UI cues (calm beds) and a low A drone with a semitone rub for the attack. Every slow movement (tremolo) has a whole number of cycles per loop so the join is seamless.",
+  "channels": 2,
+  "variants": 1,
+  "sounds": [
+    {
+      "id": "amb_office",
+      "category": "ambience",
+      "use": "loop",
+      "loop": {"seconds": 16},
+      "trim_db": -14,
+      "notes": "Chapters 1 and 2: a quiet office. Air conditioning (low pink noise), computer fans (band of noise near 300 Hz), faint mains hum, and a soft sine pad on C3-G3-E4 breathing slowly so the room feels calm and focused.",
+      "layers": [
+        {"source": {"type": "noise", "color": "pink"}, "length": 16, "filter": {"type": "lowpass", "cutoff": 700, "q": 0.6}, "gain_db": -8, "spread": 1},
+        {"source": {"type": "noise", "color": "white"}, "length": 16, "filter": {"type": "bandpass", "cutoff": 320, "q": 2.0}, "gain_db": -20, "spread": 1, "tremolo": {"rate_hz": 0.25, "depth": 0.3}},
+        {"source": {"type": "osc", "wave": "sine"}, "length": 16, "pitch": 100, "gain_db": -30},
+        {"source": {"type": "osc", "wave": "sine"}, "length": 16, "pitch": 130.8125, "gain_db": -18, "tremolo": {"rate_hz": 0.125, "depth": 0.5}, "pan": -0.4},
+        {"source": {"type": "osc", "wave": "sine"}, "length": 16, "pitch": 196.0, "gain_db": -20, "tremolo": {"rate_hz": 0.3125, "depth": 0.6}, "pan": 0.4},
+        {"source": {"type": "osc", "wave": "triangle"}, "length": 16, "pitch": 329.625, "gain_db": -27, "tremolo": {"rate_hz": 0.1875, "depth": 0.7}, "filter": {"type": "lowpass", "cutoff": 1200}}
+      ]
+    },
+    {
+      "id": "amb_lobby",
+      "category": "ambience",
+      "use": "loop",
+      "loop": {"seconds": 16},
+      "trim_db": -14,
+      "notes": "Main menu and lobby: warmer and a little brighter than the office, an F major 7 pad (F3, A3, C4, E4) on soft triangles that swells in turn, over a light room tone. Welcoming rather than busy.",
+      "layers": [
+        {"source": {"type": "noise", "color": "brown"}, "length": 16, "filter": {"type": "lowpass", "cutoff": 500}, "gain_db": -12, "spread": 1},
+        {"source": {"type": "osc", "wave": "triangle"}, "length": 16, "pitch": 174.625, "gain_db": -16, "tremolo": {"rate_hz": 0.125, "depth": 0.5}, "pan": -0.3, "filter": {"type": "lowpass", "cutoff": 1500}},
+        {"source": {"type": "osc", "wave": "triangle"}, "length": 16, "pitch": 220.0, "gain_db": -19, "tremolo": {"rate_hz": 0.3125, "depth": 0.6}, "pan": 0.3, "filter": {"type": "lowpass", "cutoff": 1500}},
+        {"source": {"type": "osc", "wave": "sine"}, "length": 16, "pitch": 261.625, "gain_db": -21, "tremolo": {"rate_hz": 0.1875, "depth": 0.7}, "pan": -0.5},
+        {"source": {"type": "osc", "wave": "sine"}, "length": 16, "pitch": 329.625, "gain_db": -24, "tremolo": {"rate_hz": 0.25, "depth": 0.8}, "pan": 0.5}
+      ]
+    },
+    {
+      "id": "amb_tense",
+      "category": "ambience",
+      "use": "loop",
+      "loop": {"seconds": 16},
+      "trim_db": -13,
+      "notes": "Chapter 3, the attack: a low server-room drone on A1 (55 Hz saw, filtered) with a semitone rub (B flat) that slowly comes and goes, a pulse at 1 Hz like a heartbeat, and a thin high hiss of machines. Uneasy but steady, so it can run for minutes under the alarms.",
+      "layers": [
+        {"source": {"type": "osc", "wave": "saw"}, "length": 16, "pitch": 55.0, "filter": {"type": "lowpass", "cutoff": 320, "q": 1.0}, "gain_db": -8, "tremolo": {"rate_hz": 1.0, "depth": 0.45}},
+        {"source": {"type": "osc", "wave": "saw"}, "length": 16, "pitch": 58.25, "filter": {"type": "lowpass", "cutoff": 260}, "gain_db": -16, "tremolo": {"rate_hz": 0.125, "depth": 0.9}, "pan": 0.3},
+        {"source": {"type": "osc", "wave": "sine"}, "length": 16, "pitch": 110.0, "gain_db": -18, "tremolo": {"rate_hz": 0.3125, "depth": 0.6}, "pan": -0.3},
+        {"source": {"type": "noise", "color": "pink"}, "length": 16, "filter": {"type": "lowpass", "cutoff": 600}, "gain_db": -12, "spread": 1},
+        {"source": {"type": "noise", "color": "white"}, "length": 16, "filter": {"type": "highpass", "cutoff": 5000}, "gain_db": -32, "spread": 1, "tremolo": {"rate_hz": 0.25, "depth": 0.5}}
+      ]
+    }
+  ]
+}

@@ -139,7 +139,7 @@ MonoBehaviour:
       displayText: formulir rekrutmen resmi
       targetUrl: https://bit.ly/4KrJmFm
       safe: 1
-      reason: Tautan pendek bit.ly; pratinjau bit.ly/4KrJmFm+ menunjukkan tujuan karir.ptmaju.co.id, subdomain resmi dengan HTTPS.
+      reason: Tautan pendek bit.ly; pratinjau bit.ly/4KrJmFm+ menunjukkan tujuan karir.ptmaju.co.id, subdomain resmi milik ptmaju.co.id.
       shortLinkDestination: https://karir.ptmaju.co.id/formulir
       shortLinkPageTitle: Karir PT Maju Jaya - Formulir Lamaran
       shortLinkCreated: 2 bulan yang lalu

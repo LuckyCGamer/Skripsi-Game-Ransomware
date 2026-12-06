@@ -1,0 +1,188 @@
+{
+ "level": {
+  "mode": "match",
+  "ceiling_dbtp": -1.0,
+  "target_lufs": 2.6220542594045018,
+  "limited_by": "amb_tense_01",
+  "held": false,
+  "next": {
+   "sound": "amb_tense",
+   "rise_db": 2.76,
+   "then": "amb_lobby_01"
+  }
+ },
+ "files": [
+  {
+   "duration_s": 16.0,
+   "sample_peak_db": -1.0003703252823386,
+   "true_peak_db": -1.0001805015529415,
+   "max_momentary_lufs": -9.436026233428207,
+   "integrated_lufs": -11.37289309160476,
+   "loudness_range_lu": 1.6824573056165484,
+   "halves_db": 0.08392089469043817,
+   "half_silent": false,
+   "onset_ms": null,
+   "ending": null,
+   "seam": {
+    "step": 0.015735387802124023,
+    "largest_inner_step": 0.03106832504272461,
+    "spectral_db": 0.9446393179979243,
+    "inner_spectral_db_p95": 1.4133138720413334,
+    "join_level_db": 3.5175136303757726,
+    "quietest_inner_level_db": -14.45296012804005
+   },
+   "dc_offset": 7.376962651809056e-07,
+   "clipped": 0,
+   "bands": {
+    "low": 0.6191890676586572,
+    "mid": 0.3807985942687647,
+    "high": 1.233807257802925e-05
+   },
+   "centroid_hz": 172.36759005066784,
+   "stereo": {
+    "correlation": 0.5270751101018092,
+    "mono_sum_change_db": -1.1790577429415636
+   },
+   "file": "master/amb_office_01.wav",
+   "sound": "amb_office"
+  },
+  {
+   "duration_s": 16.0,
+   "sample_peak_db": -1.0101898593762428,
+   "true_peak_db": -1.0100000356468448,
+   "max_momentary_lufs": -9.143099223577341,
+   "integrated_lufs": -11.372463708527741,
+   "loudness_range_lu": 2.1160361255591233,
+   "halves_db": 0.02025397834982634,
+   "half_silent": false,
+   "onset_ms": null,
+   "ending": null,
+   "seam": {
+    "step": 0.01644456386566162,
+    "largest_inner_step": 0.023155927658081055,
+    "spectral_db": 1.1641286155725192,
+    "inner_spectral_db_p95": 1.456176896979498,
+    "join_level_db": 5.863349020716804,
+    "quietest_inner_level_db": -17.075635471423027
+   },
+   "dc_offset": -1.2165986622373264e-05,
+   "clipped": 0,
+   "bands": {
+    "low": 0.23359143036270277,
+    "mid": 0.7664085340513456,
+    "high": 3.55859516279642e-08
+   },
+   "centroid_hz": 180.8099490481312,
+   "stereo": {
+    "correlation": 0.6362508724757169,
+    "mono_sum_change_db": -0.8898642685106185
+   },
+   "file": "master/amb_lobby_01.wav",
+   "sound": "amb_lobby"
+  },
+  {
+   "duration_s": 16.0,
+   "sample_peak_db": -1.0611498894904483,
+   "true_peak_db": -1.010000971101272,
+   "max_momentary_lufs": -8.814134129368401,
+   "integrated_lufs": -10.37794574081837,
+   "loudness_range_lu": 0.530194940047501,
+   "halves_db": -0.047526213263124006,
+   "half_silent": false,
+   "onset_ms": null,
+   "ending": null,
+   "seam": {
+    "step": 0.027777552604675293,
+    "largest_inner_step": 0.07498085498809814,
+    "spectral_db": 1.6511472300075034,
+    "inner_spectral_db_p95": 1.5988657193320475,
+    "join_level_db": -6.219056129954317,
+    "quietest_inner_level_db": -18.85940746687901
+   },
+   "dc_offset": 0.00022328559992214044,
+   "clipped": 0,
+   "bands": {
+    "low": 0.7664777589206769,
+    "mid": 0.2329777998406794,
+    "high": 0.0005444412386436581
+   },
+   "centroid_hz": 108.77128167505218,
+   "stereo": {
+    "correlation": 0.9196243940876956,
+    "mono_sum_change_db": -0.18028932610131498
+   },
+   "file": "master/amb_tense_01.wav",
+   "sound": "amb_tense"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "amb_office",
+   "category": "ambience",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 8.2924,
+    "crest_db": 11.7924,
+    "centroid_hz": 172.3676,
+    "flatness": 0.0001,
+    "small_speaker_db": -13.0859,
+    "bands": {
+     "sub": 0.1134,
+     "low": 0.5058,
+     "low_mid": 0.348,
+     "mid": 0.0324,
+     "high_mid": 0.0004,
+     "high": 0.0
+    }
+   }
+  },
+  {
+   "id": "amb_lobby",
+   "category": "ambience",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 7.8255,
+    "crest_db": 11.7143,
+    "centroid_hz": 180.8099,
+    "flatness": 0.0,
+    "small_speaker_db": -19.6849,
+    "bands": {
+     "sub": 0.174,
+     "low": 0.0596,
+     "low_mid": 0.7575,
+     "mid": 0.0089,
+     "high_mid": 0.0,
+     "high": 0.0
+    }
+   }
+  },
+  {
+   "id": "amb_tense",
+   "category": "ambience",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 7.468,
+    "crest_db": 9.4681,
+    "centroid_hz": 108.7713,
+    "flatness": 0.0016,
+    "small_speaker_db": -17.939,
+    "bands": {
+     "sub": 0.689,
+     "low": 0.0776,
+     "low_mid": 0.2258,
+     "mid": 0.0071,
+     "high_mid": 0.0001,
+     "high": 0.0004
+    }
+   }
+  }
+ ],
+ "flags": [],
+ "notes": []
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "path": "manifest.json",
+  "bytes": 4719,
+  "sha256": "23b6981afda47a1c4f66f55c05b7152a7a00a2481b841cde58e8831e4c1f41b2"
+ },
+ {
+  "path": "sfx/amb_lobby_01.wav",
+  "bytes": 3072112,
+  "sha256": "83eac4be93d8370642aa514a3f2fa3b2b240d81d76813cb36b07d34d626e6d9b"
+ },
+ {
+  "path": "sfx/amb_office_01.wav",
+  "bytes": 3072112,
+  "sha256": "3fde8c816d0d935ed7fc414d1a4398d090dec6f55e9805c5682c8bb4e0ce18e4"
+ },
+ {
+  "path": "sfx/amb_tense_01.wav",
+  "bytes": 3072112,
+  "sha256": "732723f6128713dea9255358ce4334fba65dc21d08e30d797827f434c33957b5"
+ }
+]

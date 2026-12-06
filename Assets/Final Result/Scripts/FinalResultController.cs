@@ -16,6 +16,7 @@ public class FinalResultController : MonoBehaviour
     [SerializeField] Button playAgainButton;
     [SerializeField] Button quitButton;
     [SerializeField] string mainMenuSceneName = "StartScreen";
+    [SerializeField] string lobbySceneName = "Lobby";
     [Tooltip("Layar hasil bergaya skor game (opsional); jika kosong, dipakai tampilan daftar lama")]
     [SerializeField] ResultScreen resultScreen;
 
@@ -60,14 +61,21 @@ public class FinalResultController : MonoBehaviour
         final.penaltyLabel = "Total pengurangan";
         if (unplayed > 0) final.note = $"{unplayed} chapter belum dimainkan dan dihitung 0.";
 
-        resultScreen.Show("Hasil Akhir", final, "Main Lagi", PlayAgain);
-        resultScreen.SetSecondary("Selesai", Quit);
+        // Setelah skor akhir pemain bisa kembali ke lobby (main lagi) atau ke menu utama.
+        resultScreen.Show("Hasil Akhir", final, "Kembali ke Lobby", BackToLobby);
+        resultScreen.SetSecondary("Menu Utama", PlayAgain);
     }
 
     void PlayAgain()
     {
         GameSession.Reset();
         SceneFade.LoadScene(mainMenuSceneName);
+    }
+
+    void BackToLobby()
+    {
+        GameSession.Reset();
+        SceneFade.LoadScene(Application.CanStreamedLevelBeLoaded(lobbySceneName) ? lobbySceneName : mainMenuSceneName);
     }
 
     void Quit()

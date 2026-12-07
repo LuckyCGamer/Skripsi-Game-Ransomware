@@ -11,7 +11,7 @@ public class Music : MonoBehaviour
 {
     const string Folder = "Audio/Music";
     const float Fade = 1.5f;
-    [Range(0f, 1f)] public float volume = 0.45f;
+    [Range(0f, 1f)] public float volume = 0.35f;
 
     static readonly Dictionary<string, string> Tracks = new Dictionary<string, string>
     {

@@ -128,7 +128,39 @@ public class Chapter1Controller : MonoBehaviour
         BuildSoftwareList();
         ResetInvestigation();
 
-        popup.Show("Chapter 1 - Investigasi", scenario.incidentReport, "Mulai Investigasi", null);
+        TutorialGuide.SetReplay(() => { if (!popup.IsOpen) PlayTutorial(true); });
+        popup.Show("Chapter 1 - Investigasi", scenario.incidentReport, "Mulai Investigasi", () => PlayTutorial(false));
+    }
+
+    // Resepsionis memandu cara memakai layar investigasi (sekali; bisa diulang dari menu jeda).
+    void PlayTutorial(bool force)
+    {
+        RectTransform R(Component c) => c ? (RectTransform)c.transform : null;
+        var steps = new[]
+        {
+            new TutorialStep { text = "Halo lagi! Aku temani sebentar, ya. Dari komputer ini kamu menyelidiki bagaimana peretas masuk." },
+            new TutorialStep { text = "Tab Email berisi email yang diterima kantor. Peretas sering masuk lewat email palsu.",
+                               target = () => R(tabEmail), enter = () => ShowTab(Tab.Email) },
+            new TutorialStep { text = "Klik salah satu email di daftar ini untuk membukanya.",
+                               target = () => TutorialGuide.Visible(inboxContainer) },
+            new TutorialStep { text = "Isi email tampil di sini. Periksa alamat pengirim dan lampirannya. Arahkan kursor ke tautan " +
+                                      "untuk melihat alamat aslinya, atau klik kanan tautan bit.ly untuk melihat tujuannya.",
+                               target = () => R(emailDetail) },
+            new TutorialStep { text = "Kalau emailnya berbahaya, buang dengan tombol TRASH. Email yang aman biarkan saja.",
+                               target = () => R(emailDetail.trashButton) },
+            new TutorialStep { text = "Tab Software berisi daftar perangkat lunak yang dipakai kantor.",
+                               target = () => R(tabSoftware), enter = () => ShowTab(Tab.Software) },
+            new TutorialStep { text = "Tekan Scan untuk memeriksa semuanya. Kuning berarti ada pembaruan, merah berarti ada celah " +
+                                      "keamanan berbahaya. Perbarui atau tandai software yang bermasalah.",
+                               target = () => R(scanButton) },
+            new TutorialStep { text = "Kalau bingung, tekan HINT untuk melihat petunjuk sesuai tab yang sedang dibuka.",
+                               target = () => R(hintButton), enter = () => ShowTab(Tab.Email) },
+            new TutorialStep { text = "Kalau sudah yakin tahu cara peretas masuk, tekan FINISH. Kesimpulan yang salah mengurangi poin, " +
+                                      "jadi periksa dengan teliti.",
+                               target = () => R(finishButton) },
+            new TutorialStep { text = "Itu saja! Tekan Esc kalau mau menjeda atau mengulang tutorial ini. Selamat menyelidiki!" },
+        };
+        TutorialGuide.Play("chapter1", steps, null, force);
     }
 
     void BuildInbox()

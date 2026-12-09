@@ -35,7 +35,7 @@ public class LobbyNPC : LobbyInteractable
     private bool metPlayer;
     private float animTime;
 
-    public override bool CanInteract => !talking;
+    public override bool CanInteract => !talking && !TutorialGuide.Running;
 
     public void SetDialog(LobbyDialog d) => dialog = d;
 
@@ -43,6 +43,7 @@ public class LobbyNPC : LobbyInteractable
 
     private IEnumerator Start()
     {
+        TutorialGuide.SetReplay(() => LobbyTutorial.Play(force: true));
         if (!greetOnStart) yield break;
         yield return new WaitForSeconds(greetDelay);
         var player = FindAnyObjectByType<LobbyPlayer>();
@@ -54,11 +55,14 @@ public class LobbyNPC : LobbyInteractable
         if (!dialog) return;
         talking = true;
         player.Frozen = true;
+        bool firstTalk = !metPlayer;
         dialog.Show(npcName, metPlayer ? repeatLines : lines, portraitIdle, portraitTalk, () =>
         {
             talking = false;
             metPlayer = true;
             player.Frozen = false;
+            // Pemain baru: setelah sapaan, resepsionis langsung memandu tutorial lobby (sekali saja).
+            if (firstTalk) LobbyTutorial.Play();
         });
     }
 

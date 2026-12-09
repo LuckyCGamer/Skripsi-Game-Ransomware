@@ -16,8 +16,8 @@ public static class LobbyInput
         return v.sqrMagnitude > 1f ? v.normalized : v;
     }
 
-    // Menu jeda atau kartu pembuka sedang tampil: abaikan masukan lobby.
-    static bool Blocked => PauseMenu.IsOpen || ChapterIntro.Showing;
+    // Menu jeda, kartu pembuka, atau pemandu tutorial sedang bicara: abaikan masukan lobby.
+    static bool Blocked => PauseMenu.IsOpen || ChapterIntro.Showing || TutorialGuide.BlocksInput;
 
     public static bool InteractPressed()
     {

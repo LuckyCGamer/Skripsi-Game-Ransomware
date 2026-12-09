@@ -124,6 +124,7 @@ namespace Chapter3
             game.Begin();
             Refresh();
             var encrypted = game.Systems.Where(s => s.isInfected).Select(s => s.data.displayName);
+            TutorialGuide.SetReplay(() => { if (running && !popup.IsOpen) PlayTutorial(true); });
             popup.Show("Chapter 3 - Serangan Ransomware",
                 scenario.attackDescription +
                 $"\n\nSerangan dimulai jam {Chapter3Game.Clock(game.AttackAbs)} dan baru terdeteksi <b>{game.DetectMinute} menit</b> kemudian. " +
@@ -377,7 +378,38 @@ namespace Chapter3
             AddLog(game.ResponseActivated ? "Rencana Incident Response diaktifkan. Sistem terinfeksi teridentifikasi."
                                           : "Penanganan berjalan tanpa rencana Incident Response.");
             Refresh();
-            popup.Show(game.ResponseActivated ? "Rencana IR Aktif" : "Tanpa Rencana IR", feedback, "Lanjut", () => running = true);
+            // Sebelum jam berjalan, resepsionis memandu cara menangani serangan (sekali).
+            popup.Show(game.ResponseActivated ? "Rencana IR Aktif" : "Tanpa Rencana IR", feedback, "Lanjut",
+                () => PlayTutorial(false, () => running = true));
+        }
+
+        // Resepsionis memandu layar penanganan serangan. Waktu berhenti selama ia menjelaskan.
+        void PlayTutorial(bool force, Action done = null)
+        {
+            RectTransform R(Component c) => c ? (RectTransform)c.transform : null;
+            var steps = new[]
+            {
+                new TutorialStep { text = "Tenang, waktu berhenti selama aku bicara. Aku jelaskan cara menangani serangan ini." },
+                new TutorialStep { text = "Tab File berisi sistem-sistem perusahaan beserta statusnya.",
+                                   target = () => R(tabs[0]), enter = () => ShowTab(0) },
+                new TutorialStep { text = "Tekan Isolate pada sistem yang terinfeksi agar ransomware tidak menyebar. Setelah serangan " +
+                                          "terkendali, tekan Backups untuk memeriksa dan memulihkan cadangannya.",
+                                   target = () => TutorialGuide.Visible(systemContainer) },
+                new TutorialStep { text = "Tab Backup Protection berisi server cadangan. Kalau ada yang TERANCAM, isolasi sebelum ikut terenkripsi.",
+                                   target = () => R(tabs[1]), enter = () => ShowTab(1) },
+                new TutorialStep { text = "Tab Activity menunjukkan pekerjaan IT Staff yang sedang berjalan beserta langkah-langkahnya.",
+                                   target = () => R(tabs[2]), enter = () => ShowTab(2) },
+                new TutorialStep { text = "Kotak-kotak ini adalah IT Staff. Setiap tindakan memakai satu staf yang sedang bebas.",
+                                   target = () => R(staffContainer), enter = () => ShowTab(0) },
+                new TutorialStep { text = "Kekurangan staf? Sewa kontraktor dengan sisa uang dari Chapter 2.",
+                                   target = () => R(hireButton) },
+                new TutorialStep { text = "Ini jam sekarang. Semakin lama serangan dibiarkan, semakin besar kerugiannya.",
+                                   target = () => R(timeText) },
+                new TutorialStep { text = "Status ini berubah hijau saat serangan sudah terkendali.",
+                                   target = () => R(containmentImage) },
+                new TutorialStep { text = "Waktu berjalan lagi setelah ini. Bergeraklah cepat!" },
+            };
+            TutorialGuide.Play("chapter3", steps, done, force);
         }
 
         void Hire()

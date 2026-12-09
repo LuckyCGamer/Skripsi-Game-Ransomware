@@ -17,6 +17,15 @@ public class UISkin : ScriptableObject
     public Color bodyColor = new Color(0.133f, 0.149f, 0.251f);
     public Color highlightColor = new Color(0.82f, 0.97f, 0.95f);
 
+    [Header("Pemandu tutorial (NPC resepsionis)")]
+    public string guideName = "Resepsionis";
+    [Tooltip("Bilah dialog yang sama dengan dialog lobby (Dialog_Bar)")]
+    public Sprite guideDialogBar;
+    public Sprite[] guidePortraitIdle;
+    public Sprite[] guidePortraitTalk;
+    [Tooltip("Frame panah memantul (indikator dialog), juga dipakai untuk menunjuk objek")]
+    public Sprite[] guideArrow;
+
     static UISkin cached;
     public static UISkin Get() => cached ? cached : cached = Resources.Load<UISkin>("UISkin");
 }

@@ -19,3 +19,23 @@ MonoBehaviour:
   textColor: {r: 0.086, g: 0.094, b: 0.235, a: 1}
   bodyColor: {r: 0.133, g: 0.149, b: 0.251, a: 1}
   highlightColor: {r: 0.82, g: 0.97, b: 0.95, a: 1}
+  guideName: Resepsionis
+  guideDialogBar: {fileID: -1424544136203562576, guid: 3ea486a27d396b44699fbc8937d8bc3f, type: 3}
+  guidePortraitIdle:
+  - {fileID: -7430671484843330931, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: 7982339909627168009, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  guidePortraitTalk:
+  - {fileID: -3050058266357788433, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: 3922222552355303549, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: 4882481035959952013, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: -226424361542379883, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: 8330799908545762130, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: 1603795489199364519, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: 2602447594009715868, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: -8664540001079587747, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  - {fileID: -6703809530997818640, guid: 9416fcec8c4cd934fb95202e3db352c1, type: 3}
+  guideArrow:
+  - {fileID: 2858097869607363241, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}
+  - {fileID: -5639742401307016311, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}
+  - {fileID: 8048026323361337924, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}
+  - {fileID: 7080594579716169750, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}

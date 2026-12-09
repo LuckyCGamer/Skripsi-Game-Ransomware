@@ -92,7 +92,8 @@ namespace Chapter2
 
             ShowTab(false);
             Refresh();
-            popup.Show("Chapter 2 - Persiapan Pertahanan", database.introduction, "Mulai", null);
+            TutorialGuide.SetReplay(() => { if (!popup.IsOpen) PlayTutorial(true); });
+            popup.Show("Chapter 2 - Persiapan Pertahanan", database.introduction, "Mulai", () => PlayTutorial(false));
         }
 
         // ------------------------------------------------------------------ tampilan
@@ -105,6 +106,34 @@ namespace Chapter2
             shopPanel.SetActive(shop);
             backupTab.targetGraphic.color = shop ? tabInactiveColor : tabActiveColor;
             shopTab.targetGraphic.color = shop ? tabActiveColor : tabInactiveColor;
+        }
+
+        // Resepsionis memandu layar persiapan (sekali; bisa diulang dari menu jeda).
+        void PlayTutorial(bool force)
+        {
+            RectTransform R(Component c) => c ? (RectTransform)c.transform : null;
+            var steps = new[]
+            {
+                new TutorialStep { text = "Sekarang waktunya bersiap sebelum serangan berikutnya. Aku jelaskan layarnya sebentar, ya." },
+                new TutorialStep { text = "Ini sisa uangmu. Pilihan backup dan barang di Shop memakai uang ini, jadi belanjakan dengan bijak.",
+                                   target = () => R(moneyText) },
+                new TutorialStep { text = "Ini sisa storage. Semakin banyak dan semakin sering berkas dicadangkan, semakin banyak storage terpakai.",
+                                   target = () => R(storageText) },
+                new TutorialStep { text = "Tab Backup Strategy: tentukan cadangan untuk setiap berkas dan sistem penting.",
+                                   target = () => R(backupTab), enter = () => ShowTab(false) },
+                new TutorialStep { text = "Di setiap kartu, pilih seberapa sering dicadangkan dan di mana cadangannya disimpan. " +
+                                          "Perhatikan biaya, storage, dan berapa banyak data yang bisa hilang.",
+                                   target = () => TutorialGuide.Visible(cardContainer) },
+                new TutorialStep { text = "Tab Shop: beli storage tambahan, rencana Disaster Recovery (DR) dan Incident Response (IR), " +
+                                          "serta perlengkapan lain.",
+                                   target = () => R(shopTab), enter = () => ShowTab(true) },
+                new TutorialStep { text = "Pilih barang untuk melihat penjelasannya di sini. Untuk rencana DR dan IR ada tombol Baca Panduan.",
+                                   target = () => R(shopDetail) },
+                new TutorialStep { text = "Kalau persiapan sudah selesai, tekan Finish. Keputusanmu di sini menentukan nasib data di Chapter 3!",
+                                   target = () => R(finishButton), enter = () => ShowTab(false) },
+                new TutorialStep { text = "Tekan Esc kalau mau menjeda atau mengulang tutorial ini. Semangat!" },
+            };
+            TutorialGuide.Play("chapter2", steps, null, force);
         }
 
         void Refresh()

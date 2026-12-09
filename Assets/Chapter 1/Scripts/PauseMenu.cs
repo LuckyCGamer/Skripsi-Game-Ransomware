@@ -21,7 +21,7 @@ public class PauseMenu : MonoBehaviour
 
     GameObject root, mainPage, settingsPage, confirmPage;
     Transform window;
-    Button resumeButton, lobbyButton, settingsBack, confirmNo;
+    Button resumeButton, lobbyButton, tutorialButton, settingsBack, confirmNo;
     TMP_Text volumeText, fullscreenText, confirmText;
     System.Action confirmAction;
     float volume;
@@ -53,6 +53,7 @@ public class PauseMenu : MonoBehaviour
         mainPage = Page("main", "Permainan Dijeda");
         var col = mainPage.transform.GetChild(1);
         resumeButton = Add(col, "Lanjutkan", Close);
+        tutorialButton = Add(col, "Ulangi Tutorial", () => { Close(); TutorialGuide.Replay(); });
         Add(col, "Pengaturan", () => Show(settingsPage));
         lobbyButton = Add(col, "Kembali ke Lobby", () => Confirm("Kembali ke Lobby?", () => Leave(LobbyScene)));
         Add(col, "Menu Utama", () => Confirm("Kembali ke menu utama?", () => { GameSession.Reset(); Leave(MainMenuScene); }));
@@ -139,6 +140,7 @@ public class PauseMenu : MonoBehaviour
         if (IsOpen) return;
         root.SetActive(true);
         lobbyButton.gameObject.SetActive(SceneManager.GetActiveScene().name != LobbyScene);
+        tutorialButton.gameObject.SetActive(TutorialGuide.CanReplay);
         Show(mainPage);
         TimeGate.Hold();
         Sfx.Play(Sfx.PopupOpen);

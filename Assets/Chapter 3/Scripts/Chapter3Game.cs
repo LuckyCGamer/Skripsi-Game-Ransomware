@@ -469,6 +469,8 @@ namespace Chapter3
         /// <summary>Kerugian perusahaan = kerugian data hilang + kerugian gangguan operasional.</summary>
         public long CalculateLoss() => DataLoss + DowntimeLoss;
 
+        public int LossPerHour => database.lossPerHour;
+
         /// <summary>Penjelasan singkat kenapa perusahaan rugi sebesar ini, ditampilkan sebelum skor.</summary>
         static string Duration(int m) => m < 60 ? $"{m} menit" : m % 60 == 0 ? $"{m / 60} jam" : $"{m / 60} jam {m % 60} menit";
 

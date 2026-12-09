@@ -395,10 +395,14 @@ namespace Chapter3
                 new TutorialStep { text = "Tekan Isolate pada sistem yang terinfeksi agar ransomware tidak menyebar. Setelah serangan " +
                                           "terkendali, tekan Backups untuk memeriksa dan memulihkan cadangannya.",
                                    target = () => TutorialGuide.Visible(systemContainer) },
-                new TutorialStep { text = "Tab Backup Protection berisi server cadangan. Kalau ada yang TERANCAM, isolasi sebelum ikut terenkripsi.",
-                                   target = () => R(tabs[1]), enter = () => ShowTab(1) },
+                new TutorialStep { text = "Klik tab Backup Protection untuk melihat server cadangan.",
+                                   target = () => R(tabs[1]), until = () => panels[1].activeSelf },
+                new TutorialStep { text = "Ini server cadangan. Kalau ada yang TERANCAM, isolasi sebelum ikut terenkripsi.",
+                                   target = () => TutorialGuide.Visible(serverContainer) },
+                new TutorialStep { text = "Sekarang klik tab Activity.",
+                                   target = () => R(tabs[2]), until = () => panels[2].activeSelf },
                 new TutorialStep { text = "Tab Activity menunjukkan pekerjaan IT Staff yang sedang berjalan beserta langkah-langkahnya.",
-                                   target = () => R(tabs[2]), enter = () => ShowTab(2) },
+                                   target = () => TutorialGuide.Visible(activityContainer) },
                 new TutorialStep { text = "Kotak-kotak ini adalah IT Staff. Setiap tindakan memakai satu staf yang sedang bebas.",
                                    target = () => R(staffContainer), enter = () => ShowTab(0) },
                 new TutorialStep { text = "Kekurangan staf? Sewa kontraktor dengan sisa uang dari Chapter 2.",
@@ -465,8 +469,14 @@ namespace Chapter3
 
             // Sebelum skor, jelaskan kenapa perusahaan rugi sebesar ini (juga saat pemulihan berhasil).
             Sfx.Play(game.Recovered ? Sfx.Correct : Sfx.Wrong);
-            popup.Show(game.Recovered ? "Pemulihan Berhasil - Laporan Kerugian" : "Pemulihan Gagal - Laporan Kerugian",
-                game.LossBreakdown(), "Lihat Skor", ShowSummary);
+            // Laporan bergambar; teks lengkap tetap ada di tombol "Rincian".
+            LossReportView view = null;
+            view = LossReportView.Show(game, () =>
+            {
+                view.SetVisible(false);
+                popup.Show(game.Recovered ? "Pemulihan Berhasil - Laporan Kerugian" : "Pemulihan Gagal - Laporan Kerugian",
+                    game.LossBreakdown(), "Kembali", () => view.SetVisible(true));
+            }, ShowSummary);
         }
 
         void ShowSummary()

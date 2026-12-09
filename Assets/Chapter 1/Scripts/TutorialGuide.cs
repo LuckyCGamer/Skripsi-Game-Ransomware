@@ -133,7 +133,11 @@ public class TutorialGuide : MonoBehaviour
         OverlayUI.Stretch(blocker.rectTransform);
         blocker.raycastTarget = true; // menahan klik ke UI chapter selama pemandu bicara
 
-        for (int i = 0; i < 4; i++) dims[i] = Corner(Img("dim", r, new Color(0.02f, 0.03f, 0.08f, 0.45f)));
+        for (int i = 0; i < 4; i++)
+        {
+            dims[i] = Corner(Img("dim", r, new Color(0.02f, 0.03f, 0.08f, 0.45f)));
+            dims[i].raycastTarget = true; // di langkah "lakukan" hanya bagian yang disorot yang bisa diklik
+        }
 
         var f = OverlayUI.Rect("frame", r);
         OverlayUI.Stretch(f);
@@ -304,7 +308,9 @@ public class TutorialGuide : MonoBehaviour
     // Tahan waktu hanya saat pemandu menjelaskan; langkah "lakukan" membiarkan permainan berjalan.
     void UpdateHold()
     {
-        bool want = Running && Current.until == null && !hidden;
+        // Waktu juga berhenti saat pemain diminta mengklik bagian UI (langkah "lakukan" bertarget);
+        // hanya langkah lobby (berjalan, mendekati benda) yang membiarkan waktu berjalan.
+        bool want = Running && !hidden && (Current.until == null || Current.target != null);
         if (want == holding) return;
         holding = want;
         if (want) TimeGate.Hold(); else TimeGate.Release();
@@ -416,7 +422,7 @@ public class TutorialGuide : MonoBehaviour
 
         // Latar gelap dengan lubang di bagian yang disorot.
         blocker.raycastTarget = explain;
-        if (explain && hole.HasValue)
+        if (hole.HasValue)
         {
             var h = Expand(hole.Value, Pad);
             Place(dims[0], 0, 0, size.x, h.yMin);

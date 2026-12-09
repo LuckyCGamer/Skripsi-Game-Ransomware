@@ -124,13 +124,13 @@ namespace Chapter2
                 new TutorialStep { text = "Di setiap kartu, pilih seberapa sering dicadangkan dan di mana cadangannya disimpan. " +
                                           "Perhatikan biaya, storage, dan berapa banyak data yang bisa hilang.",
                                    target = () => TutorialGuide.Visible(cardContainer) },
-                new TutorialStep { text = "Tab Shop: beli storage tambahan, rencana Disaster Recovery (DR) dan Incident Response (IR), " +
-                                          "serta perlengkapan lain.",
-                                   target = () => R(shopTab), enter = () => ShowTab(true) },
+                new TutorialStep { text = "Sekarang klik tab Shop. Di sana kamu bisa membeli storage tambahan, rencana " +
+                                          "Disaster Recovery (DR) dan Incident Response (IR), serta perlengkapan lain.",
+                                   target = () => R(shopTab), until = () => shopPanel.activeSelf },
                 new TutorialStep { text = "Pilih barang untuk melihat penjelasannya di sini. Untuk rencana DR dan IR ada tombol Baca Panduan.",
                                    target = () => R(shopDetail) },
                 new TutorialStep { text = "Kalau persiapan sudah selesai, tekan Finish. Keputusanmu di sini menentukan nasib data di Chapter 3!",
-                                   target = () => R(finishButton), enter = () => ShowTab(false) },
+                                   target = () => R(finishButton) },
                 new TutorialStep { text = "Tekan Esc kalau mau menjeda atau mengulang tutorial ini. Semangat!" },
             };
             TutorialGuide.Play("chapter2", steps, null, force);

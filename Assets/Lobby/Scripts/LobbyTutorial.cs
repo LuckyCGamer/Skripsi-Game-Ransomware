@@ -9,6 +9,13 @@ public static class LobbyTutorial
 {
     public const string Key = "lobby";
 
+    // Selama tutorial berjalan hanya benda yang sedang ditunjuk yang bisa dipakai (null = tidak ada).
+    static LobbyInteractable focus;
+    public static bool Allows(LobbyInteractable it) => !TutorialGuide.Running || it == focus;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => focus = null;
+
     public static void Play(bool force = false)
     {
         var player = Object.FindAnyObjectByType<LobbyPlayer>();
@@ -31,7 +38,7 @@ public static class LobbyTutorial
             new TutorialStep
             {
                 text = "Coba berjalan dengan tombol WASD atau tombol panah.",
-                enter = () => start = player.transform.position,
+                enter = () => { focus = null; start = player.transform.position; },
                 until = () => player && Vector2.Distance(player.transform.position, start) > 1.5f,
             },
         };
@@ -41,7 +48,7 @@ public static class LobbyTutorial
             {
                 text = "Bagus! Rak buku itu berisi buku tentang ransomware. Dekati rak buku, lalu tekan E untuk membacanya.",
                 worldTarget = () => shelf ? shelf.PromptPosition + arrowLift : (Vector3?)null,
-                enter = () => opened = false,
+                enter = () => { focus = shelf; opened = false; },
                 // Selesai setelah buku dibuka lalu ditutup lagi; pemandu bersembunyi selama buku terbuka.
                 until = () =>
                 {
@@ -64,6 +71,7 @@ public static class LobbyTutorial
         {
             text = "Sekarang dekati komputer di meja resepsionis, lalu tekan E untuk memulai Chapter 1. Semangat!",
             worldTarget = () => computer ? computer.PromptPosition + arrowLift : (Vector3?)null,
+            enter = () => focus = computer,
             until = () => !computer || !computer.CanInteract, // komputer mulai menyala
         });
 

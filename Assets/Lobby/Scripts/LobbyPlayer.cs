@@ -88,7 +88,7 @@ public class LobbyPlayer : MonoBehaviour
         Vector2 feet = transform.position;
         foreach (var it in interactables)
         {
-            if (!it || !it.isActiveAndEnabled || !it.CanInteract) continue;
+            if (!it || !it.isActiveAndEnabled || !it.CanInteract || !LobbyTutorial.Allows(it)) continue;
             float d = Vector2.Distance(feet, it.Point);
             if (d <= it.Radius && d < bestDist) { best = it; bestDist = d; }
         }

@@ -29,6 +29,7 @@ public class TutorialStep
 /// Setiap tutorial hanya tampil sekali (disimpan di PlayerPrefs) dan bisa diulang dari menu jeda.
 /// Waktu permainan berhenti selama pemandu sedang menjelaskan.
 /// </summary>
+[DefaultExecutionOrder(-1000)] // sebelum EventSystem, supaya pilihan tombol sudah dilepas saat Spasi/Enter dibaca
 public class TutorialGuide : MonoBehaviour
 {
     const string PrefPrefix = "tutorial_done_";
@@ -358,6 +359,11 @@ public class TutorialGuide : MonoBehaviour
             if (s.until()) Next();
             return;
         }
+        // Spasi/Enter juga "menekan" tombol UI yang terakhir diklik: lepaskan pilihan itu selama pemandu bicara
+        // supaya tombol chapter di belakang (misalnya Isolate System) tidak ikut tertekan.
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        if (!hidden && !PauseMenu.IsOpen && es && es.currentSelectedGameObject) es.SetSelectedGameObject(null);
+
         if (hidden || PauseMenu.IsOpen || Time.frameCount == shownFrame || !AdvancePressed()) return;
         if (typing)
         {

@@ -64,6 +64,8 @@ namespace Chapter3
         [SerializeField] string nextSceneName = "UI_final_result";
         [Tooltip("-1 = acak (berbeda dari permainan sebelumnya)")]
         [SerializeField] int forceVariation = -1;
+        [Tooltip("Acak urutan dan waktu penyebaran ransomware. Matikan untuk memakai skenario persis seperti asetnya")]
+        [SerializeField] bool randomizeSpread = true;
 
         const int MaxLogLines = 40;
         readonly List<string> log = new List<string>();
@@ -101,7 +103,8 @@ namespace Chapter3
             int variation = forceVariation >= 0
                 ? Mathf.Clamp(forceVariation, 0, database.scenarios.Length - 1)
                 : GameSession.PickChapter3Variation(database.scenarios.Length);
-            var scenario = database.scenarios[variation];
+            // Deskripsi dan sistem awal dari bank skenario; urutan dan waktu penyebaran diacak.
+            var scenario = randomizeSpread ? Chapter3Generator.Generate(database.scenarios, variation) : database.scenarios[variation];
             game = new Chapter3Game(database, scenario, records, readiness, UnityEngine.Random.Range(1, int.MaxValue));
             game.Logged += AddLog;
 

@@ -83,6 +83,8 @@ public class Chapter1Controller : MonoBehaviour
     [SerializeField] string nextSceneName = "Chapter 2";
     [Tooltip("-1 = acak (berbeda dari permainan sebelumnya)")]
     [SerializeField] int forceVariation = -1;
+    [Tooltip("Acak isi inbox dan daftar software dari semua skenario. Matikan untuk memakai satu skenario utuh")]
+    [SerializeField] bool randomizeContent = true;
 
     // ------------------------------------------------------------------ state
     Chapter1Scenario scenario;
@@ -106,7 +108,8 @@ public class Chapter1Controller : MonoBehaviour
         int index = forceVariation >= 0
             ? Mathf.Clamp(forceVariation, 0, database.scenarios.Length - 1)
             : GameSession.PickChapter1Variation(database.scenarios.Length);
-        scenario = database.scenarios[index];
+        // Kasus (laporan + penyebab) dari bank soal; email dan software lain dirakit acak.
+        scenario = randomizeContent ? Chapter1Generator.Generate(database.scenarios, index) : database.scenarios[index];
 
         ButtonTween.SetSound(tabEmail, Sfx.Tab);
         ButtonTween.SetSound(tabSoftware, Sfx.Tab);
@@ -188,6 +191,7 @@ public class Chapter1Controller : MonoBehaviour
             int idx = i;
             item.button.onClick.AddListener(() => SelectEmail(idx));
             SetSprite(item.avatar, scenario.emails[i].avatar);
+            FitInboxText(item);
             inboxItems.Add(item);
         }
 
@@ -200,6 +204,26 @@ public class Chapter1Controller : MonoBehaviour
         }
     }
 
+
+    // Nama pengirim satu baris (huruf mengecil bila panjang), subjek maksimal dua baris di bawahnya.
+    static void FitInboxText(EmailInboxItem item)
+    {
+        if (item.title)
+        {
+            item.title.textWrappingMode = TextWrappingModes.NoWrap;
+            item.title.enableAutoSizing = true;
+            item.title.fontSizeMin = 8;
+            item.title.fontSizeMax = 14;
+        }
+        if (item.subtitle)
+        {
+            item.subtitle.textWrappingMode = TextWrappingModes.Normal;
+            item.subtitle.enableAutoSizing = true;
+            item.subtitle.fontSizeMin = 7;
+            item.subtitle.fontSizeMax = 11;
+            item.subtitle.overflowMode = TextOverflowModes.Ellipsis;
+        }
+    }
     void BuildSoftwareList()
     {
         foreach (Transform child in softwareContainer)

@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc5b3dd5c3608f4eafb61872ec82382, type: 3}
+  m_Name: Chapter1Scenario_10_attachment_onenote
+  m_EditorClassIdentifier: Assembly-CSharp::Chapter1.Chapter1Scenario
+  id: attachment_onenote
+  incidentReport: "Sistem PT Maju Jaya telah dimasuki peretas.\n\nAntivirus di komputer Sari (Marketing) mendeteksi berkas <b>update.hta</b> berjalan dari folder AppData dan menghubungi server luar. Sari ingat sempat membuka sebuah undangan webinar lalu mengklik dua kali tombol \"Lihat Dokumen\" di dalamnya.\n\nPeriksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk."
+  correctMethod: 0
+  failHint: "Program berjalan setelah sebuah undangan dibuka dan tombol di dalamnya diklik dua kali. Periksa lampiran dengan ekstensi yang tidak biasa untuk undangan, seperti .one."
+  methodReason: "update.hta berjalan setelah Sari mengklik dua kali tombol di dalam undangan. Lampiran Undangan_Webinar.one adalah berkas OneNote yang menyembunyikan skrip berbahaya di balik gambar tombol \"Lihat Dokumen\"."
+  emails:
+  - senderName: "Panitia Webinar"
+    senderAddress: "event@digital-marketing-summit.org"
+    avatar: {fileID: 21300000, guid: ada8e309b353c96498183992bc5aa37e, type: 3}
+    subject: "Undangan Webinar Pemasaran Digital"
+    body: "Anda terpilih menjadi peserta webinar gratis. Buka undangan terlampir dan klik dua kali \"Lihat Dokumen\" untuk melihat jadwal."
+    attachmentName: "Undangan_Webinar.one"
+    attachmentSize: "1,6 MB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Undangan biasa tidak berupa berkas OneNote (.one) dan tidak perlu meminta klik dua kali pada tombol."
+  - senderName: "IT Helpdesk"
+    senderAddress: "helpdesk@ptmaju-support.com"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Kata Sandi Anda Kedaluwarsa Hari Ini"
+    body: "Kata sandi Anda kedaluwarsa hari ini. Ganti sekarang di {link} agar akun tidak terkunci."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "Ganti Kata Sandi"
+      targetUrl: "https://ptmaju-support.com/reset"
+      safe: 0
+      reason: "Saat di-hover, alamatnya ptmaju-support.com, bukan ptmaju.co.id."
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Domain ptmaju-support.com meniru helpdesk kantor dan memaksa mengganti kata sandi lewat tautan."
+  - senderName: "Sinta (Marketing)"
+    senderAddress: "sinta@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 6356ce670aac2db42b73662cdf9f0c2e, type: 3}
+    subject: "Brosur Produk Baru"
+    body: "Ini draf brosur produk baru. Tolong cek apakah harga sudah benar."
+    attachmentName: "Brosur_Produk.pdf"
+    attachmentSize: "2,1 MB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal dengan lampiran PDF biasa."
+  - senderName: "Tim HR"
+    senderAddress: "hr@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Foto Acara Ulang Tahun Kantor"
+    body: "Terima kasih sudah hadir! Foto-foto acara bisa dilihat di {link}."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "https://drive.ptmaju.co.id/foto-ultah"
+      targetUrl: "https://drive.ptmaju.co.id/foto-ultah"
+      safe: 1
+      reason: "Alamatnya terlihat langsung: subdomain resmi milik domain ptmaju.co.id."
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal dan tautannya menuju subdomain resmi kantor."
+  software:
+  - name: "Microsoft OneNote"
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
+    installedVersion: "2408"
+    latestVersion: "2408"
+    description: "Aplikasi catatan. Versi sudah terbaru."
+    status: 0
+  - name: "Adobe Photoshop"
+    icon: {fileID: 21300000, guid: 84d7394d0a99fca46b87f2ec7b09a886, type: 3}
+    installedVersion: "25.9"
+    latestVersion: "26.1"
+    description: "Aplikasi desain. Tersedia pembaruan perbaikan."
+    status: 1
+  - name: "MOVEit Transfer"
+    icon: {fileID: 21300000, guid: 739039218723dca44a70994edaa6a16f, type: 3}
+    installedVersion: "2023.0.1"
+    latestVersion: "2023.0.2"
+    description: "CVE-2023-34362: celah SQL injection memungkinkan penyerang mencuri berkas tanpa login."
+    status: 2
+  - name: "Canva"
+    icon: {fileID: 21300000, guid: 43123e0a35cb7bd4786a9e5ff45834fc, type: 3}
+    installedVersion: "1.92"
+    latestVersion: "1.92"
+    description: "Aplikasi desain daring. Versi sudah terbaru."
+    status: 0

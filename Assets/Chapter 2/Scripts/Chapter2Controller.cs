@@ -58,9 +58,22 @@ namespace Chapter2
         Chapter2Game game;
         ShopItemView selectedItem;
 
+        // Teks bar atas tetap satu baris dan mengecil bila tidak muat.
+        static void FitOneLine(TMP_Text t)
+        {
+            if (!t) return;
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.fontSizeMax = t.enableAutoSizing ? t.fontSizeMax : t.fontSize;
+            t.fontSizeMin = Mathf.Min(7f, t.fontSizeMax);
+            t.enableAutoSizing = true;
+        }
+
         void Start()
         {
             game = new Chapter2Game(database);
+            FitOneLine(moneyText);
+            FitOneLine(storageText);
 
             ButtonTween.SetSound(backupTab, Sfx.Tab);
             ButtonTween.SetSound(shopTab, Sfx.Tab);

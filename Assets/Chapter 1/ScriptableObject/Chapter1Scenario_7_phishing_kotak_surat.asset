@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc5b3dd5c3608f4eafb61872ec82382, type: 3}
+  m_Name: Chapter1Scenario_7_phishing_kotak_surat
+  m_EditorClassIdentifier: Assembly-CSharp::Chapter1.Chapter1Scenario
+  id: phishing_kotak_surat
+  incidentReport: "Sistem PT Maju Jaya telah dimasuki peretas.\n\nPukul 03:00, akun email milik Sinta (Marketing) mengirim ratusan email penipuan ke pelanggan. Log menunjukkan login <b>sah</b> memakai kata sandi Sinta dari perangkat baru di luar negeri. Antivirus di komputernya bersih.\n\nPeriksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk."
+  correctMethod: 1
+  failHint: "Akun email Sinta dipakai dengan kata sandi yang benar dari perangkat lain, artinya kata sandinya bocor. Cari email yang meminta login ulang dan arahkan kursor ke tautannya."
+  methodReason: "Akun Sinta dipakai login dengan kata sandi yang benar dan komputernya bersih, berarti kata sandinya dicuri. Email \"Kotak Surat Anda Hampir Penuh\" mengarahkan ke halaman login palsu di ptmaju-co-id.mail-upgrade.top."
+  emails:
+  - senderName: "Admin Email"
+    senderAddress: "postmaster@mail-upgrade.top"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Kotak Surat Anda Hampir Penuh"
+    body: "Kapasitas kotak surat Anda sudah 98%. Email baru akan ditolak dalam 24 jam.\n\nLogin ulang di {link} untuk menambah kapasitas secara gratis."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "Perbesar Kapasitas Kotak Surat"
+      targetUrl: "https://ptmaju-co-id.mail-upgrade.top/login"
+      safe: 0
+      reason: "Saat di-hover, alamatnya ptmaju-co-id.mail-upgrade.top. Nama ptmaju-co-id hanya bagian depan; domain sebenarnya mail-upgrade.top milik penyerang."
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Pengirim memakai domain mail-upgrade.top, bukan ptmaju.co.id, menakut-nakuti dengan batas waktu, dan meminta login ulang."
+  - senderName: "Sari (Marketing)"
+    senderAddress: "sari@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: db9087e18ea628f4d807235266c99ea3, type: 3}
+    subject: "Notulen Rapat Kampanye Desember"
+    body: "Halo tim, berikut notulen rapat kampanye kemarin. Mohon dicek bagian pembagian tugas."
+    attachmentName: "Notulen_Kampanye.docx"
+    attachmentSize: "88 KB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal, lampiran dokumen Word biasa tanpa makro, dan isinya sesuai pekerjaan tim."
+  - senderName: "ETLE Polri"
+    senderAddress: "notifikasi@etle-tilang.com"
+    avatar: {fileID: 21300000, guid: d5ed48b1fe2303f409f19df77640bf11, type: 3}
+    subject: "Bukti Pelanggaran Lalu Lintas"
+    body: "Kendaraan Anda tercatat melanggar lalu lintas. Unduh bukti foto pada lampiran dan bayar denda dalam 3 hari."
+    attachmentName: "Bukti_Pelanggaran.zip"
+    attachmentSize: "1,2 MB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Domain etle-tilang.com bukan situs resmi, dan lampiran .zip berisi program, bukan foto."
+  - senderName: "Tim HR"
+    senderAddress: "hr@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Undangan Gathering Akhir Tahun"
+    body: "Gathering akhir tahun diadakan Jumat depan di aula. Konfirmasi kehadiran di {link}."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "https://forms.ptmaju.co.id/gathering"
+      targetUrl: "https://forms.ptmaju.co.id/gathering"
+      safe: 1
+      reason: "Alamatnya terlihat langsung: subdomain resmi milik domain ptmaju.co.id."
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal dan tautannya menuju subdomain resmi ptmaju.co.id."
+  software:
+  - name: "Microsoft Edge"
+    icon: {fileID: 21300000, guid: 43123e0a35cb7bd4786a9e5ff45834fc, type: 3}
+    installedVersion: "131.0"
+    latestVersion: "131.0"
+    description: "Browser. Versi sudah terbaru."
+    status: 0
+  - name: "Notepad++"
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
+    installedVersion: "8.6.2"
+    latestVersion: "8.7.1"
+    description: "Editor teks. Tersedia pembaruan perbaikan."
+    status: 1
+  - name: "Jenkins"
+    icon: {fileID: 21300000, guid: 739039218723dca44a70994edaa6a16f, type: 3}
+    installedVersion: "2.441"
+    latestVersion: "2.442"
+    description: "CVE-2024-23897: celah pembacaan berkas memungkinkan penyerang membaca berkas rahasia di server."
+    status: 2
+  - name: "VLC Media Player"
+    icon: {fileID: 21300000, guid: 84d7394d0a99fca46b87f2ec7b09a886, type: 3}
+    installedVersion: "3.0.21"
+    latestVersion: "3.0.21"
+    description: "Pemutar video. Versi sudah terbaru."
+    status: 0

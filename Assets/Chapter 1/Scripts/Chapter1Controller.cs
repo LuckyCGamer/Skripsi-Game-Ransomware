@@ -332,6 +332,10 @@ public class Chapter1Controller : MonoBehaviour
 
         var mail = scenario.emails[selectedEmail];
         v.title.text = mail.subject;
+        // Subjek panjang mengecil (boleh dua baris) agar tetap di dalam kotak judul dan tidak menempel ke baris pengirim.
+        if (!v.title.enableAutoSizing) v.title.fontSizeMax = v.title.fontSize;
+        v.title.fontSizeMin = Mathf.Min(11f, v.title.fontSizeMax);
+        v.title.enableAutoSizing = true;
         v.senderName.text = mail.senderName;
         v.senderAddress.text = "<" + mail.senderAddress + ">";
         SetSprite(v.avatar, mail.avatar);
@@ -432,7 +436,18 @@ public class Chapter1Controller : MonoBehaviour
     {
         scanButton.interactable = !scanned;
         var scanLabel = scanButton.GetComponentInChildren<TMP_Text>();
-        if (scanLabel) scanLabel.text = scanned ? "Dipindai" : "Scan";
+        if (scanLabel)
+        {
+            scanLabel.text = scanned ? "Dipindai" : "Scan";
+            // Satu baris; "Dipindai" lebih panjang dari "Scan" sehingga hurufnya mengecil, bukan terpotong di tengah kata.
+            scanLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            if (!scanLabel.enableAutoSizing)
+            {
+                scanLabel.fontSizeMax = scanLabel.fontSize;
+                scanLabel.fontSizeMin = Mathf.Min(8f, scanLabel.fontSize);
+                scanLabel.enableAutoSizing = true;
+            }
+        }
 
         for (int i = 0; i < softwareEntries.Count; i++)
         {

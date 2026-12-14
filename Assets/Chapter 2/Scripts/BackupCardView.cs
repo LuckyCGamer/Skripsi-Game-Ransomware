@@ -59,7 +59,14 @@ namespace Chapter2
             foreach (T option in options)
             {
                 var button = Instantiate(optionPrefab, container);
-                button.GetComponentInChildren<TMP_Text>().text = label(option);
+                var text = button.GetComponentInChildren<TMP_Text>();
+                text.text = label(option);
+                // Satu baris; label panjang (mis. "Tidak Dicadangkan") mengecil agar tidak keluar dari tombol.
+                text.textWrappingMode = TextWrappingModes.NoWrap;
+                text.overflowMode = TextOverflowModes.Ellipsis;
+                text.fontSizeMax = text.enableAutoSizing ? text.fontSizeMax : text.fontSize;
+                text.fontSizeMin = Mathf.Min(7f, text.fontSizeMax);
+                text.enableAutoSizing = true;
                 button.onClick.AddListener(() => onClick(option));
                 buttons.Add(button);
             }

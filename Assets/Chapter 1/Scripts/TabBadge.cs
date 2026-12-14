@@ -63,7 +63,12 @@ public class TabBadge : MonoBehaviour
         badge.countText = text;
         badge.layout = tab.GetComponentInChildren<IconLabelCenter>(true);
         // Teks tab tetap satu baris; saat ruang dipakai tanda, auto size mengecilkan huruf, bukan memecah baris.
-        if (badge.layout && badge.layout.label) badge.layout.label.textWrappingMode = TextWrappingModes.NoWrap;
+        if (badge.layout && badge.layout.label)
+        {
+            badge.layout.label.textWrappingMode = TextWrappingModes.NoWrap;
+            // Beri ruang mengecil cukup jauh agar label panjang (mis. "Backup Protection") tidak masuk ke bawah tanda.
+            badge.layout.label.fontSizeMin = Mathf.Min(badge.layout.label.fontSizeMin, 7f);
+        }
         rt.gameObject.SetActive(false);
         return badge;
     }

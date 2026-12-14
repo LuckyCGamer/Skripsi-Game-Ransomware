@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc5b3dd5c3608f4eafb61872ec82382, type: 3}
+  m_Name: Chapter1Scenario_9_attachment_penawaran
+  m_EditorClassIdentifier: Assembly-CSharp::Chapter1.Chapter1Scenario
+  id: attachment_penawaran
+  incidentReport: "Sistem PT Maju Jaya telah dimasuki peretas.\n\nBerkas di komputer staf pengadaan (Fajar) tiba-tiba terkunci. Antivirus mencatat sebuah <b>shortcut (.lnk)</b> menjalankan PowerShell tersembunyi yang mengunduh program dari internet, tepat setelah Fajar membuka arsip penawaran harga.\n\nPeriksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk."
+  correctMethod: 0
+  failHint: "Program dijalankan oleh shortcut dari sebuah arsip yang dibuka. Periksa lampiran arsip (.zip), terutama yang diberi kata sandi agar tidak bisa dipindai antivirus."
+  methodReason: "Shortcut .lnk menjalankan PowerShell tepat setelah arsip penawaran dibuka. Lampiran Penawaran_Harga.zip dikunci kata sandi agar lolos pemindaian, dan isinya shortcut berbahaya yang menyamar sebagai dokumen."
+  emails:
+  - senderName: "PT Sumber Makmur"
+    senderAddress: "sales@sumbermakmur-supplier.net"
+    avatar: {fileID: 21300000, guid: 8190d327a5b3c2245b01dfee0b89e007, type: 3}
+    subject: "Penawaran Harga Terbaru"
+    body: "Berikut penawaran harga terbaru untuk kebutuhan kantor Anda. Arsip dikunci demi keamanan, kata sandinya: 2027."
+    attachmentName: "Penawaran_Harga.zip"
+    attachmentSize: "740 KB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Arsip yang dikunci kata sandi tidak bisa dipindai antivirus, dan domain pengirim bukan domain resmi PT Sumber Makmur."
+  - senderName: "Bank Mandiri"
+    senderAddress: "notifikasi@mandiri-verifikasi.xyz"
+    avatar: {fileID: 21300000, guid: 2d1f065395d40634094240834097068a, type: 3}
+    subject: "Akun Bank Anda Diblokir"
+    body: "Kami mendeteksi aktivitas mencurigakan. Akun Anda diblokir sementara. Buka blokir melalui {link}."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "Buka Blokir Akun"
+      targetUrl: "https://mandiri-verifikasi.xyz/unblock"
+      safe: 0
+      reason: "Saat di-hover, alamatnya mandiri-verifikasi.xyz, bukan domain resmi bank."
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Domain mandiri-verifikasi.xyz bukan domain resmi bank dan meminta data login."
+  - senderName: "Direktur Utama"
+    senderAddress: "direktur@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Kontrak Kerja Sama Distributor"
+    body: "Mohon dipelajari draf kontrak kerja sama terlampir sebelum rapat Kamis."
+    attachmentName: "Draf_Kontrak.pdf"
+    attachmentSize: "530 KB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal dengan lampiran PDF biasa."
+  - senderName: "Tim IT Support"
+    senderAddress: "it@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Info Parkir Kendaraan Baru"
+    body: "Mulai Senin, parkir motor dipindah ke basement 2. Kartu akses lama tetap berlaku."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal, tanpa lampiran dan tautan, tidak meminta data apa pun."
+  software:
+  - name: "LibreOffice"
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
+    installedVersion: "24.8"
+    latestVersion: "24.8"
+    description: "Aplikasi perkantoran. Versi sudah terbaru."
+    status: 0
+  - name: "Python"
+    icon: {fileID: 21300000, guid: 84d7394d0a99fca46b87f2ec7b09a886, type: 3}
+    installedVersion: "3.11.4"
+    latestVersion: "3.11.9"
+    description: "Bahasa pemrograman untuk skrip kantor. Tersedia pembaruan."
+    status: 1
+  - name: "Atlassian Confluence"
+    icon: {fileID: 21300000, guid: 739039218723dca44a70994edaa6a16f, type: 3}
+    installedVersion: "8.5.1"
+    latestVersion: "8.5.2"
+    description: "CVE-2023-22515: penyerang dapat membuat akun admin tanpa login."
+    status: 2
+  - name: "Google Drive"
+    icon: {fileID: 21300000, guid: 43123e0a35cb7bd4786a9e5ff45834fc, type: 3}
+    installedVersion: "97.0"
+    latestVersion: "97.0"
+    description: "Penyimpanan cloud. Versi sudah terbaru."
+    status: 0

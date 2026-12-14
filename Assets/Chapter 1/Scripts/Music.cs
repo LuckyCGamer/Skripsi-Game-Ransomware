@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Suara latar setiap area (Resources/Audio/Music): suasana tenang di menu dan lobby, kantor di Chapter 1-2,
-/// dan dengung tegang saat serangan di Chapter 3. Berganti dengan crossfade saat scene berganti dan
+/// Musik latar setiap area (Resources/Audio/Music): satu lagu untuk setiap scene: judul, lobby,
+/// Chapter 1 (investigasi), Chapter 2 (backup), Chapter 3 (serangan) dan hasil akhir. Berganti dengan crossfade saat scene berganti dan
 /// mengecil saat permainan dijeda. Volume mengikuti AudioListener.volume (pengaturan game).
 /// </summary>
 public class Music : MonoBehaviour
@@ -15,9 +15,11 @@ public class Music : MonoBehaviour
 
     static readonly Dictionary<string, string> Tracks = new Dictionary<string, string>
     {
-        { "StartScreen", "amb_lobby" }, { "Lobby", "amb_lobby" },
-        { "UI_chapter1_scenario", "amb_office" }, { "UI_chapter2_scenario", "amb_office" },
-        { "UI_chapter3_scenario", "amb_tense" }, { "UI_final_result", "amb_lobby" },
+        // Loop chiptune orisinal (dibuat dengan music-skill; proyek di D:\MusicSkill\projects).
+        // Setiap scene memiliki lagunya sendiri.
+        { "StartScreen", "music_title" }, { "Lobby", "music_lobby" },
+        { "UI_chapter1_scenario", "music_office" }, { "UI_chapter2_scenario", "music_chapter2" },
+        { "UI_chapter3_scenario", "music_tense" }, { "UI_final_result", "music_result" },
     };
 
     static Music instance;

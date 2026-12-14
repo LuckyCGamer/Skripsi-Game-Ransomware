@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fc5b3dd5c3608f4eafb61872ec82382, type: 3}
+  m_Name: Chapter1Scenario_8_phishing_gaji
+  m_EditorClassIdentifier: Assembly-CSharp::Chapter1.Chapter1Scenario
+  id: phishing_gaji
+  incidentReport: "Sistem PT Maju Jaya telah dimasuki peretas.\n\nRekening gaji tiga karyawan diganti lewat portal HR pada pukul 22:15. Perubahan itu dilakukan oleh akun Budi (HRD) yang login secara <b>sah</b>, padahal Budi sudah pulang. Tidak ada program asing di komputer Budi.\n\nPeriksa email, tautan, dan perangkat lunak perusahaan untuk menemukan cara peretas masuk."
+  correctMethod: 1
+  failHint: "Akun portal HR Budi dipakai dengan kata sandi yang benar, artinya kata sandinya bocor. Periksa tautan pendek di email: ketik alamatnya dengan tanda + untuk melihat tujuan aslinya."
+  methodReason: "Akun Budi dipakai login secara sah tanpa program asing, berarti kata sandinya dicuri. Email \"Pembaruan Kebijakan Cuti Karyawan\" memakai tautan pendek bit.ly yang ternyata menuju portal-ptmaju.web.app, halaman login palsu."
+  emails:
+  - senderName: "Portal HR"
+    senderAddress: "portal@ptmaju-hr.com"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Pembaruan Kebijakan Cuti Karyawan"
+    body: "Kebijakan cuti tahun depan sudah berubah. Semua staf HRD wajib membaca dan menyetujuinya hari ini melalui {link}."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "Baca Kebijakan Baru"
+      targetUrl: "https://bit.ly/4CutiHR"
+      safe: 0
+      reason: "Tautan pendek bit.ly; pratinjau bit.ly/4CutiHR+ menunjukkan tujuan portal-ptmaju.web.app, halaman login palsu yang meniru portal HR."
+      shortLinkDestination: "https://portal-ptmaju.web.app/login"
+      shortLinkPageTitle: "Portal HR PT Maju Jaya - Login"
+      shortLinkCreated: "2 hari yang lalu"
+      shortLinkClicks: 47
+    malicious: 1
+    reason: "Domain ptmaju-hr.com bukan domain kantor, dan tautan pendeknya menyembunyikan halaman login palsu."
+  - senderName: "PLN Tagihan Online"
+    senderAddress: "tagihan@pln-online.site"
+    avatar: {fileID: 21300000, guid: dd1e0ac577458584ebae95990b6d4058, type: 3}
+    subject: "Tagihan Listrik Kantor Membengkak"
+    body: "Tagihan listrik kantor bulan ini naik 300%. Rincian pemakaian ada di lampiran."
+    attachmentName: "Rincian_Tagihan.iso"
+    attachmentSize: "2,4 MB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 1
+    reason: "Domain pln-online.site bukan domain resmi PLN, dan lampiran .iso dipakai untuk menyelundupkan program."
+  - senderName: "Rudi (IT)"
+    senderAddress: "rudi@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 22c99946cc1a8f84c9d3d2a8eb88a9f0, type: 3}
+    subject: "Daftar Hadir Pelatihan Keamanan"
+    body: "Terlampir daftar hadir pelatihan keamanan siber minggu lalu. Yang belum hadir akan dijadwalkan ulang."
+    attachmentName: "Daftar_Hadir.xlsx"
+    attachmentSize: "64 KB"
+    link:
+      displayText: ""
+      targetUrl: ""
+      safe: 0
+      reason: ""
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal dengan lampiran spreadsheet biasa."
+  - senderName: "Tim HR"
+    senderAddress: "hr@ptmaju.co.id"
+    avatar: {fileID: 21300000, guid: 278f2a5badb1bd240aff737d887f6500, type: 3}
+    subject: "Survei Kepuasan Karyawan"
+    body: "Bantu kami menjadi lebih baik. Isi survei singkat di {link} (tidak perlu login)."
+    attachmentName: ""
+    attachmentSize: ""
+    link:
+      displayText: "https://survei.ptmaju.co.id"
+      targetUrl: "https://survei.ptmaju.co.id"
+      safe: 1
+      reason: "Alamatnya terlihat langsung: subdomain resmi milik domain ptmaju.co.id."
+      shortLinkDestination: ""
+      shortLinkPageTitle: ""
+      shortLinkCreated: ""
+      shortLinkClicks: 0
+    malicious: 0
+    reason: "Pengirim internal, tidak meminta kata sandi, dan tautannya menuju subdomain resmi."
+  software:
+  - name: "Microsoft Outlook"
+    icon: {fileID: 21300000, guid: 8f258b6223e927e4f8ed995df0e5e70f, type: 3}
+    installedVersion: "2408"
+    latestVersion: "2408"
+    description: "Aplikasi email. Versi sudah terbaru."
+    status: 0
+  - name: "Java Runtime"
+    icon: {fileID: 21300000, guid: 2ed2f32c623579a46ba1f07700fec1fa, type: 3}
+    installedVersion: "8u381"
+    latestVersion: "8u431"
+    description: "Komponen pendukung aplikasi. Tersedia pembaruan keamanan."
+    status: 1
+  - name: "FortiGate FortiOS"
+    icon: {fileID: 21300000, guid: a6a08e7340d7d374191499adf80ea4e4, type: 3}
+    installedVersion: "7.0.12"
+    latestVersion: "7.0.14"
+    description: "CVE-2024-21762: celah pada SSL VPN memungkinkan penyerang menjalankan perintah tanpa login."
+    status: 2
+  - name: "Microsoft OneDrive"
+    icon: {fileID: 21300000, guid: 43123e0a35cb7bd4786a9e5ff45834fc, type: 3}
+    installedVersion: "24.201"
+    latestVersion: "24.201"
+    description: "Penyimpanan cloud. Versi sudah terbaru."
+    status: 0

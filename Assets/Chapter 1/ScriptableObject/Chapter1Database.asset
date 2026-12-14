@@ -19,6 +19,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38eb070ac16a3d74fb398a9a4385f30d, type: 2}
   - {fileID: 11400000, guid: 8a035778dceca354c9bacf1b8191cb6c, type: 2}
   - {fileID: 11400000, guid: 7c283e9d3169dea4a929db68a1a91ab9, type: 2}
+  - {fileID: 11400000, guid: e0ff459f64634fc7af609db5e72f0285, type: 2}
+  - {fileID: 11400000, guid: a7958b21e62c48258ffdddefa35e5562, type: 2}
+  - {fileID: 11400000, guid: 2a812ef24032491aac077de016647e7c, type: 2}
+  - {fileID: 11400000, guid: c1e1e7d4f3fb428da84c67629bdacf4a, type: 2}
+  - {fileID: 11400000, guid: ad5e9f6df97844788d33c8fd5d097f5f, type: 2}
+  - {fileID: 11400000, guid: 70d4431b9910492a95e0b52239330f60, type: 2}
   methodOptions:
   - method: 0
     label: Karyawan membuka lampiran email yang berisi malware

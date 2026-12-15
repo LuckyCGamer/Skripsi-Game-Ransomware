@@ -88,7 +88,11 @@ public class BookReader : MonoBehaviour
             cover.targetGraphic.color = b.coverColor;
             var texts = cover.GetComponentsInChildren<TMP_Text>(true);
             texts[0].text = b.title;
-            if (texts.Length > 1) texts[1].text = b.subtitle;
+            if (texts.Length > 1)
+            {
+                texts[1].text = b.subtitle;
+                texts[1].margin = new Vector4(8f, 0f, 8f, 0f); // jarak dari tepi bidang sampul
+            }
             var captured = b;
             cover.onClick.AddListener(() => ShowBook(captured));
             covers.Add(cover);

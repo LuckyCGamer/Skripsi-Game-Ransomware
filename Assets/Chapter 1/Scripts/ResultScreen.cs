@@ -18,6 +18,8 @@ public class ResultScreen : MonoBehaviour
     {
         public string name;
         public int score, max;
+        /// <summary>Aturan nilai singkat di samping nama (opsional), mis. "harus tepat semua".</summary>
+        public string rule;
     }
 
     public class Item
@@ -42,8 +44,8 @@ public class ResultScreen : MonoBehaviour
         public void Add(bool correct, string category, string title, string detail) =>
             items.Add(new Item { correct = correct, category = category, title = title, detail = detail });
 
-        public void AddCategory(string name, int score, int max) =>
-            categories.Add(new Category { name = name, score = score, max = max });
+        public void AddCategory(string name, int score, int max, string rule = null) =>
+            categories.Add(new Category { name = name, score = score, max = max, rule = rule });
     }
 
     [SerializeField] GameObject root;
@@ -243,7 +245,8 @@ public class ResultScreen : MonoBehaviour
             var row = categoryRows[i].transform;
             float r = cat.max > 0 ? (float)cat.score / cat.max : 0f;
             Color rc = r >= 0.999f ? goodColor : r > 0f ? midColor : badColor;
-            row.Find("name").GetComponent<TMP_Text>().text = cat.name;
+            row.Find("name").GetComponent<TMP_Text>().text = string.IsNullOrEmpty(cat.rule)
+                ? cat.name : $"{cat.name} <size=80%><color=#6B7390>({cat.rule})</color></size>";
             row.Find("value").GetComponent<TMP_Text>().text =
                 $"<color=#{ColorUtility.ToHtmlStringRGB(rc)}>{Mathf.RoundToInt(cat.score * k)}</color> / {cat.max}";
             var fill = (RectTransform)row.Find("bar/fill");
@@ -272,8 +275,25 @@ public class ResultScreen : MonoBehaviour
             UITween.Appear(card.transform, Mathf.Min(n - 1, 8) * 0.05f); // kartu muncul berurutan
         }
         for (int i = n; i < itemCards.Count; i++) itemCards[i].SetActive(false);
+        SpaceLongTitles(n);
         emptyText.gameObject.SetActive(n == 0);
         emptyText.text = correct ? "Belum ada keputusan yang benar." : "Tidak ada kesalahan. Sempurna!";
         listScroll.verticalNormalizedPosition = 1f;
+    }
+
+    /// <summary>Judul dua baris: rapatkan barisnya dan beri jarak ke penjelasan supaya tidak menempel.</summary>
+    void SpaceLongTitles(int count)
+    {
+        var container = (RectTransform)itemContainer;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(container); // lebar kartu harus sudah benar untuk menghitung baris
+        for (int i = 0; i < count; i++)
+        {
+            var title = itemCards[i].transform.Find("title").GetComponent<TMP_Text>();
+            var detail = itemCards[i].transform.Find("detail").GetComponent<TMP_Text>();
+            title.lineSpacing = -15f;
+            title.ForceMeshUpdate();
+            detail.margin = new Vector4(0f, title.textInfo.lineCount > 1 ? 6f : 0f, 0f, 0f);
+        }
+        LayoutRebuilder.ForceRebuildLayoutImmediate(container);
     }
 }

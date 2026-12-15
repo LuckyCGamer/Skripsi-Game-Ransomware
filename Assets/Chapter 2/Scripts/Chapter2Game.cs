@@ -33,6 +33,7 @@ namespace Chapter2
     /// Aturan Chapter 2 (Gambar 3.8), tanpa UI:
     ///   Pilih berkas/sistem penting (+30), frekuensi (4 jam +25 / 24 jam +10), pemilihan selesai (+15),
     ///   lokasi (berbeda/offsite +20 / terhubung +5), DR dan IR (+10). Storage dan uang tidak cukup: -5.
+    /// Poin frekuensi dan lokasi sebanding dengan jumlah berkas penting yang dicadangkan (mis. 1 dari 3 = sepertiga).
     /// Item kesiapan (pelatihan, monitoring, infrastruktur DR) tidak memberi poin, tetapi membantu pada Chapter 3.
     /// </summary>
     public class Chapter2Game
@@ -177,11 +178,20 @@ namespace Chapter2
                 r.Add(ok, "Pilih berkas penting", $"{c.file.displayName} {(ok ? action : "seharusnya " + action)}", c.file.reason);
             }
 
-            // Frekuensi dan lokasi memakai pilihan terendah di antara berkas yang dicadangkan.
-            int frequency = backedUp.Count > 0 ? backedUp.Min(c => c.frequency.points) : 0;
+            // Frekuensi dan lokasi memakai pilihan terendah di antara berkas yang dicadangkan, lalu dikalikan
+            // bagian berkas penting yang dicadangkan. Tanpa ini, mencadangkan satu berkas saja memberi nilai penuh.
+            int importantTotal = Choices.Count(c => c.file.isImportant);
+            int importantDone = backedUp.Count(c => c.file.isImportant);
+            int Covered(int points) => importantTotal > 0 ? Mathf.RoundToInt((float)points * importantDone / importantTotal) : points;
+            bool partial = importantDone < importantTotal;
+            string coverageRule = partial ? $"{importantDone} dari {importantTotal} berkas penting" : "dari pilihan terendah";
+            string coverageNote = partial
+                ? $"   Nilai dihitung untuk {importantDone} dari {importantTotal} berkas penting yang dicadangkan.\n" : "";
+
+            int frequency = backedUp.Count > 0 ? Covered(backedUp.Min(c => c.frequency.points)) : 0;
             int frequencyMax = Max(c => c.file.frequencyOptions.Select(o => o.points));
             score += frequency;
-            s.Append($"<b>2. Frekuensi pencadangan: {frequency}/{frequencyMax}</b>\n");
+            s.Append($"<b>2. Frekuensi pencadangan: {frequency}/{frequencyMax}</b>\n{coverageNote}");
             foreach (var c in backedUp)
             {
                 var best = c.file.frequencyOptions.OrderByDescending(o => o.points).First();
@@ -207,10 +217,10 @@ namespace Chapter2
             if (done == 0)
                 r.Add(false, "Pemilihan berkas", "Pemilihan berkas belum lengkap", "Tidak ada berkas yang dicadangkan, sehingga tidak ada data yang bisa dipulihkan.");
 
-            int location = backedUp.Count > 0 ? backedUp.Min(c => c.storage.points) : 0;
+            int location = backedUp.Count > 0 ? Covered(backedUp.Min(c => c.storage.points)) : 0;
             int locationMax = Max(c => c.file.storageOptions.Select(o => o.points));
             score += location;
-            s.Append($"<b>4. Lokasi server cadangan: {location}/{locationMax}</b>\n");
+            s.Append($"<b>4. Lokasi server cadangan: {location}/{locationMax}</b>\n{coverageNote}");
             foreach (var c in backedUp)
             {
                 var best = c.file.storageOptions.OrderByDescending(o => o.points).First();
@@ -255,11 +265,11 @@ namespace Chapter2
             r.total = total;
             r.penalty = penalty;
             r.penaltyLabel = $"Anggaran tidak cukup {noBudgetCount}x";
-            r.AddCategory("Pilih berkas penting", selection, SelectionPoints);
-            r.AddCategory("Frekuensi pencadangan", frequency, frequencyMax);
+            r.AddCategory("Pilih berkas penting", selection, SelectionPoints, "harus tepat semua");
+            r.AddCategory("Frekuensi pencadangan", frequency, frequencyMax, coverageRule);
             r.AddCategory("Pemilihan berkas selesai", done, SelectionDonePoints);
-            r.AddCategory("Lokasi server cadangan", location, locationMax);
-            r.AddCategory("Rencana DR dan IR", plan, PlanPoints);
+            r.AddCategory("Lokasi server cadangan", location, locationMax, coverageRule);
+            r.AddCategory("Rencana DR dan IR", plan, PlanPoints, "harus keduanya");
             if (extras.Count > 0) r.note = "Kesiapan tambahan: " + string.Join(", ", extras);
             s.Append($"\n<b>Total Chapter 2: {total} / 100</b>");
             summary = s.ToString();

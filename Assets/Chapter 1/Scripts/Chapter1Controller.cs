@@ -656,10 +656,10 @@ public class Chapter1Controller : MonoBehaviour
         GameSession.Chapter1Summary = body;
 
         var report = new ResultScreen.Report { total = total, penalty = penalty, penaltyLabel = $"Kesimpulan salah {wrongConclusions}x" };
-        report.AddCategory("Periksa email dan lampiran", emailScore, EmailPoints);
-        report.AddCategory("Analisis tautan di email", linkScore, LinkPoints);
-        report.AddCategory("Periksa perangkat lunak", checkScore, SoftwareCheckPoints);
-        report.AddCategory("Identifikasi celah keamanan", vulnScore, VulnerabilityPoints);
+        report.AddCategory("Periksa email dan lampiran", emailScore, EmailPoints, "harus tepat semua");
+        report.AddCategory("Analisis tautan di email", linkScore, LinkPoints, "harus tepat semua");
+        report.AddCategory("Periksa perangkat lunak", checkScore, SoftwareCheckPoints, "harus tepat semua");
+        report.AddCategory("Identifikasi celah keamanan", vulnScore, VulnerabilityPoints, "harus tepat semua");
         report.items.AddRange(items);
         GameSession.Chapter1Report = report;
 

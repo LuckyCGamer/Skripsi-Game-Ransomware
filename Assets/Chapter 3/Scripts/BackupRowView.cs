@@ -23,6 +23,12 @@ namespace Chapter3
 
         public BackupEntry Entry { get; private set; }
 
+        void Awake()
+        {
+            OverlayUI.FitOneLine(verifyButton.GetComponentInChildren<TMP_Text>(true));
+            OverlayUI.FitOneLine(restoreButton.GetComponentInChildren<TMP_Text>(true));
+        }
+
         /// <summary>Hijau: terverifikasi. Kuning: perlu diverifikasi. Merah: gagal, rusak, atau terenkripsi.</summary>
         public void Refresh(BackupEntry entry, SystemState s, Chapter3Game game)
         {

@@ -72,6 +72,16 @@ public static class OverlayUI
         return t;
     }
 
+    /// <summary>Jaga teks tombol tetap satu baris; huruf mengecil bila labelnya tidak muat.</summary>
+    public static void FitOneLine(TMP_Text t, float minSize = 7f)
+    {
+        if (!t) return;
+        if (!t.enableAutoSizing) t.fontSizeMax = t.fontSize;
+        t.fontSizeMin = Mathf.Min(minSize, t.fontSizeMax);
+        t.enableAutoSizing = true;
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+    }
+
     public static Button Button(Transform parent, string label, Action onClick, float fontSize = 16f)
     {
         var skin = UISkin.Get();

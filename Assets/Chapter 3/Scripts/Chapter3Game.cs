@@ -609,9 +609,9 @@ namespace Chapter3
             r.penalty = penalty;
             r.penaltyLabel = "Pemulihan gagal";
             r.AddCategory("Aktifkan rencana IR", response, ResponsePoints);
-            r.AddCategory("Isolasi sistem terinfeksi", isolation, IsolationPoints);
+            r.AddCategory("Isolasi sistem terinfeksi", isolation, IsolationPoints, "harus semua");
             r.AddCategory("Prioritas pemulihan", priority, PriorityPoints);
-            r.AddCategory("Pulihkan data dari cadangan", restore, RestorePoints);
+            r.AddCategory("Pulihkan data dari cadangan", restore, RestorePoints, "harus semua");
             r.note = $"Kerugian perusahaan: {Chapter3Controller.Rupiah(CalculateLoss())}" +
                      (Contractors > 0 ? $"\nBiaya kontraktor: {Chapter3Controller.Rupiah(ContractorCost)}" : "");
             s.Append($"\n<b>Total Chapter 3: {total} / 100</b>");

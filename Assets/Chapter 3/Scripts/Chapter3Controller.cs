@@ -62,10 +62,8 @@ namespace Chapter3
         [SerializeField] ResultScreen resultScreen;
         ResultScreen.Report report;
         [SerializeField] string nextSceneName = "UI_final_result";
-        [Tooltip("-1 = acak (berbeda dari permainan sebelumnya)")]
-        [SerializeField] int forceVariation = -1;
-        [Tooltip("Acak urutan dan waktu penyebaran ransomware. Matikan untuk memakai skenario persis seperti asetnya")]
-        [SerializeField] bool randomizeSpread = true;
+        [Tooltip("0 = serangan baru setiap permainan. Isi angka lain untuk mengulang serangan yang sama saat menguji (angkanya tampil di Console)")]
+        [SerializeField] int forceSeed;
 
         const int MaxLogLines = 40;
         readonly List<string> log = new List<string>();
@@ -95,17 +93,26 @@ namespace Chapter3
             var readiness = new Readiness
             {
                 hasIncidentResponse = standalone || GameSession.Chapter2HasIncidentResponse,
+                hasDisasterRecovery = standalone || GameSession.Chapter2HasDisasterRecovery,
                 hasTraining = !standalone && GameSession.Chapter2HasTraining,
                 detectMinutes = standalone ? -1 : GameSession.Chapter2DetectMinutes,
                 restoreMultiplier = standalone ? 1f : GameSession.Chapter2RestoreMultiplier,
                 money = standalone ? database.testMoney : GameSession.Chapter2MoneyLeft,
+                hasPrevention = GameSession.Chapter1Score >= 0,
+                keptPhishing = GameSession.Chapter1KeptPhishing,
+                openFlaw = GameSession.Chapter1OpenFlaw,
+                oldSoftware = GameSession.Chapter1OldSoftware,
+                otherMistakes = GameSession.Chapter1OtherMistakes,
             };
-            int variation = forceVariation >= 0
-                ? Mathf.Clamp(forceVariation, 0, database.scenarios.Length - 1)
-                : GameSession.PickChapter3Variation(database.scenarios.Length);
-            // Deskripsi dan sistem awal dari bank skenario; urutan dan waktu penyebaran diacak.
-            var scenario = randomizeSpread ? Chapter3Generator.Generate(database.scenarios, variation) : database.scenarios[variation];
-            game = new Chapter3Game(database, scenario, records, readiness, UnityEngine.Random.Range(1, int.MaxValue));
+            // Serangan dan riwayat cadangan sepenuhnya acak dari satu angka (seed).
+            int seed = forceSeed != 0 ? forceSeed : UnityEngine.Random.Range(1, int.MaxValue);
+            var attack = Chapter3Generator.Generate(database, Chapter3Game.DetectMinuteFor(database, readiness),
+                s => s.backupSource && records.Any(r => r.fileName == s.backupSource.displayName && r.isBackedUp && r.intervalHours > 0),
+                new System.Random(seed), forceSeed != 0 ? null : GameSession.LastChapter3Opening,
+                !string.IsNullOrEmpty(readiness.keptPhishing), Chapter3Game.SpreadFactorFor(database, readiness));
+            GameSession.LastChapter3Opening = attack.Opening;
+            Debug.Log($"Chapter 3: serangan acak, seed {seed}");
+            game = new Chapter3Game(database, attack, records, readiness, seed);
             game.Logged += AddLog;
 
             for (int i = 0; i < tabs.Length; i++)
@@ -129,10 +136,23 @@ namespace Chapter3
             var encrypted = game.Systems.Where(s => s.isInfected).Select(s => s.data.displayName);
             TutorialGuide.SetReplay(() => { if (running && !popup.IsOpen) PlayTutorial(true); });
             popup.Show("Chapter 3 - Serangan Ransomware",
-                scenario.attackDescription +
-                $"\n\nSerangan dimulai jam {Chapter3Game.Clock(game.AttackAbs)} dan baru terdeteksi <b>{game.DetectMinute} menit</b> kemudian. " +
+                $"Pesan tebusan muncul di komputer PT Maju Jaya! Serangan dimulai jam {Chapter3Game.Clock(game.AttackAbs)} dan baru terdeteksi <b>{game.DetectMinute} menit</b> kemudian. " +
                 $"Sudah terenkripsi: <b>{string.Join(", ", encrypted)}</b>.\n\n" + database.introduction,
-                "Tangani Serangan", AskResponse);
+                "Tangani Serangan", () => ShowCarriedEffects(!standalone));
+        }
+
+        /// <summary>Sebelum bertindak, tunjukkan apa yang dibawa dari chapter sebelumnya dan efeknya pada serangan ini.</summary>
+        void ShowCarriedEffects(bool fromChapter2)
+        {
+            string List(string heading, IEnumerable<(bool ok, string title, string detail)> items)
+            {
+                var lines = items.Select(x => $"- <color={(x.ok ? "#1d7a32" : "#b42318")}><b>{x.title}.</b></color> {x.detail}").ToList();
+                return lines.Count == 0 ? "" : $"<b>{heading}</b>\n{string.Join("\n", lines)}";
+            }
+            var parts = new[] { List("Dari Chapter 1", game.Prevention()), fromChapter2 ? List("Dari Chapter 2", game.Preparation()) : "" }
+                .Where(x => x.Length > 0).ToList();
+            if (parts.Count == 0) AskResponse();
+            else popup.Show("Akibat Keputusanmu", string.Join("\n\n", parts), "Lanjut", AskResponse);
         }
 
         void Update()
@@ -141,7 +161,7 @@ namespace Chapter3
             if (!running || popup.IsOpen) return;
             game.Tick(Time.deltaTime);
             Refresh();
-            if (game.Finished && game.Activities.Count == 0) ShowResult();
+            if (game.Finished && game.Activities.Count == 0) AskLeak();
         }
 
         // ------------------------------------------------------------------ tampilan
@@ -153,8 +173,8 @@ namespace Chapter3
                 var card = Instantiate(systemCardPrefab, systemContainer);
                 card.Show(s);
                 card.backupsButton.onClick.AddListener(() => OpenBackups(s));
-                card.isolateButton.onClick.AddListener(() => { game.Isolate(s); Refresh(); });
-                card.reconnectButton.onClick.AddListener(() => { game.Reconnect(s); Refresh(); });
+                card.isolateButton.onClick.AddListener(() => { if (!CancelRunning(ActivityKind.Isolate, s)) game.Isolate(s); Refresh(); });
+                card.reconnectButton.onClick.AddListener(() => { if (!CancelRunning(ActivityKind.Reconnect, s)) game.Reconnect(s); Refresh(); });
                 systemCards.Add(card);
             }
 
@@ -163,7 +183,7 @@ namespace Chapter3
             {
                 var card = Instantiate(serverCardPrefab, serverContainer);
                 card.Show(s.data);
-                card.isolateButton.onClick.AddListener(() => { game.Isolate(s); Refresh(); });
+                card.isolateButton.onClick.AddListener(() => { if (!CancelRunning(ActivityKind.Isolate, s)) game.Isolate(s); Refresh(); });
                 serverCards.Add(card);
             }
 
@@ -171,6 +191,22 @@ namespace Chapter3
 
             HideSamples(activityContainer);
             HideSamples(staffContainer);
+        }
+
+        void CancelActivity(Activity a)
+        {
+            game.Cancel(a);
+            Sfx.Play(Sfx.ActivityCancel);
+            Refresh();
+        }
+
+        /// <summary>Tombol yang aktivitasnya sedang berjalan berfungsi sebagai tombol "Batal". True = klik sudah ditangani.</summary>
+        bool CancelRunning(ActivityKind kind, object target)
+        {
+            var a = game.Running(kind, target);
+            if (a == null) return false;
+            if (a.CancelReady) CancelActivity(a);
+            return true;
         }
 
         void ShowTab(int index)
@@ -207,7 +243,7 @@ namespace Chapter3
             if (currentTab == BackupTab) seenEncrypted = encrypted;
             if (currentTab == ActivityTab) seenFinished = finished;
 
-            int infected = game.ResponseActivated ? game.Systems.Count(s => s.isInfected && s.outcome == Outcome.None) : 0;
+            int infected = game.ResponseActivated ? game.Systems.Count(s => s.dormant || s.NeedsRestore || (s.outcome == Outcome.Failed && !s.isolated)) : 0;
             int[] counts = new int[tabs.Length];
             if (FileTab < counts.Length) counts[FileTab] = infected;
             if (BackupTab < counts.Length) counts[BackupTab] = encrypted - seenEncrypted + game.Servers.Count(s => game.ThreatLevel(s, out _) == 2 && !s.busy);
@@ -217,7 +253,7 @@ namespace Chapter3
 
         void Refresh()
         {
-            for (int i = 0; i < systemCards.Count; i++) systemCards[i].Refresh(game.Systems[i], game.ResponseActivated);
+            for (int i = 0; i < systemCards.Count; i++) systemCards[i].Refresh(game.Systems[i], game, game.ResponseActivated, game.DormantMinutesLeft(game.Systems[i]));
             bool newThreat = false;
             for (int i = 0; i < serverCards.Count; i++) newThreat |= serverCards[i].Refresh(game.Servers[i], game);
             if (newThreat) Sfx.Play(Sfx.Alarm);
@@ -236,7 +272,8 @@ namespace Chapter3
 
             timeText.text = Chapter3Game.Clock(game.AttackAbs + Mathf.FloorToInt(game.AttackMinutes));
             containmentImage.color = game.Contained ? containedColor : uncontainedColor;
-            containmentText.text = game.Contained ? "Contained" : "Not Contained";
+            containmentText.text = game.Contained ? "Terkendali" : "Belum Terkendali";
+            OverlayUI.FitOneLine(containmentText);
             if (shownContained.HasValue && shownContained != game.Contained)
             {
                 // Terkendali: berdenyut. Tidak terkendali lagi: bergetar sebagai peringatan.
@@ -272,7 +309,7 @@ namespace Chapter3
             while (activityRows.Count < total)
             {
                 var row = Instantiate(activityRowPrefab, activityContainer);
-                row.cancelRequested = a => { game.Cancel(a); Sfx.Play(Sfx.ActivityCancel); Refresh(); };
+                row.cancelRequested = CancelActivity;
                 activityRows.Add(row);
             }
             for (int i = 0; i < activityRows.Count; i++)
@@ -333,8 +370,8 @@ namespace Chapter3
             while (backupRows.Count < entries.Count)
             {
                 var row = Instantiate(backupRowPrefab, backupRowContainer);
-                row.verifyButton.onClick.AddListener(() => { game.Verify(selectedSystem, row.Entry); Refresh(); });
-                row.restoreButton.onClick.AddListener(() => AskRestore(selectedSystem, row.Entry));
+                row.verifyButton.onClick.AddListener(() => { if (!CancelRunning(ActivityKind.Verify, row.Entry)) game.Verify(selectedSystem, row.Entry); Refresh(); });
+                row.restoreButton.onClick.AddListener(() => { if (!CancelRunning(ActivityKind.Restore, row.Entry)) AskRestore(selectedSystem, row.Entry); });
                 backupRows.Add(row);
             }
             for (int i = 0; i < backupRows.Count; i++)
@@ -378,8 +415,8 @@ namespace Chapter3
         void ChooseResponse(ResponseOption option)
         {
             string feedback = game.ChooseResponse(option);
-            AddLog(game.ResponseActivated ? "Rencana Incident Response diaktifkan. Sistem terinfeksi teridentifikasi."
-                                          : "Penanganan berjalan tanpa rencana Incident Response.");
+            AddLog(game.ResponseActivated ? "Rencana IR diaktifkan. Sistem terinfeksi teridentifikasi."
+                                          : "Penanganan berjalan tanpa rencana IR.");
             Refresh();
             // Sebelum jam berjalan, resepsionis memandu cara menangani serangan (sekali).
             popup.Show(game.ResponseActivated ? "Rencana IR Aktif" : "Tanpa Rencana IR", feedback, "Lanjut",
@@ -393,20 +430,27 @@ namespace Chapter3
             var steps = new[]
             {
                 new TutorialStep { text = "Tenang, waktu berhenti selama aku bicara. Aku jelaskan cara menangani serangan ini." },
-                new TutorialStep { text = "Tab File berisi sistem-sistem perusahaan beserta statusnya.",
+                new TutorialStep { text = "Tab Sistem berisi sistem-sistem perusahaan beserta statusnya.",
                                    target = () => R(tabs[0]), enter = () => ShowTab(0) },
-                new TutorialStep { text = "Tekan Isolate pada sistem yang terinfeksi agar ransomware tidak menyebar. Setelah serangan " +
-                                          "terkendali, tekan Backups untuk memeriksa dan memulihkan cadangannya.",
+                new TutorialStep { text = "Tekan Isolasi Sistem pada sistem TERINFEKSI. Yang MENCURIGAKAN juga, sebelum ikut terenkripsi! Setelah " +
+                                          "terkendali, tekan Cadangan untuk memeriksa dan memulihkan cadangannya.",
                                    target = () => TutorialGuide.Visible(systemContainer) },
-                new TutorialStep { text = "Klik tab Backup Protection untuk melihat server cadangan.",
+                new TutorialStep { text = "Sistem yang masih sehat jangan diisolasi, karena perusahaan rugi selama sistem itu terputus. Kalau " +
+                                          "terlanjur, tekan Sambungkan Lagi.",
+                                   target = () => TutorialGuide.Visible(systemContainer) },
+                new TutorialStep { text = game.ShowsRto
+                                       ? "RTO adalah batas waktu sistem boleh berhenti. Pulihkan dulu yang RTO-nya paling pendek!"
+                                       : "Baca keterangan tiap sistem. Pulihkan dulu yang paling dibutuhkan perusahaan!",
+                                   target = () => TutorialGuide.Visible(systemContainer) },
+                new TutorialStep { text = "Klik tab Server Cadangan untuk melihat server cadangan.",
                                    target = () => R(tabs[1]), until = () => panels[1].activeSelf },
-                new TutorialStep { text = "Ini server cadangan. Kalau ada yang TERANCAM, isolasi sebelum ikut terenkripsi.",
+                new TutorialStep { text = "Ini server cadangan. Kalau ada yang TERANCAM, isolasi sebelum cadanganmu ikut terenkripsi.",
                                    target = () => TutorialGuide.Visible(serverContainer) },
-                new TutorialStep { text = "Sekarang klik tab Activity.",
+                new TutorialStep { text = "Sekarang klik tab Aktivitas.",
                                    target = () => R(tabs[2]), until = () => panels[2].activeSelf },
-                new TutorialStep { text = "Tab Activity menunjukkan pekerjaan IT Staff yang sedang berjalan beserta langkah-langkahnya.",
+                new TutorialStep { text = "Tab Aktivitas menunjukkan pekerjaan staf IT yang sedang berjalan beserta langkah-langkahnya.",
                                    target = () => TutorialGuide.Visible(activityContainer) },
-                new TutorialStep { text = "Kotak-kotak ini adalah IT Staff. Setiap tindakan memakai satu staf yang sedang bebas.",
+                new TutorialStep { text = "Kotak-kotak ini adalah staf IT. Setiap tindakan memakai satu staf yang sedang bebas.",
                                    target = () => R(staffContainer), enter = () => ShowTab(0) },
                 new TutorialStep { text = "Kekurangan staf? Sewa kontraktor dengan sisa uang dari Chapter 2.",
                                    target = () => R(hireButton) },
@@ -428,7 +472,7 @@ namespace Chapter3
                     "Kembali", null);
                 return;
             }
-            popup.Show("Hire Contractor",
+            popup.Show("Sewa Kontraktor",
                 $"Kontraktor menambah satu tenaga IT dengan biaya {Rupiah(database.contractorCost)}. Sisa uangmu {Rupiah(game.Money)}.",
                 "Batal", null,
                 new[] { new KeyValuePair<string, Action>("Gunakan kontraktor", () => { game.Hire(); Refresh(); }) });
@@ -444,7 +488,7 @@ namespace Chapter3
                     return;
                 case RestoreCheck.NotContained:
                     popup.Show("Serangan Belum Terkendali",
-                        "Isolasi dulu semua sistem yang terinfeksi. Memulihkan data saat ransomware masih menyebar akan membuat data terenkripsi lagi.",
+                        "Isolasi dulu semua sistem yang terinfeksi dan mencurigakan. Memulihkan data saat ransomware masih menyebar akan membuat data terenkripsi lagi.",
                         "Kembali", null);
                     return;
                 case RestoreCheck.Unusable:
@@ -454,11 +498,30 @@ namespace Chapter3
             string body = $"Pulihkan {s.data.displayName} dari cadangan <b>{game.TimeLabel(b.minute)}</b>? " +
                           $"Data setelah waktu itu hilang ({game.DataGapText(b)}). Lama pemulihan sekitar {Mathf.CeilToInt(game.RestoreSeconds(b))} detik.";
             if (game.StateOf(b) == BackupState.Unknown)
-                body += "\n\n<b>Cadangan ini belum diverifikasi.</b> Jika ternyata rusak, pemulihan gagal dan waktu terbuang.";
+                body += "\n\n<b>Cadangan ini belum diverifikasi.</b> Jika ternyata rusak, pemulihan gagal, waktu terbuang, dan kerugian bertambah.";
             if (game.FirstRestored == null)
-                body += "\n\nIni adalah sistem yang kamu pulihkan <b>lebih dulu</b>.";
-            popup.Show("Restore Backup", body, "Batal", null,
+                body += "\n\nIni adalah sistem yang kamu pulihkan <b>lebih dulu</b>. " +
+                        (game.ShowsRto ? "Utamakan yang RTO-nya paling pendek." : "Utamakan yang paling dibutuhkan perusahaan.");
+            popup.Show("Pulihkan Cadangan", body, "Batal", null,
                 new[] { new KeyValuePair<string, Action>("Ya, pulihkan", () => { game.Restore(s, b); Refresh(); }) });
+        }
+
+        // ------------------------------------------------------------------ pencurian data
+        /// <summary>Cadangan memulihkan data, tetapi tidak membatalkan kebocoran: pemain memutuskan cara menghadapinya sebelum hasil ditampilkan.</summary>
+        void AskLeak()
+        {
+            if (!game.CanAskLeak) { ShowResult(); return; }
+            running = false;
+            backupWindow.SetActive(false);
+            Sfx.Play(Sfx.Wrong);
+            popup.Show("Peretas Mencuri Data", database.leakStory, "", null, database.leakOptions.Select(option =>
+                new KeyValuePair<string, Action>(option.label, () =>
+                {
+                    game.ChooseLeak(option);
+                    Refresh();
+                    popup.Show(option.resultTitle, $"{option.consequence}\n\n<b>Kerugian bertambah {Rupiah(game.LeakLoss)}</b>: {game.LeakCost(option)}.",
+                        "Lihat Hasil", ShowResult);
+                })).ToList());
         }
 
         // ------------------------------------------------------------------ hasil

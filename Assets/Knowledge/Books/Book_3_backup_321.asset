@@ -37,24 +37,24 @@ MonoBehaviour:
     <b>RPO (Recovery Point Objective)</b> adalah batas data yang rela hilang, diukur dalam waktu. Backup setiap 24 jam berarti bisa kehilangan data satu hari penuh.
 
 
-    Data yang terus berubah, seperti transaksi keuangan atau database pelanggan, butuh backup lebih sering. Arsip yang jarang berubah cukup dicadangkan lebih jarang, supaya storage dan anggaran tidak habis.'
+    Data yang terus berubah, seperti transaksi keuangan atau database pelanggan, butuh backup lebih sering. Arsip yang jarang berubah cukup dicadangkan lebih jarang, supaya penyimpanan dan anggaran tidak habis.'
   - '<b>Di mana backup disimpan?</b>
 
 
-    - <b>Disk di server yang sama</b>: cepat, tetapi ikut terenkripsi.
+    - <b>Terhubung</b>: selalu tersambung ke jaringan kantor, misalnya NAS. Murah, tetapi paling cepat ikut terenkripsi.
 
-    - <b>NAS di jaringan kantor</b>: praktis, tetapi masih bisa dijangkau ransomware.
+    - <b>Server Terpisah</b>: di luar jaringan utama, misalnya cloud. Lebih sulit dijangkau, tetapi tetap harus dilindungi.
 
-    - <b>Cloud atau lokasi lain</b>: terpisah dari jaringan produksi.
+    - <b>Offline (air-gap)</b>: diputus dari jaringan. Dipasang manual, jadi biasanya hanya sehari sekali.
 
-    - <b>Offline / air-gap</b>: diputus dari jaringan, paling aman dari ransomware.
+    - <b>Salinan Ganda</b>: Server Terpisah ditambah salinan Offline. Paling aman, tetapi paling mahal.
 
 
     Lokasi terpisah lebih mahal, jadi utamakan untuk data yang paling penting.'
   - '<b>Uji backup!</b>
 
 
-    Backup yang tidak pernah diuji belum tentu bisa dipulihkan. Jadwalkan uji restore secara berkala.
+    Backup yang tidak pernah diuji belum tentu bisa dipulihkan. Jadwalkan uji pemulihan secara berkala.
 
 
     Pastikan juga ada backup yang dibuat <b>sebelum</b> ransomware masuk. Ransomware bisa bersembunyi berhari-hari sebelum mengenkripsi, sehingga backup terbaru belum tentu bersih. Karena itu simpan beberapa versi, bukan hanya yang terakhir.'

@@ -41,7 +41,11 @@ namespace Chapter2
         [Min(0)] public int points;
         [TextArea(1, 3)] public string description;
 
-        public int Copies => Mathf.Max(1, locations.Length);
+        /// <summary>Media offline dipasang dan dicabut manual, jadi salinannya paling sering sehari sekali.</summary>
+        public const int OfflineIntervalHours = 24;
+        /// <summary>Hanya punya salinan offline, sehingga tidak bisa dicadangkan lebih sering dari sehari sekali.</summary>
+        public bool OfflineOnly => locations.Length > 0 && locations.All(l => l == BackupLocation.Offline);
+        public bool Supports(FrequencyOption f) => f == null || !f.isBackup || !OfflineOnly || f.intervalHours >= OfflineIntervalHours;
         /// <summary>Lokasi berbeda dari jaringan produksi (sesuai flowchart: lokasi berbeda/offsite).</summary>
         public bool IsOffsite => locations.Length > 0 && locations.All(l => l != BackupLocation.Connected);
     }
@@ -68,22 +72,22 @@ namespace Chapter2
             new FrequencyOption { label = "Tidak Dicadangkan", isBackup = false, storageMultiplier = 0f,
                 description = "Berkas ini tidak dapat dipulihkan dari cadangan." },
             new FrequencyOption { label = "Setiap 4 Jam", storageMultiplier = 2f, intervalHours = 4, points = 25,
-                description = "Data hilang lebih sedikit, storage lebih besar." },
+                description = "Data hilang lebih sedikit, butuh penyimpanan besar." },
             new FrequencyOption { label = "Setiap 24 Jam", storageMultiplier = 1f, intervalHours = 24, points = 10,
-                description = "Storage lebih kecil, data hilang lebih banyak." },
+                description = "Hemat penyimpanan, data hilang lebih banyak." },
         };
         public StorageOption[] storageOptions = DefaultStorageOptions();
 
         public static StorageOption[] DefaultStorageOptions() => new[]
         {
             new StorageOption { label = "Terhubung", locations = new[] { BackupLocation.Connected }, cost = 500000, points = 5,
-                description = "Murah dan cepat, tetapi ransomware dapat menjangkaunya." },
+                description = "Murah, tetapi di Chapter 3 paling cepat terenkripsi bersama cadangannya." },
             new StorageOption { label = "Server Terpisah", locations = new[] { BackupLocation.Separate }, cost = 1000000, points = 20,
-                description = "Server dan kredensial sendiri. Ransomware menjangkaunya lebih lambat." },
+                description = "Lebih lambat terjangkau ransomware, tetapi di Chapter 3 tetap harus diisolasi." },
             new StorageOption { label = "Offline", locations = new[] { BackupLocation.Offline }, cost = 900000, points = 20,
-                description = "Terputus dari jaringan sehingga aman, tetapi pemulihan lebih lambat." },
-            new StorageOption { label = "Multi-copy", locations = new[] { BackupLocation.Separate, BackupLocation.Offline }, cost = 1700000, points = 20,
-                description = "Server terpisah ditambah salinan offline. Paling mahal dan paling tahan serangan." },
+                description = "Tidak terjangkau ransomware, tetapi dipasang manual, jadi hanya bisa sehari sekali." },
+            new StorageOption { label = "Salinan Ganda", locations = new[] { BackupLocation.Separate, BackupLocation.Offline }, cost = 1700000, points = 20,
+                description = "Paling mahal dan paling aman, karena server terpisah ditambah salinan offline harian." },
         };
     }
 }

@@ -18,5 +18,6 @@ MonoBehaviour:
   normalSymptom: Berjalan normal, semua berkas masih dapat dibuka.
   backupSource: {fileID: 11400000, guid: bbb631b2230632a4490c7d8365aa3468, type: 2}
   priority: 4
+  rtoHours: 72
   reason: tidak dibutuhkan untuk operasional.
   lossIfFailed: 5000000

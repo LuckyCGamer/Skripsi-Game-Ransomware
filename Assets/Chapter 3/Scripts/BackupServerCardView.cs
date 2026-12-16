@@ -82,13 +82,19 @@ namespace Chapter3
             else if (threat == 1)
             {
                 SetStatus("BERISIKO", riskColor);
-                warning = Line(riskColor, "Masih terhubung ke jaringan yang terserang dan dapat ikut terenkripsi.");
+                warning = Line(riskColor, s.targeted ? "Cadangan di sini sedang diincar ransomware! Isolasi server ini."
+                    : "Masih terhubung ke jaringan yang terserang dan dapat ikut terenkripsi.");
             }
-            else SetStatus("TERHUBUNG", neutralColor);
+            else
+            {
+                SetStatus("TERHUBUNG", neutralColor);
+                if (!s.storesBackups) warning = Line(neutralColor, "Tidak ada cadanganmu di server ini.");
+            }
 
             descriptionText.text = warning == null ? description : description + "\n" + warning;
             if (background) background.color = state == 3 ? encryptedCardColor : state == 2 && !s.busy ? threatCardColor : cardColor;
             isolateButton.interactable = !s.IsOffline && !s.encrypted && !s.isolated && !s.busy;
+            CancelLabel.Refresh(isolateButton, game.Running(ActivityKind.Isolate, s));
 
             SetPulse(state == 2 && !s.busy);
             bool becameThreat = state == 2 && lastState != 2 && lastState != -1;

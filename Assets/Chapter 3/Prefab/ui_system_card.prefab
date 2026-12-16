@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Backups
+  m_text: Cadangan
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfbe54fc0893aad4c9fbb174444627f4, type: 2}
   m_sharedMaterial: {fileID: 1762645996360731091, guid: bfbe54fc0893aad4c9fbb174444627f4, type: 2}
@@ -661,7 +661,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reconnect System
+  m_text: Sambungkan Lagi
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfbe54fc0893aad4c9fbb174444627f4, type: 2}
   m_sharedMaterial: {fileID: 1762645996360731091, guid: bfbe54fc0893aad4c9fbb174444627f4, type: 2}
@@ -1865,7 +1865,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Isolate System
+  m_text: Isolasi Sistem
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bfbe54fc0893aad4c9fbb174444627f4, type: 2}
   m_sharedMaterial: {fileID: 1762645996360731091, guid: bfbe54fc0893aad4c9fbb174444627f4, type: 2}

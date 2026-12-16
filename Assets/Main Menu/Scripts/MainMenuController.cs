@@ -59,7 +59,7 @@ public class MainMenuController : MonoBehaviour
     public void OnVolumeChanged(float value)
     {
         ShowVolume(value);
-        AudioListener.volume = value; // preview; reverted on cancel
+        GameSettings.Preview(value); // preview; reverted on cancel
     }
 
     public void SaveSettings()

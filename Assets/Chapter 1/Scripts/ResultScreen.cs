@@ -14,6 +14,15 @@ using UnityEngine.UI;
 /// </summary>
 public class ResultScreen : MonoBehaviour
 {
+    /// <summary>Gabungkan nama: "A", "A dan B", "A, B, dan C".</summary>
+    public static string JoinNames(IEnumerable<string> names)
+    {
+        var n = new List<string>(names);
+        if (n.Count < 2) return string.Concat(n);
+        if (n.Count == 2) return $"{n[0]} dan {n[1]}";
+        return string.Join(", ", n.GetRange(0, n.Count - 1)) + ", dan " + n[n.Count - 1];
+    }
+
     public class Category
     {
         public string name;

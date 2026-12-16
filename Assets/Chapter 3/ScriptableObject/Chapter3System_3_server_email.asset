@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Chapter3System_3_server_email
   m_EditorClassIdentifier: Assembly-CSharp::Chapter3.Chapter3System
   displayName: Server Email
-  description: Arsip email karyawan dan perusahaan.
+  description: Email karyawan. Masih ada telepon dan chat.
   infectedSymptom: Arsip email terenkripsi dan karyawan tidak dapat masuk.
   normalSymptom: Berjalan normal, semua berkas masih dapat dibuka.
   backupSource: {fileID: 11400000, guid: 1ef70abce56da2742ab1b8b156e1818d, type: 2}
   priority: 3
+  rtoHours: 24
   reason: komunikasi dibutuhkan, tetapi masih ada saluran lain.
   lossIfFailed: 15000000

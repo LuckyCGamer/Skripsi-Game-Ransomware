@@ -22,8 +22,11 @@ MonoBehaviour:
     Rencana IR menjawab satu pertanyaan: <b>apa yang dilakukan saat serangan sedang terjadi?</b> Fokusnya menghentikan ransomware dan membatasi kerusakan.
 
 
-    IR berbeda dengan <b>Disaster Recovery (DR)</b>. IR menghentikan serangan, lalu DR memulihkan sistem dan data. Pada serangan ransomware, IR selalu berjalan lebih dulu.'
-  - '<b>Rencana IR mengikuti 4 tahap</b> (NIST SP 800-61)
+    IR berbeda dengan <b>Disaster Recovery (DR)</b>. IR menghentikan serangan, lalu DR memulihkan sistem dan data. Pada serangan ransomware, IR selalu berjalan lebih dulu.
+
+
+    IR dipakai untuk <b>semua insiden keamanan</b>, misalnya phishing, kebocoran data, dan akun yang dibajak. Buku ini membahas IR untuk ransomware.'
+  - '<b>Rencana IR mengikuti 4 tahap</b> (NIST SP 800-61 Revisi 2)
 
 
     1. <b>Persiapan</b>: tim, kontak darurat, alat, dan latihan.
@@ -32,7 +35,10 @@ MonoBehaviour:
 
     3. <b>Penahanan, Pemberantasan, Pemulihan</b>: isolasi sistem, hapus malware, dan tutup pintu masuknya.
 
-    4. <b>Pasca-insiden</b>: evaluasi dan perbaiki kelemahan.'
+    4. <b>Pasca-insiden</b>: evaluasi dan perbaiki kelemahan.
+
+
+    Sejak April 2025 ada <b>Revisi 3</b>, yang menghubungkan IR dengan pengelolaan risiko keamanan secara keseluruhan.'
   - '<b>Langkah IR saat ransomware terdeteksi</b>
 
 
@@ -65,10 +71,10 @@ MonoBehaviour:
     - <b>Langkah isolasi</b> untuk setiap jenis sistem.
 
     - <b>Templat komunikasi</b> untuk karyawan, pelanggan, dan media.'
-  - '<b>Hubungannya dengan item di Shop</b>
+  - '<b>Hubungannya dengan barang di Toko</b>
 
 
-    - <b>Alert Enkripsi Massal</b> dan <b>EDR + SOC 24 Jam</b>: mempercepat tahap deteksi, sebelum ransomware menyebar.
+    - <b>Peringatan Enkripsi</b> dan <b>EDR + SOC 24 Jam</b>: mempercepat tahap deteksi, sebelum ransomware menyebar.
 
     - <b>Simulasi Ransomware</b>: bagian dari tahap persiapan. Tim yang pernah berlatih bergerak lebih cepat.
 

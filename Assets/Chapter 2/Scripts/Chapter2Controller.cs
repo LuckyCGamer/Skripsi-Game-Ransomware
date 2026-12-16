@@ -128,21 +128,21 @@ namespace Chapter2
             var steps = new[]
             {
                 new TutorialStep { text = "Sekarang waktunya bersiap sebelum serangan berikutnya. Aku jelaskan layarnya sebentar, ya." },
-                new TutorialStep { text = "Ini sisa uangmu. Pilihan backup dan barang di Shop memakai uang ini, jadi belanjakan dengan bijak.",
+                new TutorialStep { text = "Ini sisa uangmu. Pilihan cadangan dan barang di Toko memakai uang ini, jadi belanjakan dengan bijak.",
                                    target = () => R(moneyText) },
-                new TutorialStep { text = "Ini sisa storage. Semakin banyak dan semakin sering berkas dicadangkan, semakin banyak storage terpakai.",
+                new TutorialStep { text = "Ini sisa penyimpanan. Semakin banyak dan semakin sering berkas dicadangkan, semakin banyak penyimpanan terpakai.",
                                    target = () => R(storageText) },
-                new TutorialStep { text = "Tab Backup Strategy: tentukan cadangan untuk setiap berkas dan sistem penting.",
+                new TutorialStep { text = "Tab Strategi Cadangan: tentukan cadangan untuk setiap berkas dan sistem penting.",
                                    target = () => R(backupTab), enter = () => ShowTab(false) },
                 new TutorialStep { text = "Di setiap kartu, pilih seberapa sering dicadangkan dan di mana cadangannya disimpan. " +
-                                          "Perhatikan biaya, storage, dan berapa banyak data yang bisa hilang.",
+                                          "Perhatikan biaya, penyimpanan, dan berapa banyak data yang bisa hilang.",
                                    target = () => TutorialGuide.Visible(cardContainer) },
-                new TutorialStep { text = "Sekarang klik tab Shop. Di sana kamu bisa membeli storage tambahan, rencana " +
-                                          "Disaster Recovery (DR) dan Incident Response (IR), serta perlengkapan lain.",
+                new TutorialStep { text = "Sekarang klik tab Toko. Di sana kamu bisa membeli penyimpanan tambahan, rencana " +
+                                          "pemulihan bencana (DR) dan penanganan insiden (IR), serta perlengkapan lain.",
                                    target = () => R(shopTab), until = () => shopPanel.activeSelf },
                 new TutorialStep { text = "Pilih barang untuk melihat penjelasannya di sini. Untuk rencana DR dan IR ada tombol Baca Panduan.",
                                    target = () => R(shopDetail) },
-                new TutorialStep { text = "Kalau persiapan sudah selesai, tekan Finish. Keputusanmu di sini menentukan nasib data di Chapter 3!",
+                new TutorialStep { text = "Kalau persiapan sudah selesai, tekan Selesai. Keputusanmu di sini menentukan nasib data di Chapter 3!",
                                    target = () => R(finishButton) },
                 new TutorialStep { text = "Tekan Esc kalau mau menjeda atau mengulang tutorial ini. Semangat!" },
             };
@@ -157,7 +157,7 @@ namespace Chapter2
             shownMoney = game.Money;
             shownStorage = game.StorageFree;
             moneyText.text = "Sisa uang: " + Rupiah(game.Money);
-            storageText.text = $"Sisa storage: {game.StorageFree} GB / {game.StorageTotal} GB";
+            storageText.text = $"Sisa penyimpanan: {game.StorageFree} GB / {game.StorageTotal} GB";
             foreach (var card in cards) card.Refresh();
             foreach (var item in shopItems)
             {
@@ -179,23 +179,25 @@ namespace Chapter2
         {
             var result = game.SetFrequency(choice, option, out int missingGB);
             Refresh();
-            ShowChoiceResult(choice, result, missingGB, choice.storage);
+            if (result == ChoiceResult.OfflineDaily)
+                ShowOfflineDaily(choice, "Ganti lokasi", option, null);
+            else ShowChoiceResult(choice, result, missingGB, choice.storage);
         }
 
         void ShowChoiceResult(BackupChoice choice, ChoiceResult result, int missingGB, StorageOption storage)
         {
             if (result == ChoiceResult.NeedStorage)
             {
-                popup.Show("Storage Tidak Cukup",
-                    $"{choice.file.displayName} membutuhkan tambahan {missingGB} GB. Uangmu masih cukup untuk menambah storage.\n\n" +
-                    "Beli storage di Shop, lalu pilih kembali.",
+                popup.Show("Penyimpanan Tidak Cukup",
+                    $"{choice.file.displayName} membutuhkan tambahan {missingGB} GB. Uangmu masih cukup untuk menambah penyimpanan.\n\n" +
+                    "Beli penyimpanan di Toko, lalu pilih kembali.",
                     "Batal", null,
-                    new[] { new KeyValuePair<string, Action>("Buka Shop", () => ShowTab(true)) });
+                    new[] { new KeyValuePair<string, Action>("Buka Toko", () => ShowTab(true)) });
             }
             else if (result == ChoiceResult.NoBudget)
             {
                 popup.Show("Anggaran Tidak Cukup",
-                    $"{choice.file.displayName} membutuhkan tambahan {missingGB} GB, tetapi sisa uang tidak cukup untuk menambah storage. " +
+                    $"{choice.file.displayName} membutuhkan tambahan {missingGB} GB, tetapi sisa uang tidak cukup untuk menambah penyimpanan. " +
                     $"Poin dikurangi {Chapter2Game.NoBudgetPenalty}.\n\nPilih kembali berkas atau sistem yang akan dicadangkan.",
                     "Kembali", null);
             }
@@ -211,7 +213,25 @@ namespace Chapter2
         {
             var result = game.SetStorage(choice, option, out int missingGB);
             Refresh();
-            ShowChoiceResult(choice, result, missingGB, option);
+            if (result == ChoiceResult.OfflineDaily)
+                ShowOfflineDaily(choice, $"Offline, {choice.DailyFrequency?.label.ToLower()}", choice.DailyFrequency, option);
+            else ShowChoiceResult(choice, result, missingGB, option);
+        }
+
+        /// <summary>Offline dan cadangan yang lebih sering dari sehari sekali tidak bisa digabung: jelaskan alasannya dan beri jalan keluar.</summary>
+        void ShowOfflineDaily(BackupChoice choice, string action, FrequencyOption frequency, StorageOption storage)
+        {
+            popup.Show("Offline Hanya Sehari Sekali",
+                "Media offline aman karena terputus dari jaringan. Akibatnya, staf harus memasang dan mencabutnya <b>secara manual</b>, " +
+                "jadi salinannya hanya bisa dibuat sehari sekali.\n\n" +
+                "Butuh cadangan setiap 4 jam? Pakai <b>Server Terpisah</b>, atau <b>Salinan Ganda</b> yang menambahkan salinan offline harian.",
+                "Kembali", null,
+                frequency == null ? null : new[] { new KeyValuePair<string, Action>(action, () =>
+                {
+                    var result = game.SetBoth(choice, frequency, storage, out int missingGB);
+                    Refresh();
+                    ShowChoiceResult(choice, result, missingGB, storage);
+                }) });
         }
 
         // ------------------------------------------------------------------ Shop
@@ -250,7 +270,7 @@ namespace Chapter2
             string body = "Pemilihan berkas dan lokasi cadangan akan diselesaikan, dan keputusanmu tidak dapat diubah lagi.";
             var plans = game.MissingPlans();
             if (plans.Count > 0)
-                body += $"\n\n<b>Belum disiapkan:</b> {string.Join(" dan ", plans)}. Rencana ini dapat dibeli di Shop.";
+                body += $"\n\n<b>Belum disiapkan:</b> {string.Join(" dan ", plans)}. {game.MissingPlanDetail()}";
             popup.Show("Selesaikan Persiapan?", body, "Kembali", null,
                 new[] { new KeyValuePair<string, Action>("Ya, selesaikan", Complete) });
         }

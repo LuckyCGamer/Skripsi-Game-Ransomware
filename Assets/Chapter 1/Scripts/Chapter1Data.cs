@@ -15,7 +15,7 @@ namespace Chapter1
     public enum SoftwareStatus
     {
         Green,  // versi terbaru, aman
-        Yellow, // ada pembaruan, perlu di-update
+        Yellow, // ada pembaruan, perlu diperbarui
         Red,    // memiliki vulnerability / celah keamanan kritis
     }
 

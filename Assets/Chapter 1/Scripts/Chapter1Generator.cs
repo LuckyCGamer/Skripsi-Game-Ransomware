@@ -16,6 +16,10 @@ namespace Chapter1
         /// <summary>Banyak email di inbox (min, maks).</summary>
         public static Vector2Int EmailCount = new Vector2Int(5, 6);
 
+        /// <summary>Banyak email bertautan (min, maks). Nilai tautan dibagi rata, jadi jumlah yang mirip membuat satu kesalahan
+        /// berharga hampir sama di setiap kasus.</summary>
+        public static Vector2Int LinkCount = new Vector2Int(3, 4);
+
         public static Chapter1Scenario Generate(Chapter1Scenario[] bank, int caseIndex, System.Random rng = null)
         {
             rng ??= new System.Random();
@@ -71,7 +75,9 @@ namespace Chapter1
             if (rng.NextDouble() < 0.4 && mails.Count < total - 2) AddMail(Any(m => m.malicious));
             while (mails.Count < total)
             {
-                var m = Any(x => !x.malicious);
+                int links = mails.Count(x => x.HasLink);
+                bool needLink = links < LinkCount.x, enough = links >= LinkCount.y;
+                var m = Any(x => !x.malicious && (needLink ? x.HasLink : !enough || !x.HasLink)) ?? Any(x => !x.malicious);
                 if (m == null) break;
                 AddMail(m);
             }

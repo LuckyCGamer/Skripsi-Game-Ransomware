@@ -23,7 +23,7 @@ namespace Chapter2
             priceText.text = Chapter2Controller.Rupiah(data.price);
             descriptionText.text = data.description;
             buyButton.interactable = canBuy;
-            buyLabel.text = owned ? "Dimiliki" : canBuy ? "Buy" : "Uang Kurang";
+            buyLabel.text = owned ? "Dimiliki" : canBuy ? "Beli" : "Uang Kurang";
             if (guideButton)
                 guideButton.gameObject.SetActive(data.effect == ShopItemEffect.DisasterRecovery ||
                                                  data.effect == ShopItemEffect.IncidentResponse);

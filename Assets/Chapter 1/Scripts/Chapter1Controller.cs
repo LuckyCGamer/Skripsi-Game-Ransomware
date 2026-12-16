@@ -68,8 +68,9 @@ public class Chapter1Controller : MonoBehaviour
     [SerializeField] Button scanButton;
     [SerializeField] Color markerUnknown = new Color(0.7f, 0.7f, 0.7f);
     [SerializeField] Color markerGreen = new Color(0.3f, 0.85f, 0.3f);
+    [Tooltip("Semua software yang perlu diperbarui memakai warna ini, termasuk yang celahnya kritis; " +
+             "pemain menentukan mana yang kritis dari keterangannya")]
     [SerializeField] Color markerYellow = new Color(1f, 0.82f, 0.3f);
-    [SerializeField] Color markerRed = new Color(1f, 0.4f, 0.4f);
     [SerializeField] Color entryNormalColor = Color.white;
     [SerializeField] Color entryFlaggedColor = new Color(1f, 0.85f, 0.85f);
 
@@ -101,6 +102,8 @@ public class Chapter1Controller : MonoBehaviour
 
     int penalty;
     int wrongConclusions;
+    /// <summary>Kesimpulan salah yang pernah dipilih, untuk penjelasan skor.</summary>
+    readonly List<EntryMethod> wrongMethods = new List<EntryMethod>();
 
     // ------------------------------------------------------------------ setup
     void Start()
@@ -155,21 +158,21 @@ public class Chapter1Controller : MonoBehaviour
             new TutorialStep { text = "Isi email tampil di sini. Periksa alamat pengirim dan lampirannya. Arahkan kursor ke tautan " +
                                       "untuk melihat alamat aslinya, atau klik kanan tautan bit.ly untuk melihat tujuannya.",
                                target = () => R(emailDetail) },
-            new TutorialStep { text = "Kalau emailnya berbahaya, buang dengan tombol TRASH. Email yang aman biarkan saja.",
+            new TutorialStep { text = "Kalau emailnya berbahaya, buang dengan tombol BUANG. Email yang aman biarkan saja.",
                                target = () => R(emailDetail.trashButton) },
             new TutorialStep { text = "Sekarang klik tab Software untuk melihat perangkat lunak yang dipakai kantor.",
                                target = () => R(tabSoftware), until = () => currentTab == Tab.Software },
             new TutorialStep { text = alreadyScanned
-                                   ? "Tombol Scan memeriksa semua software sekaligus."
-                                   : "Tekan Scan untuk memeriksa semua software.",
+                                   ? "Tombol Pindai memeriksa semua software sekaligus."
+                                   : "Tekan Pindai untuk memeriksa semua software.",
                                target = () => R(scanButton),
                                until = alreadyScanned ? null : (Func<bool>)(() => scanned) },
-            new TutorialStep { text = "Kuning berarti ada pembaruan, merah berarti ada celah keamanan berbahaya. " +
-                                      "Perbarui software yang usang dan tandai yang bermasalah.",
+            new TutorialStep { text = "Kuning berarti perlu diperbarui. Salah satunya punya celah berbahaya: baca keterangannya, " +
+                                      "lalu klik software itu untuk menandainya.",
                                target = () => R(softwareContainer) },
-            new TutorialStep { text = "Kalau bingung, tekan HINT untuk melihat petunjuk sesuai tab yang sedang dibuka.",
+            new TutorialStep { text = "Kalau bingung, tekan PETUNJUK untuk melihat petunjuk sesuai tab yang sedang dibuka.",
                                target = () => R(hintButton) },
-            new TutorialStep { text = "Kalau sudah yakin tahu cara peretas masuk, tekan FINISH. Kesimpulan yang salah mengurangi poin, " +
+            new TutorialStep { text = "Kalau sudah yakin tahu cara peretas masuk, tekan SELESAI. Kesimpulan yang salah mengurangi poin, " +
                                       "jadi periksa dengan teliti.",
                                target = () => R(finishButton) },
             new TutorialStep { text = "Itu saja! Tekan Esc kalau mau menjeda atau mengulang tutorial ini. Selamat menyelidiki!" },
@@ -252,7 +255,7 @@ public class Chapter1Controller : MonoBehaviour
         img.enabled = sprite;
     }
 
-    /// <summary>Mulai (ulang) investigasi dari awal Chapter 1 dengan variasi yang sama.</summary>
+    /// <summary>Siapkan investigasi dari awal.</summary>
     void ResetInvestigation()
     {
         int n = scenario.emails.Length;
@@ -341,7 +344,8 @@ public class Chapter1Controller : MonoBehaviour
         SetSprite(v.avatar, mail.avatar);
         v.message.text = FormatBody(mail);
         v.SetAttachment(mail.attachmentName, mail.attachmentSize);
-        if (v.trashLabel) v.trashLabel.text = emailTrashed[selectedEmail] ? "RESTORE" : "TRASH";
+        if (v.trashLabel) v.trashLabel.text = emailTrashed[selectedEmail] ? "SIMPAN" : "BUANG";
+        OverlayUI.FitOneLine(v.trashLabel);
         RefreshLink();
     }
 
@@ -409,7 +413,7 @@ public class Chapter1Controller : MonoBehaviour
             "Jangan membuka tautan yang belum kamu yakini keamanannya.\n\n" +
             "Arahkan kursor ke tautan untuk melihat alamat aslinya di pojok kiri bawah. " +
             "Untuk tautan pendek <b>bit.ly</b>, klik kanan untuk melihat pratinjau tujuannya (bit.ly+).\n\n" +
-            "Jika tautannya berbahaya, buang emailnya dengan tombol TRASH.",
+            "Jika tautannya berbahaya, buang emailnya dengan tombol BUANG.",
             "Mengerti", null);
     }
 
@@ -438,8 +442,8 @@ public class Chapter1Controller : MonoBehaviour
         var scanLabel = scanButton.GetComponentInChildren<TMP_Text>();
         if (scanLabel)
         {
-            scanLabel.text = scanned ? "Dipindai" : "Scan";
-            // Satu baris; "Dipindai" lebih panjang dari "Scan" sehingga hurufnya mengecil, bukan terpotong di tengah kata.
+            scanLabel.text = scanned ? "Dipindai" : "Pindai";
+            // Satu baris; "Dipindai" lebih panjang dari "Pindai" sehingga hurufnya mengecil, bukan terpotong di tengah kata.
             scanLabel.textWrappingMode = TextWrappingModes.NoWrap;
             if (!scanLabel.enableAutoSizing)
             {
@@ -457,19 +461,21 @@ public class Chapter1Controller : MonoBehaviour
 
             bool updated = softwareUpdated[i];
             e.versionText.text = scanned
-                ? (updated ? $"versi {d.latestVersion} (sudah diperbarui)" : $"versi {d.installedVersion}  |  terbaru {d.latestVersion}")
-                : $"versi {d.installedVersion}";
+                // Nomor versi terbaru sengaja tidak ditampilkan, karena cepat usang dan akan salah saat game dimainkan nanti.
+                ? (d.status == SoftwareStatus.Green ? "tidak ada pembaruan"
+                    : updated ? "sudah diperbarui" : $"versi {d.installedVersion}  |  ada pembaruan")
+                : "versi belum dipindai";
             if (e.descriptionText) e.descriptionText.text = scanned ? d.description : "Belum dipindai";
 
             e.marker.color = !scanned ? markerUnknown
                 : updated ? markerGreen
-                : d.status == SoftwareStatus.Red ? markerRed
-                : d.status == SoftwareStatus.Yellow ? markerYellow : markerGreen;
+                : d.status == SoftwareStatus.Green ? markerGreen : markerYellow;
 
-            // Tombol Update hanya muncul pada entri kuning dan merah (Gambar 3.15b).
+            // Tombol Perbarui hanya muncul pada entri yang perlu diperbarui (Gambar 3.15b).
             e.updateButton.gameObject.SetActive(scanned && d.status != SoftwareStatus.Green);
             e.updateButton.interactable = !updated;
-            if (e.updateLabel) e.updateLabel.text = updated ? "Updated" : "Update";
+            if (e.updateLabel) e.updateLabel.text = updated ? "Diperbarui" : "Perbarui";
+            OverlayUI.FitOneLine(e.updateLabel);
 
             if (e.background) e.background.color = softwareFlagged[i] ? entryFlaggedColor : entryNormalColor;
         }
@@ -489,14 +495,17 @@ public class Chapter1Controller : MonoBehaviour
                        "1. <b>Lihat langsung</b> jika tautan sudah menampilkan alamat lengkapnya.\n" +
                        "2. <b>Arahkan kursor</b> ke tautan untuk melihat alamat aslinya di pojok kiri bawah.\n" +
                        "3. Jika tautannya <b>bit.ly</b>, <b>klik kanan</b> untuk melihat pratinjau tujuan aslinya (bit.ly+).\n" +
-                       "Perhatikan nama domain utama, HTTPS, dan domain aneh seperti .ru, .xyz, .top.\n\n" +
-                       "Buang email yang lampiran atau tautannya berbahaya dengan tombol <b>TRASH</b>.";
+                       "Perhatikan nama domain utama dan domain aneh seperti .ru, .xyz, .top. HTTPS bukan bukti aman, karena situs palsu juga bisa memakainya.\n\n" +
+                       "Buang email yang lampiran atau tautannya berbahaya dengan tombol <b>BUANG</b>.";
                 break;
             default:
-                body = "Tekan Scan untuk memeriksa versi perangkat lunak.\n" +
-                       "Kuning = ada pembaruan, Merah = memiliki celah keamanan kritis.\n\n" +
-                       "Klik entri perangkat lunak untuk menandainya sebagai [CELAH] keamanan, lalu tekan Update pada " +
-                       "semua perangkat lunak yang perlu diperbarui.";
+                body = "Tekan Pindai untuk memeriksa versi perangkat lunak.\n" +
+                       "Hijau = sudah terbaru, Kuning = perlu diperbarui.\n\n" +
+                       "Tidak semua yang kuning sama bahayanya. <b>Baca keterangannya:</b> celah kritis menyebut apa yang bisa " +
+                       "dilakukan penyerang, misalnya masuk <b>tanpa login</b>, <b>menjalankan kode</b>, <b>membaca atau mencuri " +
+                       "berkas</b>, atau makro yang <b>aktif otomatis</b>.\n\n" +
+                       "Klik perangkat lunak yang celahnya kritis untuk menandainya sebagai [CELAH], lalu tekan Perbarui pada " +
+                       "semua yang kuning.";
                 break;
         }
         body += "\n\n<i>Ingat laporan awal:</i>\n" + scenario.incidentReport;
@@ -509,7 +518,7 @@ public class Chapter1Controller : MonoBehaviour
         var missing = new List<string>();
         for (int i = 0; i < emailOpened.Length; i++)
             if (!emailOpened[i]) { missing.Add("- Buka dan periksa semua email."); break; }
-        if (!scanned) missing.Add("- Pindai (Scan) perangkat lunak di tab Software.");
+        if (!scanned) missing.Add("- Pindai perangkat lunak di tab Software.");
 
         if (missing.Count > 0)
         {
@@ -523,10 +532,13 @@ public class Chapter1Controller : MonoBehaviour
         foreach (var o in database.methodOptions)
         {
             var method = o.method;
+            if (wrongMethods.Contains(method)) continue; // sudah terbukti salah, tidak bisa dipilih dua kali
             options.Add(new KeyValuePair<string, System.Action>(o.label, () => Conclude(method)));
         }
         popup.Show("Kesimpulan Investigasi",
-            "Berdasarkan temuanmu, bagaimana peretas masuk ke sistem perusahaan?",
+            "Berdasarkan temuanmu, bagaimana peretas masuk ke sistem perusahaan?" +
+            (wrongMethods.Count == 0 ? "" : $"\n\n<b>Sudah terbukti salah:</b> {string.Join("; ", wrongMethods.Select(m => database.MethodLabel(m)))}.\n" +
+                                            $"<b>Petunjuk:</b> {scenario.failHint}"),
             "Kembali Menyelidiki", null, options);
     }
 
@@ -534,13 +546,14 @@ public class Chapter1Controller : MonoBehaviour
     {
         if (chosen != scenario.correctMethod)
         {
-            // Metode masuk belum ditemukan: -10 poin, tampilkan petunjuk, ulangi investigasi.
+            // Metode masuk belum ditemukan: -10 poin dan petunjuk. Pekerjaan pemain tetap tersimpan.
             wrongConclusions++;
+            if (!wrongMethods.Contains(chosen)) wrongMethods.Add(chosen);
             penalty += WrongConclusionPenalty;
             popup.Show("Metode Masuk Belum Ditemukan",
                 $"Kesimpulanmu belum tepat. Poin dikurangi {WrongConclusionPenalty}.\n\n<b>Petunjuk:</b> {scenario.failHint}\n\n" +
-                "Investigasi akan diulang dari awal Chapter 1.",
-                "Ulangi Investigasi", ResetInvestigation);
+                "Pekerjaanmu tetap tersimpan. Periksa lagi buktinya, lalu tekan SELESAI untuk menyimpulkan ulang.",
+                "Kembali Menyelidiki", null);
             return;
         }
 
@@ -553,92 +566,117 @@ public class Chapter1Controller : MonoBehaviour
         string reason = string.IsNullOrEmpty(scenario.methodReason) ? scenario.failHint : scenario.methodReason;
         Add(true, "Kesimpulan", "Metode masuk: " + database.MethodLabel(scenario.correctMethod), reason);
         if (wrongConclusions > 0)
-            Add(false, "Kesimpulan", $"Kesimpulan salah {wrongConclusions}x (-{penalty} poin)", "Petunjuk: " + scenario.failHint);
+            Add(false, "Kesimpulan", $"Kesimpulan salah {wrongConclusions}x (-{penalty} poin)",
+                $"Pilihanmu: {string.Join("; ", wrongMethods.Select(m => database.MethodLabel(m)))}. " +
+                $"Yang benar: {database.MethodLabel(scenario.correctMethod)}. {reason}");
+
+        // Nilai sebanding dengan jawaban yang benar. Email baru dinilai jika pemain benar-benar memilah: membiarkan atau
+        // membuang semuanya bukan keputusan, jadi nilainya 0.
+        bool sorted = scenario.emails.Where((m, i) => m.malicious && emailTrashed[i]).Any() &&
+                      scenario.emails.Where((m, i) => !m.malicious && !emailTrashed[i]).Any();
+        int Share(int points, int right, int count) => count <= 0 ? points : Mathf.RoundToInt((float)points * right / count);
+        string MailRule(int right, int count) => sorted ? $"{right} dari {count} benar" : "email belum dipilah";
 
         // Aksi 1: email. Setiap email dijelaskan, baik yang benar maupun yang salah.
-        bool emailOk = true;
+        int emailRight = 0, emailCount = 0;
         var emailNotes = new StringBuilder();
         for (int i = 0; i < scenario.emails.Length; i++)
         {
             var mail = scenario.emails[i];
             if (mail.HasLink) continue; // dinilai di aksi 2
             bool ok = emailTrashed[i] == mail.malicious;
-            emailOk &= ok;
+            emailCount++;
+            if (ok) emailRight++;
             string action = mail.malicious ? "dibuang" : "disimpan";
-            emailNotes.Append($"\n   {Mark(ok)} \"{mail.subject}\" {(ok ? action : "seharusnya " + action)}: {mail.reason}");
-            Add(ok, "Periksa email", $"\"{mail.subject}\" {(ok ? action : "seharusnya " + action)}", mail.reason);
+            emailNotes.Append($"\n   {Mark(ok)} \"{mail.subject}\" {(ok ? action : "seharusnya " + action)}: {EmailDetail(mail, mail.reason, ok)}");
+            Add(ok, "Periksa email", $"\"{mail.subject}\" {(ok ? action : "seharusnya " + action)}", EmailDetail(mail, mail.reason, ok));
         }
-        int emailScore = emailOk ? EmailPoints : 0;
+        int emailScore = sorted ? Share(EmailPoints, emailRight, emailCount) : 0;
         score += emailScore;
         summary.Append($"<b>1. Periksa email dan lampiran: {emailScore}/{EmailPoints}</b>{emailNotes}\n");
 
         // Aksi 2: tautan
-        bool linkOk = true;
+        int linkRight = 0, linkCount = 0;
         var linkNotes = new StringBuilder();
         for (int i = 0; i < scenario.emails.Length; i++)
         {
             var mail = scenario.emails[i];
             if (!mail.HasLink) continue;
             bool ok = emailTrashed[i] == mail.malicious;
-            linkOk &= ok;
+            linkCount++;
+            if (ok) linkRight++;
             string action = mail.malicious ? "dibuang" : "disimpan";
             linkNotes.Append($"\n   {Mark(ok)} \"{mail.subject}\" (tautan \"{mail.link.displayText}\") " +
-                             $"{(ok ? action : "seharusnya " + action)}: {mail.link.reason}");
+                             $"{(ok ? action : "seharusnya " + action)}: {EmailDetail(mail, mail.link.reason, ok)}");
             Add(ok, "Analisis tautan", $"\"{mail.subject}\" {(ok ? action : "seharusnya " + action)}",
-                $"Tautan \"{mail.link.displayText}\": {mail.link.reason}");
+                $"Tautan \"{mail.link.displayText}\": {EmailDetail(mail, mail.link.reason, ok)}");
         }
-        int linkScore = linkOk ? LinkPoints : 0;
+        int linkScore = sorted ? Share(LinkPoints, linkRight, linkCount) : 0;
         score += linkScore;
         summary.Append($"<b>2. Analisis tautan di email: {linkScore}/{LinkPoints}</b>{linkNotes}\n");
 
-        // Aksi 3: periksa perangkat lunak (scan + update yang kuning/merah)
+        // Aksi 3: periksa perangkat lunak (scan + update semua yang tidak hijau)
         var needUpdate = scenario.software.Select((s, i) => (s, i)).Where(x => x.s.status != SoftwareStatus.Green).ToList();
         var missed = needUpdate.Where(x => !softwareUpdated[x.i]).ToList();
         bool checkOk = scanned && missed.Count == 0;
         var checkNotes = new StringBuilder();
         if (checkOk)
             Add(true, "Periksa perangkat lunak", "Perangkat lunak lama sudah diperbarui",
-                string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {x.s.latestVersion}")) +
+                string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {NewVersion(x.s)}")) +
                 ". Versi lama menyimpan celah yang sudah diketahui peretas.");
         else if (!scanned)
             Add(false, "Periksa perangkat lunak", "Perangkat lunak belum dipindai",
-                "Tanpa pemindaian (Scan), versi lama yang berbahaya tidak terlihat.");
+                "Tanpa pemindaian, versi lama yang berbahaya tidak terlihat.");
         foreach (var x in missed)
             Add(false, "Periksa perangkat lunak", $"{x.s.name} {x.s.installedVersion} belum diperbarui",
-                $"Seharusnya diperbarui ke {x.s.latestVersion}. Versi lama menyimpan celah yang sudah diketahui peretas.");
+                MissedUpdateDetail(x.s));
         if (checkOk)
-            checkNotes.Append($"\n   {Mark(true)} Perangkat lunak berpenanda kuning dan merah sudah diperbarui: " +
-                              string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {x.s.latestVersion}")) +
+            checkNotes.Append($"\n   {Mark(true)} Perangkat lunak berpenanda kuning sudah diperbarui: " +
+                              string.Join(", ", needUpdate.Select(x => $"{x.s.name} {x.s.installedVersion} ke {NewVersion(x.s)}")) +
                               ". Versi lama menyimpan celah yang sudah diketahui peretas, sedangkan yang hijau sudah versi terbaru.");
         else if (!scanned)
             checkNotes.Append($"\n   {Mark(false)} Perangkat lunak belum dipindai, sehingga versi lama tidak terlihat.");
         foreach (var x in missed)
-            checkNotes.Append($"\n   {Mark(false)} {x.s.name} {x.s.installedVersion} belum diperbarui ke {x.s.latestVersion}.");
-        int checkScore = checkOk ? SoftwareCheckPoints : 0;
+            checkNotes.Append($"\n   {Mark(false)} {x.s.name} {x.s.installedVersion} belum diperbarui. {MissedUpdateDetail(x.s)}");
+        int checkRight = needUpdate.Count - missed.Count;
+        int checkScore = scanned ? Share(SoftwareCheckPoints, checkRight, needUpdate.Count) : 0;
         score += checkScore;
         summary.Append($"<b>3. Periksa perangkat lunak: {checkScore}/{SoftwareCheckPoints}</b>{checkNotes}\n");
 
-        // Aksi 4: identifikasi vulnerability (tandai tepat semua yang merah)
-        bool vulnOk = true;
+        // Aksi 4: identifikasi vulnerability (tandai yang berstatus Red; salah menandai mengurangi nilainya)
+        int criticalCount = 0, found = 0, wrongFlags = 0;
+        string criticalNames = ResultScreen.JoinNames(scenario.software.Where(x => x.status == SoftwareStatus.Red).Select(x => x.name));
         var vulnNotes = new StringBuilder();
         for (int i = 0; i < scenario.software.Length; i++)
         {
             var s = scenario.software[i];
             bool isVuln = s.status == SoftwareStatus.Red;
             bool ok = softwareFlagged[i] == isVuln;
-            vulnOk &= ok;
+            if (isVuln) criticalCount++;
+            if (isVuln && ok) found++;
+            if (!isVuln && !ok) wrongFlags++;
             if (isVuln)
             {
-                vulnNotes.Append($"\n   {Mark(ok)} {s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}: {s.description}");
-                Add(ok, "Identifikasi celah", $"{s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}", s.description);
+                string detail = ok ? s.description
+                    : $"{s.description} Keterangan itu menyebut apa yang bisa dilakukan penyerang, jadi celahnya kritis. " +
+                      "Klik perangkat lunak ini di daftar untuk menandainya sebagai [CELAH].";
+                vulnNotes.Append($"\n   {Mark(ok)} {s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}: {detail}");
+                Add(ok, "Identifikasi celah", $"{s.name} {(ok ? "ditandai sebagai celah" : "seharusnya ditandai sebagai celah")}", detail);
             }
             else if (!ok)
             {
-                vulnNotes.Append($"\n   {Mark(false)} {s.name} seharusnya tidak ditandai karena tidak memiliki celah keamanan kritis.");
-                Add(false, "Identifikasi celah", $"{s.name} seharusnya tidak ditandai", "Perangkat lunak ini tidak memiliki celah keamanan kritis.");
+                string detail = (s.status == SoftwareStatus.Yellow
+                    ? "Keterangannya hanya menyebut ada pembaruan, tanpa cara penyerang masuk, jadi cukup diperbarui."
+                    : "Penandanya hijau: versinya sudah terbaru dan aman.") + $" Yang memiliki celah kritis adalah {criticalNames}.";
+                vulnNotes.Append($"\n   {Mark(false)} {s.name} seharusnya tidak ditandai. {detail}");
+                Add(false, "Identifikasi celah", $"{s.name} seharusnya tidak ditandai", detail);
             }
         }
-        int vulnScore = vulnOk ? VulnerabilityPoints : 0;
+        // Menandai semuanya bernilai 0: tiap salah tanda mengurangi sebesar bagiannya di antara software yang bukan celah.
+        int harmless = scenario.software.Length - criticalCount;
+        float vulnShare = (criticalCount > 0 ? (float)found / criticalCount : 1f) - (harmless > 0 ? (float)wrongFlags / harmless : 0f);
+        int vulnScore = Mathf.RoundToInt(VulnerabilityPoints * Mathf.Max(0f, vulnShare));
+        string vulnRule = found < criticalCount ? "belum ditandai" : wrongFlags > 0 ? $"{wrongFlags} salah tanda" : "tepat";
         score += vulnScore;
         summary.Append($"<b>4. Identifikasi celah keamanan: {vulnScore}/{VulnerabilityPoints}</b>{vulnNotes}\n");
 
@@ -654,18 +692,60 @@ public class Chapter1Controller : MonoBehaviour
 
         GameSession.Chapter1Score = total;
         GameSession.Chapter1Summary = body;
+        // Kelalaian yang dibawa ke Chapter 3. Satu contoh sudah cukup, supaya akibatnya tetap ringan.
+        GameSession.Chapter1KeptPhishing = scenario.emails.Where((m, i) => m.malicious && !emailTrashed[i]).Select(m => m.subject).FirstOrDefault() ?? "";
+        GameSession.Chapter1OpenFlaw = needUpdate.Where(x => x.s.status == SoftwareStatus.Red && !softwareUpdated[x.i]).Select(x => x.s.name).FirstOrDefault() ?? "";
+        string old = missed.Where(x => x.s.status == SoftwareStatus.Yellow).Select(x => x.s.name).FirstOrDefault() ?? "";
+        GameSession.Chapter1OldSoftware = GameSession.Chapter1OpenFlaw == "" ? old : "";
+        // Sisanya tidak memperparah serangan, tetapi tetap disebut supaya pemain tidak mengira semuanya benar.
+        var others = GameSession.Chapter1OtherMistakes;
+        others.Clear();
+        if (wrongConclusions > 0) others.Add($"kesimpulan salah {wrongConclusions}x");
+        for (int i = 0; i < scenario.emails.Length; i++)
+            if (!scenario.emails[i].malicious && emailTrashed[i]) others.Add($"email aman \"{scenario.emails[i].subject}\" terbuang");
+        if (old != "" && GameSession.Chapter1OpenFlaw != "") others.Add($"{old} belum diperbarui");
+        for (int i = 0; i < scenario.software.Length; i++)
+        {
+            bool critical = scenario.software[i].status == SoftwareStatus.Red;
+            if (softwareFlagged[i] && !critical) others.Add($"{scenario.software[i].name} salah ditandai sebagai celah");
+            else if (critical && !softwareFlagged[i] && softwareUpdated[i]) others.Add($"celah di {scenario.software[i].name} tidak ditandai");
+        }
 
         var report = new ResultScreen.Report { total = total, penalty = penalty, penaltyLabel = $"Kesimpulan salah {wrongConclusions}x" };
-        report.AddCategory("Periksa email dan lampiran", emailScore, EmailPoints, "harus tepat semua");
-        report.AddCategory("Analisis tautan di email", linkScore, LinkPoints, "harus tepat semua");
-        report.AddCategory("Periksa perangkat lunak", checkScore, SoftwareCheckPoints, "harus tepat semua");
-        report.AddCategory("Identifikasi celah keamanan", vulnScore, VulnerabilityPoints, "harus tepat semua");
+        report.AddCategory("Periksa email dan lampiran", emailScore, EmailPoints, MailRule(emailRight, emailCount));
+        report.AddCategory("Analisis tautan di email", linkScore, LinkPoints, MailRule(linkRight, linkCount));
+        report.AddCategory("Periksa perangkat lunak", checkScore, SoftwareCheckPoints, scanned ? $"{checkRight} dari {needUpdate.Count} diperbarui" : "belum dipindai");
+        report.AddCategory("Identifikasi celah keamanan", vulnScore, VulnerabilityPoints, vulnRule);
         report.items.AddRange(items);
         GameSession.Chapter1Report = report;
 
         if (resultScreen) resultScreen.Show("Chapter 1 Selesai", report, "Lanjut ke Chapter 2", GoToNextChapter);
         else popup.Show("Chapter 1 Selesai", body, "Lanjut ke Chapter 2", GoToNextChapter);
     }
+
+    /// <summary>Alasan sebuah email aman atau berbahaya; jika salah, ditambah pengirim dan akibat pilihan pemain.</summary>
+    static string EmailDetail(EmailData mail, string reason, bool ok)
+    {
+        if (string.IsNullOrEmpty(reason)) reason = mail.reason;
+        if (ok) return reason;
+        bool hasFile = !string.IsNullOrEmpty(mail.attachmentName);
+        string result = !mail.malicious ? "Kamu membuangnya, padahal email ini aman dan dibutuhkan."
+            : mail.HasLink ? "Kamu menyimpannya, sehingga karyawan masih bisa membuka tautan itu dan datanya dicuri."
+            : hasFile ? $"Kamu menyimpannya, sehingga karyawan masih bisa membuka {mail.attachmentName}."
+            : "Kamu menyimpannya, sehingga karyawan masih bisa tertipu.";
+        return $"{reason} Pengirim: {mail.senderAddress}. {result}";
+    }
+
+    /// <summary>Kenapa perangkat lunak ini perlu diperbarui dan caranya.</summary>
+    static string MissedUpdateDetail(SoftwareData s) =>
+        (s.status == SoftwareStatus.Red
+            ? $"Celahnya kritis. {s.description}"
+            : "Penandanya kuning, ada pembaruan. Versi lama bisa menyimpan celah yang sudah diketahui peretas.") +
+        $" Tekan Perbarui di tab Software agar menjadi {NewVersion(s)}.";
+
+    /// <summary>Versi setelah diperbarui. Hanya versi yang menutup celah kritis yang disebut angkanya, karena angka itu tidak berubah lagi.</summary>
+    static string NewVersion(SoftwareData s) =>
+        s.status == SoftwareStatus.Red ? $"versi {s.latestVersion} atau yang lebih baru" : "versi terbaru";
 
     /// <summary>Penanda hijau "Benar" atau merah "Salah" pada ringkasan keputusan.</summary>
     static string Mark(bool ok) => ok ? "<color=#1d7a32>Benar</color> -" : "<color=#b42318>Salah</color> -";

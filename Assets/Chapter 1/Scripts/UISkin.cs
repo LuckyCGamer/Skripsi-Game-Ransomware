@@ -26,6 +26,11 @@ public class UISkin : ScriptableObject
     [Tooltip("Frame panah memantul (indikator dialog), juga dipakai untuk menunjuk objek")]
     public Sprite[] guideArrow;
 
+    [Header("Laporan kerugian Chapter 3")]
+    public Sprite lossMoneyIcon;
+    public Sprite lossTimeIcon;
+    public Sprite lossDataIcon;
+
     static UISkin cached;
     public static UISkin Get() => cached ? cached : cached = Resources.Load<UISkin>("UISkin");
 }

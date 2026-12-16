@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using DG.Tweening;
 using TMPro;
@@ -9,18 +10,21 @@ using UnityEngine.UI;
 namespace Chapter3
 {
     /// <summary>
-    /// Laporan kerugian bergambar di akhir Chapter 3, supaya pemain langsung paham tanpa banyak membaca:
-    /// total kerugian yang menghitung naik, batang perbandingan penyebabnya, garis waktu serangan,
-    /// dan kartu nasib tiap sistem. Penjelasan lengkap tetap tersedia lewat tombol "Rincian".
+    /// Laporan kerugian bergambar di akhir Chapter 3. Sengaja hanya menampilkan empat hal, berurutan dari atas:
+    /// berhasil/gagal, total kerugian, penyebabnya, dan nasib tiap sistem, ditutup satu saran.
+    /// Jam kejadian, alasan, dan nominal persis ada di tombol "Rincian".
     /// </summary>
     public class LossReportView : MonoBehaviour
     {
-        static readonly Color Downtime = new Color(0.93f, 0.55f, 0.15f);
-        static readonly Color DataRed = new Color(0.78f, 0.2f, 0.18f);
-        static readonly Color Good = new Color(0.18f, 0.58f, 0.3f);
-        static readonly Color Track = new Color(0.82f, 0.83f, 0.87f);
+        static readonly Color Orange = new Color(0.8f, 0.42f, 0.06f);
+        static readonly Color Red = new Color(0.78f, 0.2f, 0.18f);
+        static readonly Color Green = new Color(0.18f, 0.54f, 0.3f);
+        static readonly Color Blue = new Color(0.16f, 0.43f, 0.66f);
         static readonly Color Muted = new Color(0.36f, 0.38f, 0.46f);
-        const float W = 780f, H = 384f;
+        static readonly Color Primary = new Color(0.62f, 0.93f, 0.88f);
+
+        const float W = 640f, H = 376f;
+        const float Pad = 20f, Inner = W - 2 * Pad;
 
         GameObject root;
         Transform window;
@@ -41,261 +45,163 @@ namespace Chapter3
         void Close() => Destroy(gameObject);
 
         // ------------------------------------------------------------------ susunan
-        // Kanvas overlay 800x450: kiri = total, penyebab dan garis waktu; kanan = nasib tiap sistem.
-        const float L = 22f, LW = 360f;          // kolom kiri
-        const float RX = 404f, RW = 354f;        // kolom kanan
-
         void Build(Transform canvas, Chapter3Game game, Action onDetail, Action onScore)
         {
             var r = OverlayUI.Rect("root", canvas);
             OverlayUI.Stretch(r);
             root = r.gameObject;
-            OverlayUI.Dimmer(root.transform, 0.6f);
-            var win = OverlayUI.Window(root.transform, new Vector2(W, H));
-            window = win.transform;
+            OverlayUI.Dimmer(root.transform, 0.7f);
+            window = OverlayUI.Window(root.transform, new Vector2(W, H)).transform;
+            var skin = UISkin.Get();
 
             bool ok = game.Recovered;
             int minutes = Mathf.FloorToInt(game.AttackMinutes);
-            long down = game.DowntimeLoss, data = game.DataLoss, total = game.CalculateLoss();
-            string R(long v) => Chapter3Controller.Rupiah(v);
-
-            // Judul dan status
-            var title = Text("Laporan Kerugian Perusahaan", 0, -10, W, 22, 17, null, TextAlignmentOptions.Center);
-            title.fontStyle = FontStyles.Bold;
-            var badge = OverlayUI.Rect("badge", window).gameObject.AddComponent<Image>();
-            badge.color = ok ? Good : DataRed;
-            badge.raycastTarget = false;
-            Corner(badge.rectTransform, W / 2f - 90, -34, 180, 15);
-            var bt = OverlayUI.Text(badge.transform, ok ? "PEMULIHAN BERHASIL" : "PEMULIHAN GAGAL", 9, Color.white);
-            OverlayUI.Stretch(bt.rectTransform);
-            bt.fontStyle = FontStyles.Bold;
-
-            // ---- kolom kiri: total
-            Text("Total kerugian", L, -58, LW, 12, 10, Muted, TextAlignmentOptions.Center);
-            var totalText = Text(R(0), L, -70, LW, 28, 24, DataRed, TextAlignmentOptions.Center);
-            totalText.fontStyle = FontStyles.Bold;
-            Text("= kerugian kantor lumpuh + kerugian data hilang", L, -98, LW, 12, 9.5f, Muted, TextAlignmentOptions.Center);
-
-            // ---- penyebab kerugian: batang sebanding nominal, dengan penjelasannya
-            long max = Math.Max(1, Math.Max(down, data));
-            var bar1 = CauseRow(-120, "1. Kantor lumpuh", down, (float)down / max, Downtime,
-                $"Dari {Chapter3Game.Clock(game.AttackAbs)} sampai {Chapter3Game.Clock(game.AttackAbs + minutes)} ({Duration(minutes)}) " +
-                $"perusahaan tidak bisa bekerja. Setiap jam rugi {R(game.LossPerHour)}.");
+            long down = game.DowntimeLoss + game.IdleLoss, data = game.DataLoss, total = game.CalculateLoss();
             var failed = game.Systems.Where(x => x.outcome == Outcome.Failed).ToList();
-            var bar2 = CauseRow(-168, "2. Data hilang", data, (float)data / max, DataRed,
-                failed.Count == 0
-                    ? "Semua sistem yang terinfeksi berhasil dipulihkan, jadi tidak ada data yang hilang permanen."
-                    : $"{failed.Count} sistem gagal dipulihkan sehingga datanya hilang permanen (lihat kartu merah di kanan).");
 
-            // ---- garis waktu
-            Text("Garis waktu serangan", L, -220, LW, 12, 10, Muted, TextAlignmentOptions.Center);
-            Timeline(game, minutes, -254);
+            // 1. Berhasil atau gagal
+            var banner = Box("banner", window, Pad, -18, Inner, 28, ok ? Green : Red);
+            Label(banner, ok ? "PEMULIHAN BERHASIL" : "PEMULIHAN GAGAL", 0, 0, Inner, 28, 16, Color.white, true);
 
-            // ---- kolom kanan: nasib tiap sistem (2 kolom)
-            Text("Nasib setiap sistem", RX, -58, RW, 12, 10, Muted, TextAlignmentOptions.Center);
-            var systems = game.Systems.ToList();
-            const float gap = 8f, ch = 74f;
-            float cw = (RW - gap) / 2f;
-            var cards = new RectTransform[systems.Count];
-            for (int i = 0; i < systems.Count; i++)
-                cards[i] = SystemCard(systems[i], game, RX + (i % 2) * (cw + gap), -74 - (i / 2) * (ch + gap), cw, ch);
-            int rows = (systems.Count + 1) / 2;
-            Note(RX, -74 - rows * (ch + gap) + 2, RW, 56,
-                "<b><color=#2E944D>PULIH</color></b> = kembali dari cadangan, tetapi data setelah cadangan dibuat tetap hilang.\n" +
-                "<b><color=#C73330>DATA HILANG</color></b> = gagal dipulihkan, perusahaan menanggung kerugian penuh.");
+            // 2. Total kerugian: satu angka besar
+            Label(window, "Kerugian perusahaan", Pad, -54, Inner, 16, 12, Muted);
+            var totalText = Label(window, Short(total), Pad + (skin && skin.lossMoneyIcon ? 25 : 0), -70, Inner, 42, 34, ok ? Orange : Red, true);
+            if (skin && skin.lossMoneyIcon)
+            {
+                float half = totalText.GetPreferredValues(totalText.text).x / 2f;
+                Icon(window, skin.lossMoneyIcon, W / 2f - half - 25, -72, 38);
+            }
 
-            // ---- bawah
-            var tip = Text("Tips: isolasi lebih cepat, cadangkan lebih sering, dan verifikasi cadangan agar kerugian lebih kecil.",
-                           L, -H + 62, W - 2 * L, 14, 10, null, TextAlignmentOptions.Center);
-            tip.fontStyle = FontStyles.Italic;
-            var detail = OverlayUI.Button(window, "Rincian", () => onDetail?.Invoke(), 12);
-            Bottom(detail, -72, 130);
-            var score = OverlayUI.Button(window, "Lihat Skor", () => { Close(); onScore?.Invoke(); }, 12);
-            Bottom(score, 72, 130);
+            // 3. Penyebabnya, dijumlahkan: waktu, data, dan yang diambil peretas (tebusan, pencurian data)
+            int ransom = game.RansomPaid;
+            long third = ransom + game.LeakLoss;
+            const float causeH = 58f;
+            float plus = third > 0 ? 20f : 32f;
+            float cw = third > 0 ? (Inner - 2 * plus) / 3f : (Inner - plus) / 2f;
+            var cause1 = Cause(Pad, -120, cw, causeH, skin ? skin.lossTimeIcon : null, $"Kantor lumpuh {Duration(minutes)}", down, Orange);
+            Label(window, "+", Pad + cw, -120, plus, causeH, 22, Muted, true);
+            var cause2 = Cause(Pad + cw + plus, -120, cw, causeH, skin ? skin.lossDataIcon : null,
+                failed.Count == 0 ? "Tidak ada data hilang" : $"Data {failed.Count} sistem hilang", data, failed.Count == 0 ? Green : Red);
+            Image cause3 = null;
+            if (third > 0)
+            {
+                Label(window, "+", Pad + 2 * cw + plus, -120, plus, causeH, 22, Muted, true);
+                cause3 = Cause(Pad + 2 * (cw + plus), -120, cw, causeH, skin ? skin.lossMoneyIcon : null, game.LeakLoss == 0 ? "Tebusan dibayar" : ransom > 0 ? "Tebusan, data dicuri" : "Data dicuri", third,
+                    ransom == 0 && game.Leak.correct ? Orange : Red);
+            }
 
-            // Animasi: jendela muncul, angka menghitung naik, batang tumbuh, kartu muncul bergiliran.
+            // 4. Nasib tiap sistem: ikon, nama, dan satu kata
+            const float gap = 8f, tileH = 88f;
+            int n = Mathf.Max(1, game.Systems.Count);
+            float tw = (Inner - gap * (n - 1)) / n;
+            var tiles = game.Systems.Select((s, i) => Tile(s, Pad + i * (tw + gap), -190, tw, tileH)).ToArray();
+
+            // 5. Satu saran yang sesuai hasil permainan
+            var worst = failed.OrderByDescending(x => x.data.lossIfFailed).FirstOrDefault();
+            string restored = Chapter3Game.Join(game.Systems.Where(x => x.isInfected && x.outcome == Outcome.Restored).Select(x => x.data.displayName));
+            var tip = Label(window, ransom > 0
+                    ? $"Tebusan {Short(ransom)} dibayar, tetapi data tetap terkunci. Aktifkan rencana IR dulu, lalu pulihkan dari cadangan."
+                    : worst != null && ok
+                    ? $"{restored} pulih. Isolasi lebih cepat agar {worst.data.displayName} juga selamat."
+                    : worst != null
+                    ? $"Cadangan yang aman untuk {worst.data.displayName} bisa mencegah kerugian {Short(worst.data.lossIfFailed)}."
+                    : game.Leak != null && !game.Leak.correct
+                    ? "Cadangan tidak membatalkan kebocoran data. Beri tahu pelanggan dan laporkan paling lambat 3 x 24 jam."
+                    : game.IdleLoss > 0
+                    ? $"{Chapter3Game.Join(game.IdleSystems.Select(x => x.data.displayName))} sehat tetapi diisolasi, rugi {Short(game.IdleLoss)}. Sambungkan lagi setelah terkendali."
+                    : $"{restored} pulih! Makin cepat serangan diisolasi, makin kecil kerugiannya.",
+                Pad, -288, Inner, 34, 12, null);
+
+            var detail = OverlayUI.Button(window, "Rincian", () => onDetail?.Invoke(), 13);
+            Bottom(detail, -86, 160);
+            var score = OverlayUI.Button(window, "Lihat Skor", () => { Close(); onScore?.Invoke(); }, 13);
+            Bottom(score, 86, 160);
+            score.targetGraphic.color = Primary;
+
+            // Muncul bertahap supaya dibaca satu per satu: total, penyebab, sistem, saran.
             UITween.PopIn(root, 0.28f, window);
-            long shown = -1;
-            long step = Math.Max(1, total / 12);
-            DOVirtual.Float(0f, 1f, 1.2f, t =>
+            long shown = 0, step = Math.Max(1, total / 12);
+            totalText.text = Short(0);
+            DOVirtual.Float(0f, 1f, 1f, t =>
             {
                 long v = (long)(total * t);
                 if (v / step != shown / step) Sfx.Play(Sfx.ScoreTick, 0.5f);
                 shown = v;
-                totalText.text = R(v);
+                totalText.text = Short(v);
             }).SetDelay(0.3f).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(gameObject)
-              .OnComplete(() => { totalText.text = R(total); UITween.Punch(totalText); });
-            Grow(bar1, 0.4f);
-            Grow(bar2, 0.6f);
-            for (int i = 0; i < cards.Length; i++) UITween.Appear(cards[i], 0.9f + i * 0.15f);
+              .OnComplete(() => { totalText.text = Short(total); UITween.Punch(totalText); });
+            UITween.Appear(cause1, 1.0f);
+            UITween.Appear(cause2, 1.25f);
+            if (cause3) UITween.Appear(cause3, 1.45f);
+            for (int i = 0; i < tiles.Length; i++) UITween.Appear(tiles[i], 1.6f + i * 0.12f);
+            UITween.Appear(tip, 2.2f);
         }
 
         // ------------------------------------------------------------------ bagian
-        RectTransform CauseRow(float y, string title, long amount, float fill, Color color, string why)
+        Image Cause(float x, float y, float w, float h, Sprite icon, string label, long amount, Color color)
         {
-            var t = Text(title, L, y, 112, 14, 10, null, TextAlignmentOptions.MidlineLeft);
-            t.fontStyle = FontStyles.Bold;
-            var track = OverlayUI.Rect("track", window).gameObject.AddComponent<Image>();
-            track.color = Track;
-            track.raycastTarget = false;
-            Corner(track.rectTransform, L + 114, y - 3, 140, 9);
-            var bar = Segment(track.transform, 0f, Mathf.Clamp01(fill), color);
-            var a = Text(Chapter3Controller.Rupiah(amount), L + 258, y, LW - 258, 14, 10, color, TextAlignmentOptions.MidlineRight);
-            a.fontStyle = FontStyles.Bold;
-            Note(L, y - 17, LW, 28, why);
-            return bar;
+            var card = Box("cause", window, x, y, w, h, Color.Lerp(Color.white, color, 0.12f));
+            // Kartu sempit (tiga penyebab) memakai ikon lebih kecil agar teksnya tetap muat.
+            float size = w < 220f ? 28f : 36f, pad = w < 220f ? 8f : 14f;
+            if (icon) Icon(card, icon, pad, -(h - size) / 2f, size);
+            float tx = icon ? pad + size + (w < 220f ? 8f : 12f) : pad, width = w - tx - (w < 220f ? 4f : 10f);
+            Label(card, label, tx, -8, width, 16, 12, null, false, TextAlignmentOptions.MidlineLeft);
+            Label(card, Short(amount), tx, -25, width, 26, 20, color, true, TextAlignmentOptions.MidlineLeft);
+            return card;
         }
 
-        void Timeline(Chapter3Game game, int minutes, float y)
+        Image Tile(SystemState s, float x, float y, float w, float h)
         {
-            float xs = L + 5, xe = L + LW - 5;
-            var line = OverlayUI.Rect("line", window).gameObject.AddComponent<Image>();
-            line.color = Track;
-            line.raycastTarget = false;
-            Corner(line.rectTransform, xs, y - 3, xe - xs, 4);
-            Grow(Segment(line.transform, 0f, 1f, Downtime), 0.6f); // seluruh rentang: kantor tidak bisa bekerja
-
-            float detect = minutes > 0 ? Mathf.Clamp01((float)game.DetectMinute / minutes) : 0f;
-            float xd = Mathf.Clamp(Mathf.Lerp(xs, xe, detect), xs + 95f, xe - 95f); // jaga jarak label
-            Dot(xs, y, game.AttackAbs, "Serangan dimulai", DataRed, TextAlignmentOptions.Left);
-            Dot(xd, y, game.AttackAbs + game.DetectMinute, "Terdeteksi", Downtime, TextAlignmentOptions.Center);
-            Dot(xe, y, game.AttackAbs + minutes, game.Recovered ? "Semua pulih" : "Selesai", game.Recovered ? Good : Muted,
-                TextAlignmentOptions.Right);
-            Note(L, y - 28, LW, 26, "Garis oranye = waktu kantor lumpuh. Makin cepat ditangani, makin pendek garisnya.");
-        }
-
-        // Titik di garis waktu; label rata kiri/kanan di ujung agar tidak keluar jendela.
-        void Dot(float x, float y, int abs, string what, Color color, TextAlignmentOptions align)
-        {
-            var d = OverlayUI.Rect("dot", window).gameObject.AddComponent<Image>();
-            Corner(d.rectTransform, x - 5, y, 10, 10);
-            d.color = color;
-            d.raycastTarget = false;
-            const float w = 100f;
-            float left = align == TextAlignmentOptions.Left ? x - 5 : align == TextAlignmentOptions.Right ? x + 5 - w : x - w / 2f;
-            var time = Text(Chapter3Game.Clock(abs), left, y + 13, w, 12, 10, null, align);
-            time.fontStyle = FontStyles.Bold;
-            Text(what, left, y - 11, w, 12, 9, Muted, align);
-        }
-
-        RectTransform SystemCard(SystemState s, Chapter3Game game, float x, float y, float width, float height)
-        {
-            string status, note;
-            Color tint;
-            if (!s.isInfected) { status = "AMAN"; note = "Tidak terinfeksi, data utuh."; tint = Good; }
-            else if (s.outcome == Outcome.Restored)
-            {
-                status = "PULIH";
-                tint = Good;
-                note = s.restoredFrom != null
-                    ? $"Data {Duration(game.AttackAbs - s.restoredFrom.minute)} terakhir hilang (cadangan {Chapter3Game.Clock(s.restoredFrom.minute)})."
-                    : "Dipulihkan dari cadangan.";
-            }
-            else
-            {
-                status = "DATA HILANG  -" + Chapter3Controller.Rupiah(s.data.lossIfFailed);
-                tint = DataRed;
-                string why = string.IsNullOrEmpty(s.failureReason) ? "belum dipulihkan" : s.failureReason;
-                note = char.ToUpper(why[0]) + why.Substring(1) + ".";
-            }
-
-            var card = OverlayUI.Rect("card", window).gameObject.AddComponent<Image>();
-            card.color = Color.Lerp(Color.white, tint, 0.14f);
-            card.raycastTarget = false;
-            var cardRt = card.rectTransform;
-            Corner(cardRt, x, y, width, height);
-            var edge = OverlayUI.Rect("edge", card.transform).gameObject.AddComponent<Image>();
-            edge.color = tint;
-            edge.raycastTarget = false;
-            var er = edge.rectTransform;
-            er.anchorMin = new Vector2(0, 0); er.anchorMax = new Vector2(0, 1);
-            er.pivot = new Vector2(0, 0.5f); er.sizeDelta = new Vector2(3, 0); er.anchoredPosition = Vector2.zero;
-
-            var iconSprite = s.data.backupSource ? s.data.backupSource.icon : null;
-            float textX = 8f;
-            if (iconSprite)
-            {
-                var icon = OverlayUI.Rect("icon", card.transform).gameObject.AddComponent<Image>();
-                icon.sprite = iconSprite;
-                icon.preserveAspect = true;
-                icon.raycastTarget = false;
-                Corner(icon.rectTransform, 8, -4, 22, 22);
-                textX = 34f;
-            }
-            var name = OverlayUI.Text(card.transform, s.data.displayName, 10, null, TextAlignmentOptions.MidlineLeft);
-            name.fontStyle = FontStyles.Bold;
-            Fit(name, 7, 10);
-            Corner(name.rectTransform, textX, -3, width - textX - 4, 24);
-            var st = OverlayUI.Text(card.transform, status, 9, tint, TextAlignmentOptions.TopLeft);
-            st.fontStyle = FontStyles.Bold;
-            Fit(st, 7, 9);
-            Corner(st.rectTransform, 8, -30, width - 12, 12);
-            var nt = OverlayUI.Text(card.transform, note, 9.5f, Muted, TextAlignmentOptions.TopLeft);
-            Fit(nt, 7, 9.5f);
-            Corner(nt.rectTransform, 8, -44, width - 12, height - 48);
-            return cardRt;
-        }
-
-        // Penjelasan; huruf mengecil sendiri bila teksnya panjang, jadi tidak pernah keluar kotak.
-        TMP_Text Note(float x, float y, float w, float h, string text)
-        {
-            var t = Text(text, x, y, w, h, 9.5f, Muted, TextAlignmentOptions.TopLeft);
-            Fit(t, 7, 9.5f);
-            return t;
-        }
-
-        TMP_Text Text(string text, float x, float y, float w, float h, float size, Color? color, TextAlignmentOptions align)
-        {
-            var t = OverlayUI.Text(window, text, size, color, align);
-            Corner(t.rectTransform, x, y, w, h);
-            return t;
-        }
-
-        static void Fit(TMP_Text t, float min, float max)
-        {
-            t.textWrappingMode = TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Overflow;
-            t.enableAutoSizing = true;
-            t.fontSizeMin = min;
-            t.fontSizeMax = max;
+            bool lost = s.isInfected && s.outcome != Outcome.Restored, idle = !s.isInfected && s.idleMinutes >= 1f;
+            var color = lost ? Red : idle ? Orange : s.isInfected ? Blue : Green;
+            var tile = Box("system", window, x, y, w, h, Color.Lerp(Color.white, color, 0.12f));
+            var sprite = s.data.backupSource ? s.data.backupSource.icon : null;
+            if (sprite) Icon(tile, sprite, (w - 32) / 2f, -7, 32);
+            Label(tile, s.data.displayName, 4, -43, w - 8, 16, 11, null);
+            var chip = Box("status", tile.transform, 0, -(h - 22), w, 22, color);
+            Label(chip, lost ? "HILANG" : s.isInfected ? "PULIH" : idle ? "SEMPAT TERPUTUS" : "AMAN", 0, 0, w, 22, 12, Color.white, true);
+            return tile;
         }
 
         // ------------------------------------------------------------------ alat bantu
+        /// <summary>Nominal ringkas, mis. "Rp66,2 juta"; nominal persis ada di Rincian.</summary>
+        static string Short(long v) =>
+            v < 1000000 ? Chapter3Controller.Rupiah(v)
+                        : "Rp" + (v / 1000000d).ToString("0.#", CultureInfo.InvariantCulture).Replace('.', ',') + " juta";
 
-
-        // Potongan batang dari a ke b (0..1 dari lebar induk), tumbuh dari kiri.
-        static RectTransform Segment(Transform parent, float a, float b, Color color)
+        static Image Box(string name, Transform parent, float x, float y, float w, float h, Color color)
         {
-            var img = OverlayUI.Rect("segment", parent).gameObject.AddComponent<Image>();
+            var img = OverlayUI.Rect(name, parent).gameObject.AddComponent<Image>();
             img.color = color;
             img.raycastTarget = false;
-            var rt = img.rectTransform;
-            rt.anchorMin = new Vector2(a, 0); rt.anchorMax = new Vector2(b, 1);
-            rt.pivot = new Vector2(0, 0.5f);
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-            return rt;
+            Corner(img.rectTransform, x, y, w, h);
+            return img;
         }
 
-        void Grow(RectTransform rt, float delay)
+        static void Icon(Component parent, Sprite sprite, float x, float y, float size)
         {
-            rt.localScale = new Vector3(0f, 1f, 1f);
-            rt.DOScaleX(1f, 0.5f).SetDelay(delay).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(gameObject);
+            var img = Box("icon", parent.transform, x, y, size, size, Color.white);
+            img.sprite = sprite;
+            img.preserveAspect = true;
         }
 
-        // Ditambatkan ke tengah atas jendela; x dan y relatif terhadap titik itu (pivot tengah atas).
-        static void Top(RectTransform rt, float x, float y, float w, float h)
+        // Huruf mengecil sendiri bila teksnya panjang, jadi tidak pernah keluar kotak.
+        static TMP_Text Label(Component parent, string text, float x, float y, float w, float h, float size, Color? color,
+                              bool bold = false, TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.pivot = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(x, y);
-            rt.sizeDelta = new Vector2(w, h);
+            var t = OverlayUI.Text(parent.transform, text, size, color, align);
+            if (bold) t.fontStyle = FontStyles.Bold;
+            Corner(t.rectTransform, x, y, w, h);
+            t.enableAutoSizing = true;
+            t.fontSizeMin = Mathf.Min(8f, size);
+            t.fontSizeMax = size;
+            return t;
         }
 
         // Ditambatkan ke kiri atas induk.
-        static void Corner(RectTransform rt, float x, float y, float w, float h, bool _ = false)
+        static void Corner(RectTransform rt, float x, float y, float w, float h)
         {
-            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(x, y);
             rt.sizeDelta = new Vector2(w, h);
         }
@@ -303,10 +209,9 @@ namespace Chapter3
         static void Bottom(Button b, float x, float w)
         {
             var rt = (RectTransform)b.transform;
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.anchoredPosition = new Vector2(x, 12);
-            rt.sizeDelta = new Vector2(w, 24);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(x, 16);
+            rt.sizeDelta = new Vector2(w, 30);
         }
 
         static string Duration(int m) => m < 60 ? $"{m} menit" : m % 60 == 0 ? $"{m / 60} jam" : $"{m / 60} jam {m % 60} menit";

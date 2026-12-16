@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Chapter3System_2_sistem_keuangan
   m_EditorClassIdentifier: Assembly-CSharp::Chapter3.Chapter3System
   displayName: Sistem Keuangan
-  description: Laporan keuangan, penggajian, dan faktur.
+  description: Laporan keuangan, faktur, dan pembayaran gaji.
   infectedSymptom: Aplikasi tidak dapat dibuka dan prosesor terus bekerja penuh.
   normalSymptom: Berjalan normal, semua berkas masih dapat dibuka.
   backupSource: {fileID: 11400000, guid: fa833499644abda49ac9dfcaae50c767, type: 2}
   priority: 2
+  rtoHours: 8
   reason: pembayaran dan penggajian harus segera berjalan kembali.
   lossIfFailed: 30000000

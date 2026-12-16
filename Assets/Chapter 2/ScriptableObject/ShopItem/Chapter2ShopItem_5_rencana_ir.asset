@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Chapter2ShopItem_5_rencana_ir
   m_EditorClassIdentifier: Assembly-CSharp::Chapter2.Chapter2ShopItem
   displayName: Rencana IR Ransomware
-  description: 'Panduan saat ransomware menyerang: siapa melakukan apa, cara mengisolasi komputer terinfeksi, menyimpan bukti, dan melapor.'
+  description: 'Panduan saat ransomware menyerang: cara mengisolasi, menyimpan bukti, dan melapor. Di Chapter 3: sistem terinfeksi bisa ditandai.'
   price: 1000000
   icon: {fileID: 21300000, guid: 19e563e25e90da74a817d51cd6e9383d, type: 3}
   iconText: IR

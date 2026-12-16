@@ -22,17 +22,20 @@ MonoBehaviour:
     Rencana DR menjawab: <b>bagaimana sistem dan data kembali berjalan setelah serangan?</b> Fokusnya memulihkan layanan dari backup yang bersih.
 
 
-    DR dimulai setelah tim <b>Incident Response (IR)</b> berhasil menahan serangan. Jika sistem dipulihkan saat ransomware masih aktif, data yang baru dipulihkan bisa ikut terenkripsi lagi.'
+    DR dimulai setelah tim <b>Incident Response (IR)</b> berhasil menahan serangan. Jika sistem dipulihkan saat ransomware masih aktif, data yang baru dipulihkan bisa ikut terenkripsi lagi.
+
+
+    DR dipakai untuk <b>semua gangguan besar</b>, misalnya kebakaran, banjir, dan server rusak. Buku ini membahas DR untuk ransomware.'
   - '<b>Isi rencana DR ransomware</b>
 
 
-    - <b>Daftar sistem dan prioritasnya</b>: sistem mana yang dipulihkan lebih dulu, misalnya keuangan dan database pelanggan sebelum arsip.
+    - <b>Daftar sistem dan prioritasnya</b>: sistem mana yang dipulihkan lebih dulu, misalnya database pelanggan dan keuangan sebelum arsip.
 
     - <b>Target waktu</b>: RTO dan RPO untuk setiap sistem.
 
     - <b>Lokasi backup bersih</b> dan cara mengaksesnya.
 
-    - <b>Langkah restore</b> yang tertulis dan sudah diuji.
+    - <b>Langkah pemulihan</b> yang tertulis dan sudah diuji.
 
     - <b>Penanggung jawab</b> setiap langkah.'
   - '<b>RTO dan RPO</b>
@@ -54,7 +57,7 @@ MonoBehaviour:
 
     3. Pulihkan sistem sesuai urutan prioritas.
 
-    4. Periksa data hasil restore, lalu buka kembali layanan.
+    4. Periksa data hasil pemulihan, lalu buka kembali layanan.
 
     5. Pantau ketat beberapa hari setelahnya.'
   - '<b>Situs DR</b>
@@ -70,15 +73,15 @@ MonoBehaviour:
     - <b>Cold site</b>: hanya ruang dan listrik. Paling lambat.
 
 
-    <b>Server Pemulihan</b> di Shop berperan sebagai situs DR yang siaga, sehingga restore lebih cepat.'
-  - '<b>Hubungannya dengan item di Shop</b>
+    <b>Server Pemulihan</b> di Toko berperan sebagai situs DR yang siaga, sehingga pemulihan lebih cepat.'
+  - '<b>Hubungannya dengan barang di Toko</b>
 
 
-    - <b>Storage backup</b>: tempat salinan bersih yang akan dipulihkan. Tanpa backup, DR tidak bisa berjalan.
+    - <b>Penyimpanan</b>: tempat salinan bersih yang akan dipulihkan. Tanpa backup, DR tidak bisa berjalan.
 
-    - <b>Server Pemulihan</b>: mempercepat restore.
+    - <b>Server Pemulihan</b>: mempercepat pemulihan.
 
-    - Pilihan di tab <b>Backup Strategy</b> menentukan data apa yang bisa dipulihkan dan seberapa baru.
+    - Pilihan di tab <b>Strategi Cadangan</b> menentukan data apa yang bisa dipulihkan dan seberapa baru.
 
 
-    Uji rencana DR dengan benar-benar mencoba restore, minimal setahun sekali.'
+    Uji rencana DR dengan benar-benar mencoba pemulihan, minimal setahun sekali.'

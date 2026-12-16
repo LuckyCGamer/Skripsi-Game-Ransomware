@@ -25,7 +25,7 @@ namespace Chapter3
         public TMP_Text stepListText;
         public Button detailButton;
         public TMP_Text detailLabel;
-        [Tooltip("Tombol \"Batalkan\"; hanya tampil untuk aktivitas yang dapat dibatalkan (isolasi dan menghubungkan kembali)")]
+        [Tooltip("Tombol \"Batalkan\"; hanya tampil untuk aktivitas yang dapat dibatalkan")]
         public Button cancelButton;
         /// <summary>Diisi Chapter3Controller: dipanggil saat pemain menekan Batalkan.</summary>
         public System.Action<Activity> cancelRequested;

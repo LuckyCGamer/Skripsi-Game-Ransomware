@@ -39,3 +39,6 @@ MonoBehaviour:
   - {fileID: -5639742401307016311, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}
   - {fileID: 8048026323361337924, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}
   - {fileID: 7080594579716169750, guid: 2ef3ed565b2f8b44b802e33af1a783a7, type: 3}
+  lossMoneyIcon: {fileID: 21300000, guid: 56aa6759c4fc6014d8b616c7b29ad146, type: 3}
+  lossTimeIcon: {fileID: 21300000, guid: 5d7ec0160d25cd0479731ea83aaf6b8d, type: 3}
+  lossDataIcon: {fileID: 21300000, guid: 35f1adf0c2f91414fab8653ef2b7ae32, type: 3}

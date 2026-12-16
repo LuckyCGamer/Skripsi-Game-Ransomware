@@ -15,15 +15,15 @@ MonoBehaviour:
   introduction: 'Cara peretas masuk sudah diketahui. Sekarang PT Maju Jaya harus menyiapkan pertahanan dengan <b>anggaran terbatas</b>.
 
 
-    Di <b>Backup Strategy</b>, tentukan berkas atau sistem penting yang dicadangkan, seberapa sering, dan di mana cadangannya disimpan.
+    Di <b>Strategi Cadangan</b>, tentukan berkas atau sistem penting yang dicadangkan, seberapa sering, dan di mana cadangannya disimpan.
 
-    Di <b>Shop</b>, tambah storage, siapkan rencana Disaster Recovery (DR) dan Incident Response (IR), serta perlengkapan yang membantu saat serangan terjadi.
-
-
-    Tekan <b>Finish</b> jika persiapan sudah selesai. Keputusanmu menentukan pemulihan data saat serangan terjadi.
+    Di <b>Toko</b>, tambah penyimpanan, siapkan rencana pemulihan bencana (DR) dan penanganan insiden (IR), serta perlengkapan yang membantu saat serangan terjadi.
 
 
-    Belum paham DR dan IR? Pilih Rencana DR atau Rencana IR di Shop, lalu tekan <b>Baca Panduan</b>. Buku lain tentang ransomware ada di rak buku lobby.'
+    Tekan <b>Selesai</b> jika persiapan sudah selesai. Keputusanmu menentukan pemulihan data saat serangan terjadi.
+
+
+    Belum paham DR dan IR? Pilih Rencana DR atau Rencana IR di Toko, lalu tekan <b>Baca Panduan</b>. Buku lain tentang ransomware ada di rak buku lobby.'
   startingMoney: 10000000
   startingStorageGB: 500
   backupStrategies:

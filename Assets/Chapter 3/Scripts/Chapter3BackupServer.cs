@@ -13,7 +13,7 @@ namespace Chapter3
         public Sprite icon;
         [Tooltip("Lokasi yang diwakili, sesuai pilihan Storage Strategy pada Chapter 2")]
         public BackupLocation location;
-        [Tooltip("Menit setelah serangan dimulai sampai lokasi ini ikut terenkripsi, jika belum diisolasi dan serangan belum terkendali. -1 = tidak pernah")]
+        [Tooltip("Perkiraan menit (diacak sekitar 15%) setelah serangan dimulai sampai lokasi ini ikut terenkripsi, jika belum diisolasi dan serangan belum terkendali. -1 = tidak pernah")]
         public int encryptMinute = -1;
         [Tooltip("Tambahan lama pemulihan (detik) jika memulihkan dari lokasi ini")]
         [Min(0)] public float restoreExtraSeconds;

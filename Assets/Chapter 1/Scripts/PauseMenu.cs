@@ -206,7 +206,7 @@ public class PauseMenu : MonoBehaviour
     {
         volume = Mathf.Round(Mathf.Clamp01(v) * 10f) / 10f;
         volumeText.text = $"Volume  {Mathf.RoundToInt(volume * 100)}%";
-        AudioListener.volume = volume; // pratinjau; dikembalikan jika Batal
+        GameSettings.Preview(volume); // pratinjau; dikembalikan jika Batal
     }
 
     void ToggleFullscreen() { fullscreen = !fullscreen; ShowFullscreen(); }

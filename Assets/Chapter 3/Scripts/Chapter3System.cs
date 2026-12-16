@@ -21,6 +21,8 @@ namespace Chapter3
         [Header("Penilaian")]
         [Tooltip("1 = paling penting. Di antara sistem yang terinfeksi, yang paling penting harus dipulihkan lebih dulu")]
         [Min(1)] public int priority = 1;
+        [Tooltip("RTO: berapa jam sistem ini boleh berhenti. Terlihat di kartu jika pemain punya rencana DR; urutannya harus sama dengan priority")]
+        [Min(1)] public int rtoHours = 24;
         [Tooltip("Penjelasan prioritas untuk ringkasan keputusan")]
         [TextArea(1, 3)] public string reason;
         [Tooltip("Kerugian (rupiah) jika sistem ini gagal dipulihkan")]

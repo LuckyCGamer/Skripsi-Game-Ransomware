@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Chapter3System_1_database_pelanggan
   m_EditorClassIdentifier: Assembly-CSharp::Chapter3.Chapter3System
   displayName: Database Pelanggan
-  description: Data pelanggan dan riwayat transaksi perusahaan.
+  description: Data pelanggan. Dipakai semua layanan.
   infectedSymptom: Berkas berubah menjadi .locked dan muncul pesan tebusan.
   normalSymptom: Berjalan normal, semua berkas masih dapat dibuka.
   backupSource: {fileID: 11400000, guid: 8e94b041db7c0284cad51ae3040b6617, type: 2}
   priority: 1
+  rtoHours: 2
   reason: seluruh layanan pelanggan bergantung pada sistem ini.
   lossIfFailed: 50000000

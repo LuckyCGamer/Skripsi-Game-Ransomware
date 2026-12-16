@@ -38,7 +38,7 @@ MonoBehaviour:
 
     - tim yang pernah berlatih,
 
-    - monitoring yang mendeteksi serangan lebih awal.
+    - pemantauan yang mendeteksi serangan lebih awal.
 
 
     Dengan persiapan itu, organisasi bisa pulih tanpa bergantung pada penyerang.'
@@ -47,7 +47,7 @@ MonoBehaviour:
 
     - Mematikan semua komputer sehingga bukti hilang.
 
-    - Langsung restore tanpa membersihkan malware, sehingga terinfeksi lagi.
+    - Langsung memulihkan tanpa membersihkan malware, sehingga terinfeksi lagi.
 
     - Memakai backup yang ternyata ikut terenkripsi.
 

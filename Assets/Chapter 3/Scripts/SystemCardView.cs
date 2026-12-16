@@ -25,6 +25,9 @@ namespace Chapter3
         public Color infectedCardColor = new Color(1f, 0.72f, 0.7f, 1f);
         public Color neutralColor = new Color(0.85f, 0.85f, 0.85f);
         public Color infectedColor = new Color(0.8f, 0.1f, 0.1f);
+        public Color suspiciousColor = new Color(0.8f, 0.42f, 0f);
+        [Tooltip("Warna kartu selama sistem disusupi tetapi belum terenkripsi")]
+        public Color suspiciousCardColor = new Color(1f, 0.88f, 0.68f, 1f);
         public Color isolatedColor = new Color(1f, 0.78f, 0.3f);
         public Color safeColor = new Color(0.5f, 0.9f, 0.5f);
         public Color darkTextColor = new Color(0.196f, 0.196f, 0.196f);
@@ -41,13 +44,23 @@ namespace Chapter3
             }
         }
 
-        public void Refresh(SystemState s, bool revealInfection)
+        /// <param name="minutesLeft">Menit sampai sistem yang disusupi ikut terenkripsi.</param>
+        public void Refresh(SystemState s, Chapter3Game game, bool revealInfection, int minutesLeft = 0)
         {
             // Gejala berubah saat ransomware menyebar ke sistem ini.
-            symptomText.text = s.isInfected ? s.data.infectedSymptom : s.data.normalSymptom;
-            bool infected = false;
+            descriptionText.text = (game.ShowsRto ? $"<b>RTO {Rto(s.data.rtoHours)}.</b> " : "") + s.data.description;
+            symptomText.text = s.IsIdle ? $"<color=#B4560A>Sehat, tetapi tidak bisa dipakai. Rugi {Chapter3Controller.Rupiah(game.IdleLossPerMinute(s))}/menit.</color>"
+                : s.isInfected ? s.data.infectedSymptom
+                : !s.dormant ? s.data.normalSymptom
+                : revealInfection ? $"{(s.phished ? "Disusupi lewat email berbahaya!" : "Ada proses asing!")} Terenkripsi sekitar {minutesLeft} menit lagi."
+                : "Ada proses asing yang berjalan dan komputer terasa lambat.";
+            bool infected = false, suspicious = false;
             if (s.outcome == Outcome.Restored) SetStatus(s.isolated ? "PULIH - TERISOLASI" : "PULIH", safeColor, darkTextColor);
-            else if (s.outcome == Outcome.Failed) SetStatus("GAGAL DIPULIHKAN", infectedColor, Color.white);
+            else if (s.outcome == Outcome.Failed)
+            {
+                infected = !s.isolated;
+                SetStatus(s.isolated ? "GAGAL DIPULIHKAN" : "GAGAL - ISOLASI!", infectedColor, Color.white);
+            }
             else if (s.isolated) SetStatus("TERISOLASI", isolatedColor, darkTextColor);
             else if (!revealInfection) SetStatus("TERHUBUNG", neutralColor, darkTextColor);
             else if (s.isInfected)
@@ -55,12 +68,21 @@ namespace Chapter3
                 infected = true;
                 SetStatus("TERINFEKSI", infectedColor, Color.white);
             }
+            else if (s.dormant)
+            {
+                suspicious = true;
+                SetStatus("MENCURIGAKAN", suspiciousColor, Color.white);
+            }
             else SetStatus("NORMAL", safeColor, darkTextColor);
 
-            background.color = infected ? infectedCardColor : cardColor;
+            background.color = infected ? infectedCardColor : suspicious ? suspiciousCardColor : cardColor;
             isolateButton.interactable = !s.isolated && !s.busy;
             reconnectButton.interactable = s.isolated && !s.busy;
+            CancelLabel.Refresh(isolateButton, game.Running(ActivityKind.Isolate, s));
+            CancelLabel.Refresh(reconnectButton, game.Running(ActivityKind.Reconnect, s));
         }
+
+        static string Rto(int hours) => hours < 48 ? $"{hours} jam" : $"{hours / 24} hari";
 
         void SetStatus(string text, Color badge, Color textColor)
         {

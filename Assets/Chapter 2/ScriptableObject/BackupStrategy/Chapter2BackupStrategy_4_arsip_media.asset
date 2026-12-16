@@ -30,31 +30,31 @@ MonoBehaviour:
     storageMultiplier: 2
     intervalHours: 4
     points: 25
-    description: Data hilang lebih sedikit, storage lebih besar.
+    description: Data hilang lebih sedikit, butuh penyimpanan besar.
   - label: Setiap 24 Jam
     isBackup: 1
     storageMultiplier: 1
     intervalHours: 24
     points: 10
-    description: Storage lebih kecil, data hilang lebih banyak.
+    description: Hemat penyimpanan, data hilang lebih banyak.
   storageOptions:
   - label: Terhubung
     locations: 00000000i
     cost: 500000
     points: 5
-    description: Murah dan cepat, tetapi ransomware dapat menjangkaunya.
+    description: Murah, tetapi di Chapter 3 paling cepat terenkripsi bersama cadangannya.
   - label: Server Terpisah
     locations: 01000000i
     cost: 1000000
     points: 20
-    description: Server dan kredensial sendiri. Ransomware menjangkaunya lebih lambat.
+    description: Lebih lambat terjangkau ransomware, tetapi di Chapter 3 tetap harus diisolasi.
   - label: Offline
     locations: 02000000i
     cost: 900000
     points: 20
-    description: Terputus dari jaringan sehingga aman, tetapi pemulihan lebih lambat.
-  - label: Multi-copy
+    description: Tidak terjangkau ransomware, tetapi dipasang manual, jadi hanya bisa sehari sekali.
+  - label: Salinan Ganda
     locations: 0100000002000000i
     cost: 1700000
     points: 20
-    description: Server terpisah ditambah salinan offline. Paling mahal dan paling tahan serangan.
+    description: Paling mahal dan paling aman, karena server terpisah ditambah salinan offline harian.

@@ -40,7 +40,7 @@ namespace Chapter3
                                  (location == BackupLocation.Offline && entry.locations.Length > 1 ? " (tersisa offline)" : "");
             statusText.text =
                 s.restoredFrom == entry ? "Dipakai untuk pemulihan"
-                : state == BackupState.Failed ? "Pekerjaan backup gagal"
+                : state == BackupState.Failed ? "Pencadangan gagal"
                 : state == BackupState.Encrypted ? "Ikut terenkripsi"
                 : state == BackupState.Corrupt ? "Rusak"
                 : state == BackupState.Verified ? "Terverifikasi utuh"
@@ -48,6 +48,8 @@ namespace Chapter3
             marker.color = state == BackupState.Verified ? greenColor : state == BackupState.Unknown ? unknownColor : redColor;
             verifyButton.interactable = !s.busy && state == BackupState.Unknown;
             restoreButton.interactable = !s.busy && s.NeedsRestore && game.IsUsable(entry);
+            CancelLabel.Refresh(verifyButton, game.Running(ActivityKind.Verify, entry));
+            CancelLabel.Refresh(restoreButton, game.Running(ActivityKind.Restore, entry));
         }
 
         public static string LocationLabel(BackupLocation l) =>
